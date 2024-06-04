@@ -48,7 +48,9 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[scope].
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in every name group.
 
-.... Add the qualified name of _d_ to the qualified name map of _a_.
+.... Add _sym_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
 
 ... Add _n_ to the 
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[scope
@@ -84,8 +86,8 @@ _s_ of the correct kind for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the value name group.
 
-... Add the qualified name of _d_ to the
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified name map]
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
 of _a_.
 
 .. *Type definitions:* If _tum_ is an abstract type, 
@@ -99,8 +101,8 @@ _s_ of the correct kind for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the type name group.
 
-... Add the qualified name of _d_ to the
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified name map]
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
 of _a_.
 
 .. *Enum definitions:* If _tum_ is an enum definition _d_
@@ -114,7 +116,9 @@ definition symbol] _sym_ for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the type and the value name groups.
 
-... Add the qualified name of _d_ to the qualified name map of _a_.
+... Add _sym_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
 
 ... Create a fresh scope _s_.
 
@@ -147,9 +151,9 @@ _s_ of the correct kind for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the port name group.
 
-... Add the qualified name of _d_ to the
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
-name map] of _a_.
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
 
 .. *Component definitions:* If _tum_ is a component definition _d_
 with name _n_, then
@@ -162,7 +166,9 @@ definition symbol] _sym_ for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the component, type, and value name groups.
 
-... Add the qualified name of _d_ to the qualified name map of _a_.
+... Add _sym_ to the 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
 
 ... Create a fresh scope _s_.
 
@@ -196,9 +202,9 @@ _s_ of the correct kind for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the component instance name group.
 
-... Add the qualified name of _d_ to the
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
-name map] of _a_.
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
 
 .. *State machine definitions:* If _tum_ is a state machine definition with name _n_, then
 
@@ -226,9 +232,9 @@ _s_ of the correct kind for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the topology name group.
 
-... Add the qualified name of _d_ to the
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
-name map] of _a_.
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
 
 . *Enumerated constant definitions:* Visit an enumerated constant definition 
 _d_ with name _n_ as follows:
@@ -241,7 +247,9 @@ constant definition symbol] _s_ for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the value name group.
 
-... Add the qualified name of _d_ to the qualified name map of _a_.
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
 
 . *Component members:* Visit a component member _cm_
 as follows:

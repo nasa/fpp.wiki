@@ -52,7 +52,7 @@ that represents the current position in a scope traversal.
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbols] 
 to their parent symbols.
 For example, the symbol for a constant definition appearing inside a module
-_M_ is mapped to the symbol form _M_.
+_M_ is mapped to the symbol _M_.
 
 * *Scope name list:* A list of unqualified names representing the enclosing 
 scopes, with the innermost name at the head of the list. For example, inside 
