@@ -103,7 +103,8 @@ scope] of _a_ in the type name group.
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified name map]
 of _a_.
 
-.. *Enum definitions:* If _tum_ is an enum definition, then
+.. *Enum definitions:* If _tum_ is an enum definition _d_
+with name _n_, then
 
 ... Construct the unique
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[enum 
@@ -136,7 +137,7 @@ map] of _a_.
 
 ... Pop _s'_ off the nested scope of _a_.
 
-.. *Port definitions:* If _tum_ is a port definition with name _n_, then
+.. *Port definitions:* If _tum_ is a port definition _d_ with name _n_, then
 
 ... Construct the unique
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol] 
@@ -150,7 +151,8 @@ scope] of _a_ in the port name group.
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
 name map] of _a_.
 
-.. *Component definitions:* If _tum_ is a component definition, then
+.. *Component definitions:* If _tum_ is a component definition _d_
+with name _n_, then
 
 ... Construct the unique
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[component
@@ -184,7 +186,7 @@ map] of _a_.
 ... Pop _s'_ off the nested scope of _a_.
 
 .. *Component instance definitions*: 
-If _tum_ is a component instance definition with name _n_, then
+If _tum_ is a component instance definition _d_ with name _n_, then
 
 ... Construct the unique
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol] 
@@ -199,7 +201,7 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified
 name map] of _a_.
 
 .. *Topology definitions:*
-If _tum_ is a topology definition with name _n_, then
+If _tum_ is a topology definition _d_ with name _n_, then
 
 ... Construct the unique
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol] 
