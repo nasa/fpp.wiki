@@ -53,6 +53,6 @@ the concatenation of _tul_fl_ and _tul_i_.
 
 . For each symbol _s_ in _S_
 
-.. Look in the qualified name map to get the qualified name of _s_.
+.. Use the parent symbol map to get the qualified name of _s_.
 
 .. Write out a location specifier for the definition corresponding to _s_. 
