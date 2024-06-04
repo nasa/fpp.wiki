@@ -95,19 +95,6 @@ If _tum_ is a component instance definition, then
 visit all the type names, expressions, and component
 uses appearing in _tum_.
 
-.. *State machine definitions:* Otherwise if _tum_ is a state machine definition _d_ 
-with name _n_, then
-
-... Construct the unique 
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine
-symbol] _sym_ corresponding to _d_.
-
-... Look up the mapping from _sym_ to _s_ in the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope 
-map] of _a_.
-If no such mapping exists, then throw an internal error.
-
-
 .. *Topology definitions:*
 If _tum_ is a topology definition, then
 visit all the type names, expressions, and component instance
@@ -128,8 +115,8 @@ _d_ as follows:
 .. If _cm_ corresponds to a translation member _tum_, then visit _cm_
 in the same manner as _tum_.
 
-.. Otherwise visit all the expressions, types, and port uses appearing
-in _cm_.
+.. Otherwise visit all the expressions, types, port uses, and state machine uses 
+appearing in _cm_.
 
 . *Expressions:* Visit an expression _e_ as follows:
 
