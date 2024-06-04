@@ -216,10 +216,9 @@ _s_ of the correct kind for _d_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_ in the state machine name group.
 
-... Add the qualified name of _d_ to the
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
-name map] of _a_.
-
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
 
 .. *Topology definitions:*
 If _tum_ is a topology definition _d_ with name _n_, then
