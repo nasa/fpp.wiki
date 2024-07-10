@@ -1,0 +1,124 @@
+This algorithm traverses a statemachine source model and checks that each use
+refers to definition.
+It also constructs the use-def map.
+
+== Input
+
+. A list _tul_ of translation units.
+
+. An 
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[analysis 
+data structure] _a_
+representing the results of analysis so far.
+
+== Output
+
+. An analysis statmachine data structure _a_ with updated use-def map.
+
+== Procedure
+
+. *Translation unit lists:* Visit each translation unit _tu_ in _tul_ in order.
+
+. *Translation units:* Visit a translation unit _tu_ by visiting its members _tum_.
+
+. *Translation unit members:* Visit a translation unit member _tum_ as follows:
+
+.. *Statemachine definitions:* Otherwise if _tum_ is a statemachine definition _d_ then visit each translation unit member of _d_
+
+.. *State definitions:* Otherwise if _tum_ is a state definition _d_ 
+with name _n_, then
+
+... Construct the unique 
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[state
+symbol] _sym_ corresponding to _d_.
+
+... Look up the mapping from _sym_ to _s_ in the
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[symbol-scope 
+map] of _a_.
+If no such mapping exists, then throw an internal error.
+
+... Push _s_ onto the 
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+scope] of _a_.
+
+... Visit each member of _d_.
+
+... Pop _s_ off the 
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+scope] of _a_.
+
+.. *Action definitions:*
+If _tum_ is a action definition, then
+visit the type name use appearing in _tum_.
+
+.. *Guard definitions:*
+If _tum_ is a guard definition, then
+visit the type name use appearing in _tum_.
+
+.. *Signal definitions:*
+If _tum_ is a signal definition, then
+visit the type name use appearing in _tum_.
+
+.. *Initial transition specifications:*
+If _tum_ is a initial transition specification, then
+visit the action as a unqualified name using the action name group and visit the state as a qualified name using the state name group in _tum_.
+
+.. *State transition specifications:*
+If _tum_ is a state transition specification, then
+visit the signal as a unqualified name using the signal name group and visit the guard as a unqualified name using the guard name group, and visit the action as a unqualified name using the action name group, and visit the state as a qualified name in the state name group in _tum_.
+
+.. *Junction definitions:*
+If _tum_ is a junction definition, then
+visit the guard as a unqualified name using the guard name group, and visit the action as a unqualified name using the action name group, and visit the state as a qualified name using the state name group in _tum_.
+
+
+
+. *Expressions:* Visit an expression _e_ as follows:
+
+.. *Unqualified names:* If _e_ is an unqualified name _n_, then
+
+... Look up the mapping from _n_ to _sym_ in the innermost 
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+scope] of _a_ in the value name group.
+If no such mapping exists, then throw a semantic error.
+
+... Record the mapping from _e_ to _sym_ in the
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[use-def map]
+of _a_.
+
+.. *Dot expressions:* Otherwise if _e_ is a dot expression _e'.n_, then
+
+... Visit _e'_.
+
+... Look up the mapping from _e'_ to _sym'_ in the 
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[use-def map]
+of _a_.
+If no such mapping exists, then throw an internal error.
+
+... Look up the mapping from _sym'_ to _s_ in the 
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[symbol-scope 
+map] of _a_.
+If no such mapping exists, then throw a semantic error.
+
+... Look up the mapping from _n_ to _sym_ in _s_.
+If no such mapping exists, then throw a semantic error.
+
+... Record the mapping from _e_ to _sym_ in the
+https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[use-def map]
+of _a_.
+
+.. *Other expressions:* Otherwise visit each expression and type appearing in 
+_e_.
+
+. *Type names:* Visit a type name _tn_ as follows:
+
+.. *Unqualified names:* Use the same algorithm as for unqualified
+name expressions, but use the type name group instead of the
+value name group.
+
+.. *Qualified names:* Use the same algorithm as for dot expressions,
+but use the type name group instead of the value name group.
+
+.. *Other types*: Nothing to do.
+
+
