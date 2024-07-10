@@ -1,12 +1,11 @@
-This algorithm traverses the statemachine source model and checks state and statemachine definitions.
+This algorithm traverses the state machine source model and checks state and state machine definitions.
 
 == Input
 
 . A list _tul_ of translation units.
 
 . An 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[analysis 
-data structure] _a_
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state machine analysis data structure] _a_
 representing the results of analysis so far.
 
 == Output
@@ -28,9 +27,9 @@ and yields either _a_ or an error as output.
 For each translation unit _tu_, visit each
 definition appearing in _tu_.
 
-==== Statemachine Definitions
+==== State machine Definitions
 
-. Check that the statemachine member sequence contains exactly one initial transition specifier with a state entry which is a statemachine state member
+. Check that the state machine member sequence contains exactly one initial transition specifier with a state entry which is a state machine state member
 
 . Return _a_ as the result.
 

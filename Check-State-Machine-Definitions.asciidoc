@@ -7,7 +7,7 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 
 == Output
 
-. If the semantic check passes, a https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[statemachine analysis data structure] _a_ representing the results of the analysis.
+. If the semantic check passes, a https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[state machine analysis data structure] _a_ representing the results of the analysis.
 
 . Otherwise an error and no output.
 
@@ -15,9 +15,9 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 
 . Create an empty statemachine analysis data structure _a_.
 
-. https://github.com/nasa/fpp/wiki/Enter-Statemachine-Symbols[Enter statemachine symbols] for _a_ and _tul_.
+. https://github.com/nasa/fpp/wiki/Enter-State-Machine-Symbols[Enter state machine symbols] for _a_ and _tul_.
 
-. https://github.com/nasa/fpp/wiki/Check-Statemachien-Uses[Check statemachine uses] for _a_ and _tul_.
+. https://github.com/nasa/fpp/wiki/Check-State-Machine-Uses[Check state machine uses] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Check-State-Definitions[Check state definitions] for _a_ and _tul_.
 

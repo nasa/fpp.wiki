@@ -4,14 +4,14 @@ This algorithm traverses a source model and enters symbols into their scopes.
 
 . A list _tul_ of translation units.
 
-. An 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[Statemachine analysis 
+. A 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[State machine analysis 
 data structure] _a_
 representing the results of analysis so far.
 
 == Output
 
-. An updated statemachine analysis data structure _a_ with symbols entered.
+. An updated state machine analysis data structure _a_ with symbols entered.
 
 == Procedure
 
@@ -26,13 +26,13 @@ then
 
 ... Look up the symbol _sym_ with unqualified name _n_
 in the innermost 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _a_ in the state name group.
 
 ... If _sym_ exists and is a state symbol, then let _s_  be the 
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[scope] 
 corresponding to _sym_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[symbol-scope 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
 map] of _a_.
 
 ... Otherwise if _sym_ exists then report an error.
@@ -45,19 +45,19 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[scope].
 .... Construct a state symbol _sym_.
 
 .... Add the mapping from _n_ to _sym_ in the innermost 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _a_ in every state group.
 
 .... Add _sym_ to the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[parent symbol map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent symbol map]
 of _a_.
 
 ... Add _n_ to the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[scope
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[scope
 name list] of _a_.
 
 ... Push _s_ onto the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _a_.
 
 ... Visit each State member of _d_, yielding a new analysis
@@ -66,13 +66,13 @@ data structure _a_.
 .... Let _s'_ be the innermost nested scope of _a_.
 
 .... Add the mapping from _sym_ to _s'_ in the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[symbol-scope 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
 map] of _a_.
 
 ... Pop _s'_ off the nested scope of _a_.
 
 ... Remove _n_ from the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[scope
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[scope
 name list] of _a_.
 
 .. *Action definitions:* If _tum_ is a action
@@ -83,11 +83,11 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol]
 _s_ of the correct kind for _d_.
 
 ... Add the mapping from _n_ to _s_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[global 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[global 
 scope] of _a_ in the action name group.
 
 ... Add _s_ to the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[parent symbol map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent symbol map]
 of _a_.
 
 .. *Signal definitions:* If _tum_ is a signal
@@ -98,11 +98,11 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol]
 _s_ of the correct kind for _d_.
 
 ... Add the mapping from _n_ to _s_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[global 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[global 
 scope] of _a_ in the signal name group.
 
 ... Add _s_ to the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[parent symbol map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent symbol map]
 of _a_.
 
 .. *Guard definitions:* If _tum_ is a guard
@@ -113,10 +113,10 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol]
 _s_ of the correct kind for _d_.
 
 ... Add the mapping from _n_ to _s_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[global 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[global 
 scope] of _a_ in the guard name group.
 
 ... Add _s_ to the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[parent symbol map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent symbol map]
 of _a_.
 
