@@ -7,7 +7,7 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 
 == Output
 
-. If the semantic check passes, an https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[statemachine analysis data structure] _a_ representing the results of the analysis.
+. If the semantic check passes, a https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[statemachine analysis data structure] _a_ representing the results of the analysis.
 
 . Otherwise an error and no output.
 
