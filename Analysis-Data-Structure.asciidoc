@@ -59,6 +59,8 @@ scopes, with the innermost name at the head of the list. For example, inside
 module `B` where `B` is inside `A` and `A` is at the top level, the scope name 
 list is `[ B, A ]`.
 
+* *State machine map:* TODO
+
 * *Symbol-scope map:* A map from 
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbols] 
 to their 

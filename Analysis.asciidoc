@@ -124,6 +124,8 @@ identifiers.
 (the global scope or a brace-delimited scope). Within each scope, there is 
 one name-symbol map for each name group (values, types, etc.).
 
+* *State Machine:* TODO
+
 * *Symbol:* A data structure that represents a definition. There is one kind of 
 symbol for each kind of definition. A module symbol for a module _M_ stores the 
 first AST

@@ -1,0 +1,6 @@
+The *State Machine Analysis Data Structure* represents the results of source analysis
+on an FPP state machine.
+
+It contains the following members.
+
+TODO
