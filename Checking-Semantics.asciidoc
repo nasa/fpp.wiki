@@ -37,7 +37,7 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 
 . https://github.com/nasa/fpp/wiki/Check-Component-Instance-Definitions[Check component instance definitions] for _a_ and _tul_.
 
-. https://github.com/nasa/fpp/wiki/Check-StateMachine_Definitions[Check statemachine definitions] for _a_ and _tul_.
+. https://github.com/nasa/fpp/wiki/Check-State-Machine-Definitions[Check state machine definitions] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Check-Topology-Definitions[Check topology definitions] for _a_ and _tul_.
 

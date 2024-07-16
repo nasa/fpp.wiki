@@ -1,6 +1,3 @@
-For implementation, see 
-https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/CheckSemantics/CheckSemantics.scala[`CheckStatemachineSemantics.scala`].
-
 == Input
 
 . A list _tul_ of translation units
