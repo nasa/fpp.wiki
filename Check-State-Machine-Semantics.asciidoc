@@ -1,0 +1,22 @@
+== Input
+
+. A list _tul_ of translation units
+
+== Output
+
+. If the semantic check passes, a https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[statemachine analysis data structure] _a_ representing the results of the analysis.
+
+. Otherwise an error and no output.
+
+== Procedure
+
+. Create an empty statemachine analysis data structure _a_.
+
+. https://github.com/nasa/fpp/wiki/Enter-Statemachine-Symbols[Enter statemachine symbols] for _a_ and _tul_.
+
+. https://github.com/nasa/fpp/wiki/Check-Statemachien-Uses[Check statemachine uses] for _a_ and _tul_.
+
+. https://github.com/nasa/fpp/wiki/Check-State-Definitions[Check state definitions] for _a_ and _tul_.
+
+. https://github.com/nasa/fpp/wiki/Check-Junction-Definitions[Check junction definitions] for _a_ and _tul_.
+
