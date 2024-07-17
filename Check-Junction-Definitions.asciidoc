@@ -1,38 +1,20 @@
-This algorithm traverses the state machine source model and checks junction definitions.
+This algorithm traverses a state machine definition and
+checks the junction definitions.
 
 == Input
 
-. A list _tul_ of translation units.
+. A state machine definition _smd_.
 
-. An 
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[analysis 
-data structure] _a_
-representing the results of analysis so far.
+. A
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
+machine analysis data structure]
+_sma_ representing the results of analysis so far.
 
 == Output
 
-. The analysis _a_ if the check passes; otherwise an error.
+. _sma_ if the check passes; otherwise an error.
 
 == Procedure
 
-. Visit each translation unit in _tul_ with input _a_,
-yielding either _a_ or an error.
-
-=== AST Visitor Methods
-
-Each method accepts an analysis data structure _a_ as input
-and yields either _a_ or an error as output.
-
-==== Translation Units
-
-For each translation unit _tu_, visit each
-definition appearing in _tu_.
-
-==== Junction Definitions
-
-. Cycle Detection: Any sequence of transitions that leads from a junction state back to itself, directly or indirectly, is illegal and must be detected. This includes:
-.. Direct cycles where a junction state transitions directly back to itself.
-.. Indirect cycles where a junction state transitions to another state, which eventually leads back to the original junction state.
-
-. Return _a_ as the result.
-
+TODO: Write out the algorithm. We can adapt the algorithm for
+checking use-def cycles.
