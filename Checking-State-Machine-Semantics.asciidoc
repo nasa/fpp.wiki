@@ -20,7 +20,7 @@ analysis.
 
 . https://github.com/nasa/fpp/wiki/Check-State-Machine-Uses[Check state machine uses] for _sma_ and _d_.
 
-. https://github.com/nasa/fpp/wiki/Check-State-Definitions[Check state definitions] for _sma_ and _d_.
+. https://github.com/nasa/fpp/wiki/Check-Initial-Transitions[Check initial transitions] for _sma_ and _d_.
 
 . https://github.com/nasa/fpp/wiki/Check-Junction-Definitions[Check junction definitions] for _sma_ and _d_.
 
