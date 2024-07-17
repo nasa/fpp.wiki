@@ -32,7 +32,7 @@ If _smm_ is a junction definition, then
 
 ... Visit the identifier following the keyword `if` in the guard name group.
 
-... Visit each of the two enter expressions the definition.
+... Visit each of the two enter expressions.
 
 .. *State definitions:* If _smm_ is a state definition _d_ 
 with name _n_, then
@@ -62,7 +62,23 @@ For other state machine members, do nothing.
 . *State definition members:* Visit a state definition member _sdm_
 as follows:
 
-.. TODO
+.. *Initial transition specifiers, junction definitions, and state definitions:*
+If _sdm_ is an initial transition specifier, junction definition, or
+state definition, then visit it as specified for the corresponding
+state machine member.
+
+.. *State transition specifiers:*
+If _smm_ is a state transition specifier, then do the following:
+
+... Let _n_ be the identifier following the keyword `on`.
+Visit _n_ in the signal name group.
+
+... If an `if` clause is present, then (a) let _n_ be the identifier
+following the keyword `if` and (b) visit _n_ in the guard name group.
+
+... If an enter expression is present, then visit it.
+Otherwise a `do` clause is present.
+Visit its identifier in the action name group.
 
 . *Enter expressions:* Visit an enter expression _e_ as follows:
 
@@ -85,6 +101,8 @@ https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def m
 of _sma_.
 
 . *Qualified identifiers:* Visit a qualified identifier _q_ in name group _G_
+as follows:
+
 .. *Unqualified names:* If _q_ is an unqualified name _n_, then visit
 the identifier _n_ in name group _G_.
 
