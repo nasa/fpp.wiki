@@ -1,6 +1,6 @@
 This algorithm traverses a state machine definition and checks that each use
 of a state machine symbol refers to a definition.
-It also constructs the use-def map in the state machine analysis
+It also constructs the use-def map in the state machine analysis.
 
 == Input
 
