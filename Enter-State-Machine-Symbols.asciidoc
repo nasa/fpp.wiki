@@ -57,7 +57,7 @@ scope] of _sma_.
 
 .. Add _n_ to the scope name list of _sma_.
 
-.. Visit each state definition member of _d_,
+.. Visit each state definition member _sdm_ of _d_,
 yielding a new state machine analysis _sma_.
 
 .. Remove _n_ from the scope name list of _a_.
@@ -74,7 +74,7 @@ map] of _sma_.
 
 === State Definition Members
 
-Visit a state definition _sdm_ as follows:
+Visit a state definition member _sdm_ as follows:
 
 . *Junction definitions and state definitions:*
 If _sdm_ is a junction definition _d_ or a state definition _d_, then
