@@ -85,7 +85,8 @@ Visit its identifier in the action name group.
 .. If the optional `do` clause is present in _e_, then visit its identifier in
 the action name group.
 
-.. Let _q_ be the qualified identifier appearing after `enter` in _e_.
+.. Let _q_ be the qualified identifier appearing after the keyword
+`enter` in _e_.
 Visit _q_ in the state name group.
 
 . *Identifiers:* Visit an identifier _n_ in name group _G_
