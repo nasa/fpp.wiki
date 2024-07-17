@@ -23,7 +23,7 @@ representing the results of analysis so far.
 
 . *Translation unit members:* Visit a translation unit member _tum_ as follows:
 
-.. *Module definitions:* Otherwise if _tum_ is a module definition _d_ with name _n_, then
+.. *Module definitions:* If _tum_ is a module definition _d_ with name _n_, then
 
 ... Look up the 
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[module 
@@ -45,7 +45,7 @@ scope] of _a_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_.
 
-.. *Enum definitions:* Otherwise if _tum_ is an enum definition _d_ with name _n_, then
+.. *Enum definitions:* If _tum_ is an enum definition _d_ with name _n_, then
 
 ... Visit the type of _d_ if it is present.
 
@@ -68,7 +68,7 @@ scope] of _a_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
 scope] of _a_.
 
-.. *Component definitions:* Otherwise if _tum_ is a component definition _d_ 
+.. *Component definitions:* If _tum_ is a component definition _d_ 
 with name _n_, then
 
 ... Construct the unique 
