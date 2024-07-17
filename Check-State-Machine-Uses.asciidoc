@@ -1,4 +1,4 @@
-This algorithm traverses a state machine definition checks that each use
+This algorithm traverses a state machine definition and checks that each use
 of a state machine symbol refers to a definition.
 It also constructs the use-def map in the state machine analysis
 
@@ -43,9 +43,7 @@ https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested
 scope] of _sma_.
 
 .. *Initial transition specifiers:*
-If _smm_ is an initial transition specifier, then
-visit the action as a unqualified name using the action name group and visit 
-the state as a qualified name using the state name group in _smm_.
+If _smm_ is an initial transition specifier, then visit its enter expression.
 
 .. *State transition specifiers:*
 If _smm_ is a state transition specifier, then
@@ -63,13 +61,22 @@ as a qualified name using the state name group in _smm_.
 .. *Other members:*
 For other state machine members, do nothing.
 
-. *Qualified identifiers:* Visit a qualified identifier _q_ as follows:
+. *Enter expressions:* Visit an enter expression _e_ as follows:
+
+.. If the optional `do` clause is present in _e_, then visit its identifier in
+the action name group.
+
+.. Let _q_ be the qualified identifier appearing after `enter` in _e_.
+Visit _q_ in the state name group.
+
+. *Qualified identifiers:* Visit a qualified identifier _q_ in name group _G_
+as follows:
 
 .. *Unqualified names:* If _q_ is an unqualified name _n_, then
 
 ... Look up the mapping from _n_ to _sym_ in the innermost 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
-scope] of _sma_ in the value name group.
+scope] of _sma_ in name group _G_.
 If no such mapping exists, then throw a semantic error.
 
 ... Record the mapping from _e_ to _sym_ in the
