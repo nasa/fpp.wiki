@@ -1,6 +1,6 @@
 This algorithm traverses a state machine definition checks that each use
-of a state machine symbol refers to definition.
-It also constructs the use-def map.
+of a state machine symbol refers to a definition.
+It also constructs the use-def map in the state machine analysis
 
 == Input
 
@@ -17,15 +17,10 @@ _sma_ representing the results of analysis so far.
 
 == Procedure
 
-. *Translation unit lists:* Visit each translation unit _tu_ in _tul_ in order.
+. *State machine definition members:* Visit a state machine member _smm_
+as follows:
 
-. *Translation units:* Visit a translation unit _tu_ by visiting its members _tum_.
-
-. *Translation unit members:* Visit a translation unit member _tum_ as follows:
-
-.. *State machine definitions:* Otherwise if _tum_ is a state machine definition _d_ then visit each translation unit member of _d_
-
-.. *State definitions:* Otherwise if _tum_ is a state definition _d_ 
+.. *State definitions:* If _smm_ is a state definition _d_ 
 with name _n_, then
 
 ... Construct the unique 
@@ -34,79 +29,74 @@ symbol] _sym_ corresponding to _d_.
 
 ... Look up the mapping from _sym_ to _s_ in the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
-map] of _a_.
+map] of _sma_.
 If no such mapping exists, then throw an internal error.
 
 ... Push _s_ onto the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
-scope] of _a_.
+scope] of _sma_.
 
 ... Visit each member of _d_.
 
 ... Pop _s_ off the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
-scope] of _a_.
+scope] of _sma_.
 
-.. *Action definitions:*
-If _tum_ is a action definition, then
-visit the type name use appearing in _tum_.
+.. *Initial transition specifiers:*
+If _smm_ is an initial transition specifier, then
+visit the action as a unqualified name using the action name group and visit 
+the state as a qualified name using the state name group in _smm_.
 
-.. *Guard definitions:*
-If _tum_ is a guard definition, then
-visit the type name use appearing in _tum_.
-
-.. *Signal definitions:*
-If _tum_ is a signal definition, then
-visit the type name use appearing in _tum_.
-
-.. *Initial transition specifications:*
-If _tum_ is a initial transition specification, then
-visit the action as a unqualified name using the action name group and visit the state as a qualified name using the state name group in _tum_.
-
-.. *State transition specifications:*
-If _tum_ is a state transition specification, then
-visit the signal as a unqualified name using the signal name group and visit the guard as a unqualified name using the guard name group, and visit the action as a unqualified name using the action name group, and visit the state as a qualified name in the state name group in _tum_.
+.. *State transition specifiers:*
+If _smm_ is a state transition specifier, then
+visit the signal as a unqualified name using the signal name group and visit 
+the guard as a unqualified name using the guard name group, and visit the 
+action as a unqualified name using the action name group, and visit the state 
+as a qualified name in the state name group in _smm_.
 
 .. *Junction definitions:*
-If _tum_ is a junction definition, then
-visit the guard as a unqualified name using the guard name group, and visit the action as a unqualified name using the action name group, and visit the state as a qualified name using the state name group in _tum_.
+If _smm_ is a junction definition, then
+visit the guard as a unqualified name using the guard name group, and visit the 
+action as a unqualified name using the action name group, and visit the state 
+as a qualified name using the state name group in _smm_.
 
+.. *Other members:*
+For other state machine members, do nothing.
 
+. *Qualified identifiers:* Visit a qualified identifier _q_ as follows:
 
-. *Expressions:* Visit an expression _e_ as follows:
-
-.. *Unqualified names:* If _e_ is an unqualified name _n_, then
+.. *Unqualified names:* If _q_ is an unqualified name _n_, then
 
 ... Look up the mapping from _n_ to _sym_ in the innermost 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
-scope] of _a_ in the value name group.
+scope] of _sma_ in the value name group.
 If no such mapping exists, then throw a semantic error.
 
 ... Record the mapping from _e_ to _sym_ in the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
-of _a_.
+of _sma_.
 
-.. *Dot expressions:* Otherwise if _e_ is a dot expression _e'.n_, then
+.. *Qualified names:* Otherwise if _q_ is a qualified name _q'.n_, then
 
-... Visit _e'_.
+... Visit _q'_.
 
-... Look up the mapping from _e'_ to _sym'_ in the 
+... Look up the mapping from _q'_ to _sym'_ in the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
-of _a_.
+of _sma_.
 If no such mapping exists, then throw an internal error.
 
 ... Look up the mapping from _sym'_ to _s_ in the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
-map] of _a_.
+map] of _sma_.
 If no such mapping exists, then throw a semantic error.
 
 ... Look up the mapping from _n_ to _sym_ in _s_.
 If no such mapping exists, then throw a semantic error.
 
-... Record the mapping from _e_ to _sym_ in the
+... Record the mapping from _q_ to _sym_ in the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
-of _a_.
+of _sma_.
 
 .. *Other expressions:* Otherwise visit each expression and type appearing in 
-_e_.
+_q_.
 
