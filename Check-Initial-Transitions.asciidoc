@@ -19,7 +19,7 @@ _sma_ representing the results of analysis so far.
 . Check that _smd_ has exactly one initial transition specifier
 in its members.
 
-Visit each of the state machine members _smm_ of _smd_ as specified below.
+. Visit each of the state machine members _smm_ of _smd_ as specified below.
 
 === Visiting State Machine Members
 
