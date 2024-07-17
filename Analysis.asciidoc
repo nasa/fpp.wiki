@@ -140,9 +140,8 @@ that represents a single flat scope within a state machine definition.
 State machine scopes operate in the same way as scopes.
 
 * *State machine symbol:* A data structure that represents a definition
-inside a state machine definition.
-There is one kind of state machine symbol for each kind of state machine
-definition.
+of a state machine element inside a state machine definition.
+There is one kind of state machine symbol for each kind of definition.
 
 * *State machine:* An FPP state machine.
 It stores a state machine analysis data structure

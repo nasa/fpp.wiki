@@ -40,7 +40,7 @@ for _a_ and _d_.
 . Use the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
 machine analysis]
-stored in _a_ to create a new state machine _m_.
+stored in the result of step 1 to create a new state machine _m_.
 
 . Construct the unique state machine symbol _s_ for _d_.
 

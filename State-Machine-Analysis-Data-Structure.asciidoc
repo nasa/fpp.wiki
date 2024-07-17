@@ -3,4 +3,26 @@ on an FPP state machine.
 
 It contains the following members.
 
-TODO
+* *Nested scope:* A
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine nested
+scope] object
+that represents the current position in a scope traversal.
+
+* *Parent symbol map:* A map from
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine
+symbols] to their parent state machine symbols.
+For example, the symbol for a state definition appearing inside a state
+definition _S_ is mapped to the symbol _S_.
+
+* *Scope name list:* A list of unqualified names representing the enclosing
+scopes, with the innermost name at the head of the list.
+The scope name list operates in the same way as the scope name list
+for the
+list is `[ B, A ]`.
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis data structure].
+
+* *Symbol-scope map:* A map from
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbols]
+to their
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine scopes].
+
