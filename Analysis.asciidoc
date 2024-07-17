@@ -1,17 +1,17 @@
-This page describes the algorithms and data structures for performing analysis 
+This page describes the algorithms and data structures for performing analysis
 on FPP source models.
 
 == Data Structures
 
-* *Abstract Syntax Tree (AST):* The structure representing
+* *Abstract syntax tree (AST):* The structure representing
 the abstract source syntax of an input model.
 The AST consists of nodes arranged in a tree with a parent-child
 relationship.
 
-* *Analysis Data Structure:* Defined 
+* *Analysis data structure:* Defined
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[here].
 
-* *AST Node:* 
+* *AST node:*
 An AST node represents an element of the source syntax.
 Each AST node has a unique integer identifier.
 
@@ -35,7 +35,7 @@ Each AST node has a unique integer identifier.
 
 . A map from record identifiers to records.
 
-* *Component Instance:* An FPP component instance.
+* *Component instance:* An FPP component instance.
 Contains a map from execution phases to init specifiers.
 
 * *Connection:* An FPP connection consisting
@@ -48,7 +48,7 @@ source instance, and a list of target instances.
 
 * *Container:* An FPP specifier for a data product container.
 
-* *Dictionary Data Structure:* Structure representing the dictionary produced for an FPP topology, consisting of:
+* *Dictionary data structure:* Structure representing the dictionary produced for an FPP topology, consisting of:
 
 . The set of type symbols used in the topology
 
@@ -66,78 +66,95 @@ source instance, and a list of target instances.
 
 * *Event:* An FPP specifier for an event report.
 
-* *Expression:* A syntactic expression. Expressions with identical 
+* *Expression:* A syntactic expression. Expressions with identical
 form (e.g., two instances of the literal value `3`) appearing at distinct
 nodes in the AST count as distinct expressions.
 
-* *File:* One of (a) an absolute path on the system where the analysis occurs; 
+* *File:* One of (a) an absolute path on the system where the analysis occurs;
 or (b) a special system file such as stdin or stdout.
 
 * *Init specifier:* An FPP init specifier.
 
 * *Internal port:* An internal port used in a component definition.
 
+* *Location map:* A map from AST nodes to their locations.
+
 * *Location:* A file and line number indicating the location of
 an AST node.
 
-* *Location map:* A map from AST nodes to their locations.
+* *Name-symbol map:* A local mapping of unqualified names to symbols. For any
+name-symbol map _s_ and name _n_, if the mapping _s[n]_ already exists, then
+it is an error to attempt to add a new mapping for _n_.
 
 * *Name:* A name, either qualified or unqualified.
 Names are not associated with nodes in the AST.
 For example, there is only one name `a.b.c`.
 
-* *Name-Symbol Map:* A local mapping of unqualified names to symbols. For any 
-name-symbol map _s_ and name _n_, if the mapping _s[n]_ already exists, then 
-it is an error to attempt to add a new mapping for _n_.
-
-* *Nested Scope:* A stack of scopes that represents the nesting of scopes 
-inside each other. Scopes are pushed on the stack (starting with the global 
-scope) when moving inwards in the nesting, and popped off the stack when 
-returning outwards. New mappings of names to symbols are added to the 
-innermost scope. Lookup of names _n_ starts with the innermost scope _S_, 
-moving to the next level up only if there is no entry for _n_ in _S_, and 
-finally giving up with an error if there is no entry for _n_ at the outermost 
+* *Nested scope:* A stack of scopes that represents the nesting of scopes
+inside each other. Scopes are pushed on the stack (starting with the global
+scope) when moving inwards in the nesting, and popped off the stack when
+returning outwards. New mappings of names to symbols are added to the
+innermost scope. Lookup of names _n_ starts with the innermost scope _S_,
+moving to the next level up only if there is no entry for _n_ in _S_, and
+finally giving up with an error if there is no entry for _n_ at the outermost
 scope.
 
 * *Parameter:* An FPP ground parameter specifier.
 
-* *Port:* An FPP port definition.
-
-* *Port Instance:* A instance of a port definition used in a component 
+* *Port instance:* A instance of a port definition used in a component
 definition.
 A port instance can be (1) a general instance of a port definition or (2)
 a special port instance or (3) an instance of an internal port.
 
-* *Qualified Identifier:* A qualified identifier appearing in the source 
+* *Port:* An FPP port definition.
+
+* *Qualified identifier:* A qualified identifier appearing in the source
 syntax.
-A qualified identifier is either an unqualified name (e.g., `a`) or a qualified 
+A qualified identifier is either an unqualified name (e.g., `a`) or a qualified
 identifier followed by an unqualified name (e.g., `a.b`).
 A qualified identifier represents a qualified name.
-Qualified identifiers representing the same qualified name (e.g., the name 
+Qualified identifiers representing the same qualified name (e.g., the name
 `a.b.c`) and appearing
 at distinct nodes in the AST count as distinct qualified
 identifiers.
 
 * *Record:* An FPP specifier for a data product record.
 
-* *Scope:* A collection of name-symbol maps that represents a single flat scope 
-(the global scope or a brace-delimited scope). Within each scope, there is 
+* *Scope:* A collection of name-symbol maps that represents a single flat scope
+(the global scope or a brace-delimited scope). Within each scope, there is
 one name-symbol map for each name group (values, types, etc.).
 
-* *State Machine:* An FPP state machine.
+* *State machine analysis data structure:* Defined
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[here].
+
+* *State machine name-symbol map:* A local mapping of unqualified names to symbols
+inside a state machine definition.
+State machine name-symbol maps operate in the same way as name-symbol maps.
+
+* *State machine nested scope:* A stack of scopes that represents the nesting of scopes
+inside a state machine definition.
+State machine nested scopes operate in the same way as nested scopes.
+
+* *State machine scope:* A collection of state machine name-symbol maps
+that represents a single flat scope within a state machine definition.
+State machine scopes operate in the same way as scopes.
+
+* *State machine symbol:* A data structure that represents a definition
+inside a state machine definition.
+There is one kind of state machine symbol for each kind of state machine
+definition.
+
+* *State machine:* An FPP state machine.
 It stores a state machine analysis data structure
 representing the results of analysis on the state machine.
 
-* *State machine Analysis Data Structure:* Defined 
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[here].
-
-* *Symbol:* A data structure that represents a definition. There is one kind of 
-symbol for each kind of definition. A module symbol for a module _M_ stores the 
+* *Symbol:* A data structure that represents a definition. There is one kind of
+symbol for each kind of definition. A module symbol for a module _M_ stores the
 first AST
-node encountered that adds definitions to _M_.  A non-module symbol stores the 
+node encountered that adds definitions to _M_.  A non-module symbol stores the
 unique AST node where the definition occurs.
 
-* *Telemetry Channel:* An FPP telemetry channel specifier.
+* *Telemetry channel:* An FPP telemetry channel specifier.
 
 * *Topology:* An FPP topology, consisting of the following:
 
@@ -169,20 +186,20 @@ of locally defined (i.e., not imported) connections.
 
 . The set of unconnected port instances.
 
-* *Type Name:* A syntactic type name. A type name is associated with a node 
-in the AST, so two different type names can refer to 
-the same type. For example, if the keyword `U32` appears at multiple nodes 
-in the AST, then there are multiple type names that all refer to the same 
+* *Type name:* A syntactic type name. A type name is associated with a node
+in the AST, so two different type names can refer to
+the same type. For example, if the keyword `U32` appears at multiple nodes
+in the AST, then there are multiple type names that all refer to the same
 type `U32`.
 
-* *Type:* An FPP type. Types include internal types such as _Integer_. Types 
-are not associated with nodes in the AST. For example, there is only one 
-type `U32`. Multiple type names can refer to the same type. Array types have 
+* *Type:* An FPP type. Types include internal types such as _Integer_. Types
+are not associated with nodes in the AST. For example, there is only one
+type `U32`. Multiple type names can refer to the same type. Array types have
 resolved constants for their size expressions.
 
-* *Use-Def Matching:* A data structure that matches the use of a symbol
+* *Use-def matching:* A data structure that matches the use of a symbol
 with the symbol it uses.
-A use-def matching stores an AST node identifier (the use), a qualified name 
+A use-def matching stores an AST node identifier (the use), a qualified name
 (the qualified
 name appearing in the use), and a symbol (the definition
 that the use refers to).

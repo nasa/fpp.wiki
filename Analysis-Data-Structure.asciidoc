@@ -61,7 +61,7 @@ list is `[ B, A ]`.
 
 * *State machine analysis:* A
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state
-machine analysis] object that represents the current state machine Analysis.
+machine analysis] object that represents the current state machine analysis.
 
 * *State machine map:* A map from
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbols]

@@ -28,7 +28,7 @@ and yields either _a_ or an error as output.
 For each translation unit _tu_, visit each
 definition appearing in _tu_.
 
-==== Statemachine Definitions
+==== State Machine Definitions
 
 . Check that the state machine member sequence contains exactly one initial transition specifier with a state entry which is a state machine state member
 
