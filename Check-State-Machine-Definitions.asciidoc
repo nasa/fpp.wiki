@@ -34,8 +34,8 @@ definition appearing in _tu_.
 
 For each state machine definition _d_
 
-. https://github.com/nasa/fpp/wiki/Check-State-Machine-Semantics[Check state machine semantics]
-for _d_.
+. https://github.com/nasa/fpp/wiki/Checking-State-Machine-Semantics[Check state 
+machine semantics] for _d_.
 
 . Use the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state

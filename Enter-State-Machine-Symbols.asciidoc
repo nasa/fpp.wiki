@@ -58,7 +58,7 @@ scope] of _sma_.
 
 .. Add _n_ to the scope name list of _sma_.
 
-.. Visit each state member of _d_,
+.. Visit each state definition member of _d_,
 yielding a new state machine analysis _sma_.
 
 .. Remove _n_ from the scope name list of _a_.
