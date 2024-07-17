@@ -1,6 +1,5 @@
-The *State Machine Analysis Data Structure* represents the results of source analysis
+The *State machine analysis data structure* represents the results of source analysis
 on an FPP state machine.
-
 It contains the following members.
 
 * *Nested scope:* A
@@ -18,7 +17,6 @@ definition _S_ is mapped to the symbol _S_.
 scopes, with the innermost name at the head of the list.
 The scope name list operates in the same way as the scope name list
 for the
-list is `[ B, A ]`.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis data structure].
 
 * *Symbol-scope map:* A map from

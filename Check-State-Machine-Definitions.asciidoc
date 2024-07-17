@@ -35,12 +35,12 @@ definition appearing in _tu_.
 For each state machine definition _d_
 
 . https://github.com/nasa/fpp/wiki/Check-State-Machine-Semantics[Check state machine semantics]
-for _a_ and _d_.
+for _d_.
 
 . Use the 
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
-machine analysis]
-stored in the result of step 1 to create a new state machine _m_.
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state
+machine analysis data structure] _sma_ resulting from step 1
+to create a new state machine _m_.
 
 . Construct the unique state machine symbol _s_ for _d_.
 

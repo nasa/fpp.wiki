@@ -1,22 +1,26 @@
 == Input
 
-. A list _tul_ of translation units
+. A state machine definition _d_
 
 == Output
 
-. If the semantic check passes, a https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[state machine analysis data structure] _a_ representing the results of the analysis.
+. If the semantic check passes, a 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
+machine analysis data structure] _sma_ representing the results of the 
+analysis.
 
 . Otherwise an error and no output.
 
+
 == Procedure
 
-. Create an empty state machine analysis data structure _a_.
+. Create an empty state machine analysis _sma_.
 
-. https://github.com/nasa/fpp/wiki/Enter-Statemachine-Symbols[Enter state machine symbols] for _a_ and _tul_.
+. https://github.com/nasa/fpp/wiki/Enter-State-Machine-Symbols[Enter state machine symbols] for _sma_ and _d_.
 
-. https://github.com/nasa/fpp/wiki/Check-Statemachien-Uses[Check state machine uses] for _a_ and _tul_.
+. https://github.com/nasa/fpp/wiki/Check-State-Machine-Uses[Check state machine uses] for _sma_ and _d_.
 
-. https://github.com/nasa/fpp/wiki/Check-State-Definitions[Check state definitions] for _a_ and _tul_.
+. https://github.com/nasa/fpp/wiki/Check-State-Definitions[Check state definitions] for _sma_ and _d_.
 
-. https://github.com/nasa/fpp/wiki/Check-Junction-Definitions[Check junction definitions] for _a_ and _tul_.
+. https://github.com/nasa/fpp/wiki/Check-Junction-Definitions[Check junction definitions] for _sma_ and _d_.
 

@@ -7,7 +7,7 @@ It also constructs the use-def map.
 . A list _tul_ of translation units.
 
 . An 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[analysis 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[analysis 
 data structure] _a_
 representing the results of analysis so far.
 
@@ -33,18 +33,18 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[state
 symbol] _sym_ corresponding to _d_.
 
 ... Look up the mapping from _sym_ to _s_ in the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[symbol-scope 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
 map] of _a_.
 If no such mapping exists, then throw an internal error.
 
 ... Push _s_ onto the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _a_.
 
 ... Visit each member of _d_.
 
 ... Pop _s_ off the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _a_.
 
 .. *Action definitions:*
@@ -78,12 +78,12 @@ visit the guard as a unqualified name using the guard name group, and visit the 
 .. *Unqualified names:* If _e_ is an unqualified name _n_, then
 
 ... Look up the mapping from _n_ to _sym_ in the innermost 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _a_ in the value name group.
 If no such mapping exists, then throw a semantic error.
 
 ... Record the mapping from _e_ to _sym_ in the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[use-def map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _a_.
 
 .. *Dot expressions:* Otherwise if _e_ is a dot expression _e'.n_, then
@@ -91,12 +91,12 @@ of _a_.
 ... Visit _e'_.
 
 ... Look up the mapping from _e'_ to _sym'_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[use-def map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _a_.
 If no such mapping exists, then throw an internal error.
 
 ... Look up the mapping from _sym'_ to _s_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[symbol-scope 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
 map] of _a_.
 If no such mapping exists, then throw a semantic error.
 
@@ -104,7 +104,7 @@ If no such mapping exists, then throw a semantic error.
 If no such mapping exists, then throw a semantic error.
 
 ... Record the mapping from _e_ to _sym_ in the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[use-def map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _a_.
 
 .. *Other expressions:* Otherwise visit each expression and type appearing in 

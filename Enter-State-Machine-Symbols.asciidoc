@@ -1,122 +1,73 @@
-This algorithm traverses a source model and enters symbols into their scopes.
+This algorithm traverses a state machine definition and enters state
+machine symbols into their scopes.
 
 == Input
 
-. A list _tul_ of translation units.
+. A state machine definition _smd_.
 
-. An 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[Statemachine analysis 
-data structure] _a_
-representing the results of analysis so far.
+. A
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
+machine analysis data structure]
+_sma_ representing the results of analysis so far.
 
 == Output
 
-. An updated state machine analysis data structure _a_ with symbols entered.
+. An updated state machine analysis _sma'_ with state machine symbols entered.
 
 == Procedure
 
-. *Translation unit lists:* Visit each translation unit _tu_ in _tul_ in order.
+Visit each state machine member _smm_ of _smd_ as follows:
 
-. *Translation units:* Visit a translation unit _tu_ by visiting its members _tum_.
+. *Action, guard, junction, and signal definitions:*
+If _smm_ is an action, guard, junction, or signal definition  _d_
+with name _n_, then
 
-. *Translation unit members:* Visit a translation unit member _tum_ as follows:
+.. Construct the unique
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbol] 
+_s_ of the correct kind for _d_.
 
-.. *State and Junction definitions:* If _tum_ is a state or junction definition _d_ with name _n_, 
+.. Add the mapping from _n_ to _s_ in the 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested
+scope] of _sma_ in the name group for the definition kind.
+
+.. If _smm_ is a junction definition that appears inside a state definition,
+then add _s_ to the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent symbol map]
+of _sma_.
+
+. *State definitions:* If _smm_ is a state definition _d_ with name _n_, 
 then
 
-... Look up the symbol _sym_ with unqualified name _n_
-in the innermost 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
-scope] of _a_ in the state name group.
+.. Construct the unique
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[state
+definition symbol] _sym_ for _d_.
 
-... If _sym_ exists and is a state symbol, then let _s_  be the 
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[scope] 
-corresponding to _sym_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[symbol-scope 
-map] of _a_.
+.. Add the mapping from _n_ to _sym_ in the innermost 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
+scope] of _sma_ in the state name group.
 
-... Otherwise if _sym_ exists then report an error.
+.. Add _sym_ to the 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent symbol map]
+of _sma_.
 
-... Otherwise
+.. Create a fresh state machine scope _s_.
 
-.... Let _s_ be a fresh 
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[scope].
+.. Push _s_ onto the 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
+scope] of _sma_.
 
-.... Construct a state symbol _sym_.
+.. Add _n_ to the scope name list of _sma_.
 
-.... Add the mapping from _n_ to _sym_ in the innermost 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
-scope] of _a_ in every state group.
+.. Visit each state member of _d_,
+yielding a new state machine analysis _sma_.
 
-.... Add _sym_ to the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[parent symbol map]
-of _a_.
+.. Remove _n_ from the scope name list of _a_.
 
-... Add _n_ to the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[scope
-name list] of _a_.
+.. Let _s'_ be the innermost nested scope of _sma_.
 
-... Push _s_ onto the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[nested 
-scope] of _a_.
+.. Add the mapping from _sym_ to _s'_ in the 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
+map] of _sma_.
 
-... Visit each State member of _d_, yielding a new analysis
-data structure _a_.
-
-.... Let _s'_ be the innermost nested scope of _a_.
-
-.... Add the mapping from _sym_ to _s'_ in the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[symbol-scope 
-map] of _a_.
-
-... Pop _s'_ off the nested scope of _a_.
-
-... Remove _n_ from the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[scope
-name list] of _a_.
-
-.. *Action definitions:* If _tum_ is a action
-definition _d_ with name _n_, then
-
-... Construct the unique
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol] 
-_s_ of the correct kind for _d_.
-
-... Add the mapping from _n_ to _s_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[global 
-scope] of _a_ in the action name group.
-
-... Add _s_ to the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[parent symbol map]
-of _a_.
-
-.. *Signal definitions:* If _tum_ is a signal
-definition _d_ with name _n_, then
-
-... Construct the unique
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol] 
-_s_ of the correct kind for _d_.
-
-... Add the mapping from _n_ to _s_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[global 
-scope] of _a_ in the signal name group.
-
-... Add _s_ to the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[parent symbol map]
-of _a_.
-
-.. *Guard definitions:* If _tum_ is a guard
-definition _d_ with name _n_, then
-
-... Construct the unique
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol] 
-_s_ of the correct kind for _d_.
-
-... Add the mapping from _n_ to _s_ in the 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[global 
-scope] of _a_ in the guard name group.
-
-... Add _s_ to the
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[parent symbol map]
-of _a_.
+.. Pop _s'_ off the nested scope of _sma_.
 

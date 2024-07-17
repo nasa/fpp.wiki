@@ -5,7 +5,7 @@ This algorithm traverses the state machine source model and checks state and sta
 . A list _tul_ of translation units.
 
 . An 
-https://github.com/nasa/fpp/wiki/Statemachine-Analysis-Data-Structure[analysis 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[analysis 
 data structure] _a_
 representing the results of analysis so far.
 
