@@ -6,8 +6,8 @@ It also constructs the use-def map.
 
 . A list _tul_ of translation units.
 
-. An 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis 
+. An
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis
 data structure] _a_
 representing the results of analysis so far.
 
@@ -25,69 +25,69 @@ representing the results of analysis so far.
 
 .. *Module definitions:* If _tum_ is a module definition _d_ with name _n_, then
 
-... Look up the 
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[module 
+... Look up the
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[module
 symbol] _sym_ associated with the unqualified name _n_ as described in
 *Expressions* below.
 
 ... Look up the mapping from _sym_ to _s_ in the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope
 map] of _a_.
 If no such mapping exists, then throw an internal error.
 
-... Push _s_ onto the 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+... Push _s_ onto the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
 ... Visit each translation unit member of _d_.
 
-... Pop _s_ off the 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+... Pop _s_ off the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
 .. *Enum definitions:* If _tum_ is an enum definition _d_ with name _n_, then
 
 ... Visit the type of _d_ if it is present.
 
-... Construct the unique 
+... Construct the unique
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[enum
 symbol] _sym_ corresponding to _d_.
 
 ... Look up the mapping from _sym_ to _s_ in the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope
 map] of _a_.
 If no such mapping exists, then throw an internal error.
 
-... Push _s_ onto the 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+... Push _s_ onto the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
 ... Visit each enumerated constant definition of _d_.
 
-... Pop _s_ off the 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+... Pop _s_ off the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
-.. *Component definitions:* If _tum_ is a component definition _d_ 
+.. *Component definitions:* If _tum_ is a component definition _d_
 with name _n_, then
 
-... Construct the unique 
+... Construct the unique
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[component
 symbol] _sym_ corresponding to _d_.
 
 ... Look up the mapping from _sym_ to _s_ in the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope
 map] of _a_.
 If no such mapping exists, then throw an internal error.
 
-... Push _s_ onto the 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+... Push _s_ onto the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
 ... Visit each member of _d_.
 
-... Pop _s_ off the 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+... Pop _s_ off the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
 .. *Component instance definitions:*
@@ -100,12 +100,12 @@ If _tum_ is a topology definition, then
 visit all the type names, expressions, and component instance
 uses appearing in _tum_.
 
-.. *Other definitions:* 
+.. *Other definitions:*
 If _tum_ is an abstract type, array,
 constant, or port definition, then visit all the
 type names and expressions appearing in _tum_.
 
-. *Enumerated constant definitions:* Visit an enumerated constant definition 
+. *Enumerated constant definitions:* Visit an enumerated constant definition
 _d_ as follows:
 
 .. If _d_ contains an expression _e_, then visit _e_.
@@ -115,15 +115,15 @@ _d_ as follows:
 .. If _cm_ corresponds to a translation member _tum_, then visit _cm_
 in the same manner as _tum_.
 
-.. Otherwise visit all the expressions, types, port uses, and state machine uses 
+.. Otherwise visit all the expressions, types, port uses, and state machine uses
 appearing in _cm_.
 
 . *Expressions:* Visit an expression _e_ as follows:
 
 .. *Unqualified names:* If _e_ is an unqualified name _n_, then
 
-... Look up the mapping from _n_ to _sym_ in the innermost 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+... Look up the mapping from _n_ to _sym_ in the innermost
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_ in the value name group.
 If no such mapping exists, then throw a semantic error.
 
@@ -135,13 +135,13 @@ of _a_.
 
 ... Visit _e'_.
 
-... Look up the mapping from _e'_ to _sym'_ in the 
+... Look up the mapping from _e'_ to _sym'_ in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
 of _a_.
 If no such mapping exists, then throw an internal error.
 
-... Look up the mapping from _sym'_ to _s_ in the 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope 
+... Look up the mapping from _sym'_ to _s_ in the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope
 map] of _a_.
 If no such mapping exists, then throw a semantic error.
 
@@ -152,7 +152,7 @@ If no such mapping exists, then throw a semantic error.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
 of _a_.
 
-.. *Other expressions:* Otherwise visit each expression and type appearing in 
+.. *Other expressions:* Otherwise visit each expression and type appearing in
 _e_.
 
 . *Type names:* Visit a type name _tn_ as follows:
