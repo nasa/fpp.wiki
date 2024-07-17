@@ -19,7 +19,7 @@ _sma_ representing the results of analysis so far.
 
 Visit each of the state machine members _smm_ of _smd_ as specified below.
 
-=== State Machine Members
+=== Visiting State Machine Members
 
 Visit a state machine member _smm_ as follows:
 
@@ -58,7 +58,7 @@ scope] of _sma_.
 . *Other members:*
 For other state machine members, do nothing.
 
-=== State Definition Members
+=== Visiting State Definition Members
 
 Visit a state definition member _sdm_ as follows:
 
@@ -80,7 +80,7 @@ in the guard name group.
 Otherwise a `do` clause is present.
 Visit its identifier in the action name group.
 
-=== Enter Expressions
+=== Visiting Enter Expressions
 
 Visit an enter expression _e_ as follows:
 
@@ -91,7 +91,7 @@ the action name group.
 `enter` in _e_.
 Visit _q_ in the state name group.
 
-=== Identifiers
+=== Visiting Identifiers
 
 Visit an identifier _n_ in name group _G_ as follows:
 
@@ -104,7 +104,7 @@ If no such mapping exists, then throw a semantic error.
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _sma_.
 
-=== Qualified Identifiers
+=== Visiting Qualified Identifiers
 
 Visit a qualified identifier _q_ in name group _G_ as follows:
 
