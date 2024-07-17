@@ -12,20 +12,58 @@ _sma_ representing the results of analysis so far.
 
 == Output
 
-. _sma_ with the transition graph updated if the check passes; otherwise an error.
+. _sma_ with the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[transition
+graph]
+updated if the check passes; otherwise an error.
 
 == Procedure
 
 . Visit all the enter expressions that are transitively part of _smd_
 and construct the transition graph.
 
-. Visit the nodes in the transition graph and compute a map that
-records, for each state definition and junction definition _d_ in the graph,
-the number of graph edges that have _d_ as their terminal nodes.
-Check that each number stored in the map is at least 1.
+. Check that the transition graph is connected.
 
 . Check for illegal cycles in the transition graph.
 
-.. TODO
-
 . Update the transition graph in _sma_.
+
+=== Checking That the Graph is Connected
+
+. Visit the nodes in the transition graph and compute a map that
+records, for each state definition and junction definition _d_ in the graph,
+the number of graph edges that have _d_ as their terminal nodes.
+
+. Check that each number stored in the map is at least 1.
+
+=== Checking for Illegal Cycles
+
+. Create and the following data structures, initially empty:
+
+.. *path*: A list of graph edges representing the current path being traversed.
+A graph edge stores an initial node and a terminal node.
+
+.. *path node set*: The set of nodes in the current path.
+
+.. *visited node set*: The set of nodes visited so far.
+
+. For each junction definition node _n_ in the transition graph
+
+.. Check whether _n_ appears in the path node set.
+If so, then the path node list represents an illegal cycle.
+Throw a semantic error.
+Use the path node list to construct the cycle for the error message.
+
+..  Otherwise if _n_ is not in the visited node set, then
+
+... Add _n_ to the path node set.
+
+... For each edge _e = (n,n')_ such that _n'_ is a junction definition
+
+.... Add _e_ to the path.
+
+.... Visit _n'_.
+
+... Add _n_ to the visited node set.
+
+.. Otherwise we have already visited _n_; do nothing.
