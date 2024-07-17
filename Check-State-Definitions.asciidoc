@@ -1,4 +1,4 @@
-This algorithm traverses the statemachine source model and checks state and statemachine definitions.
+This algorithm traverses the state machine source model and checks state and state machine definitions.
 
 == Input
 
@@ -30,7 +30,7 @@ definition appearing in _tu_.
 
 ==== Statemachine Definitions
 
-. Check that the statemachine member sequence contains exactly one initial transition specifier with a state entry which is a statemachine state member
+. Check that the state machine member sequence contains exactly one initial transition specifier with a state entry which is a state machine state member
 
 . Return _a_ as the result.
 

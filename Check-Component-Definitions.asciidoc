@@ -27,7 +27,7 @@ output.
 
 ==== Translation Units
 
-For each translation unit _tu_, visit each
+For each translation unit _tu_, visit each component
 definition appearing in _tu_.
 
 ==== Component Definitions

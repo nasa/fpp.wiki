@@ -124,9 +124,12 @@ identifiers.
 (the global scope or a brace-delimited scope). Within each scope, there is 
 one name-symbol map for each name group (values, types, etc.).
 
-* *State Machine:* TODO
-One of the fields of the state machine is the
-link:State-Machine-Analysis-Data-Structure.html[state machine analysis data structure].
+* *State Machine:* An FPP state machine.
+It stores a state machine analysis data structure
+representing the results of analysis on the state machine.
+
+* *State machine Analysis Data Structure:* Defined 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[here].
 
 * *Symbol:* A data structure that represents a definition. There is one kind of 
 symbol for each kind of definition. A module symbol for a module _M_ stores the 

@@ -1,4 +1,4 @@
-This algorithm traverses the statemachine source model and checks junction definitions.
+This algorithm traverses the state machine source model and checks junction definitions.
 
 == Input
 

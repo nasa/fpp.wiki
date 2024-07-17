@@ -11,7 +11,7 @@ representing the results of analysis so far.
 
 == Output
 
-. An updated statemachine analysis data structure _a_ with symbols entered.
+. An updated state machine analysis data structure _a_ with symbols entered.
 
 == Procedure
 
