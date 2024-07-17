@@ -1,19 +1,19 @@
-This algorithm traverses a state machine source model and checks that each use
-refers to definition.
+This algorithm traverses a state machine definition checks that each use
+of a state machine symbol refers to definition.
 It also constructs the use-def map.
 
 == Input
 
-. A list _tul_ of translation units.
+. A state machine definition _smd_.
 
-. An 
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[analysis 
-data structure] _a_
-representing the results of analysis so far.
+. A
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
+machine analysis data structure]
+_sma_ representing the results of analysis so far.
 
 == Output
 
-. An analysis state machine data structure _a_ with updated use-def map.
+. A state machine analysis data structure _sma_ with updated use-def map.
 
 == Procedure
 
@@ -109,16 +109,4 @@ of _a_.
 
 .. *Other expressions:* Otherwise visit each expression and type appearing in 
 _e_.
-
-. *Type names:* Visit a type name _tn_ as follows:
-
-.. *Unqualified names:* Use the same algorithm as for unqualified
-name expressions, but use the type name group instead of the
-value name group.
-
-.. *Qualified names:* Use the same algorithm as for dot expressions,
-but use the type name group instead of the value name group.
-
-.. *Other types*: Nothing to do.
-
 
