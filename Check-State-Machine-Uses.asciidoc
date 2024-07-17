@@ -17,14 +17,22 @@ _sma_ representing the results of analysis so far.
 
 == Procedure
 
-. *State machine definition members:* Visit a state machine member _smm_
+. *State machine definitions:*
+Visit a state machine definition _smd_ by visiting its state machine
+members.
+
+. *State machine members:* Visit a state machine member _smm_
 as follows:
 
 .. *Initial transition specifiers:*
 If _smm_ is an initial transition specifier, then visit its enter expression.
 
 .. *Junction definitions:*
-If _smm_ is a junction definition, then TODO.
+If _smm_ is a junction definition, then
+
+... Visit the identifier following the keyword `if` in the guard name group.
+
+... Visit each of the two enter expressions the definition.
 
 .. *State definitions:* If _smm_ is a state definition _d_ 
 with name _n_, then
@@ -51,7 +59,10 @@ scope] of _sma_.
 .. *Other members:*
 For other state machine members, do nothing.
 
-. *State definition members:* TODO
+. *State definition members:* Visit a state definition member _sdm_
+as follows:
+
+.. TODO
 
 . *Enter expressions:* Visit an enter expression _e_ as follows:
 
@@ -61,19 +72,21 @@ the action name group.
 .. Let _q_ be the qualified identifier appearing after `enter` in _e_.
 Visit _q_ in the state name group.
 
-. *Qualified identifiers:* Visit a qualified identifier _q_ in name group _G_
+. *Identifiers:* Visit an identifier _n_ in name group _G_
 as follows:
 
-.. *Unqualified names:* If _q_ is an unqualified name _n_, then
-
-... Look up the mapping from _n_ to _sym_ in the innermost 
+.. Look up the mapping from _n_ to _sym_ in the innermost 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _sma_ in name group _G_.
 If no such mapping exists, then throw a semantic error.
 
-... Record the mapping from _e_ to _sym_ in the
+.. Record the mapping from _n_ to _sym_ in the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _sma_.
+
+. *Qualified identifiers:* Visit a qualified identifier _q_ in name group _G_
+.. *Unqualified names:* If _q_ is an unqualified name _n_, then visit
+the identifier _n_ in name group _G_.
 
 .. *Qualified names:* Otherwise if _q_ is a qualified name _q'.n_, then
 
