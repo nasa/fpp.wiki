@@ -30,8 +30,7 @@ _s_ of the correct kind for _d_.
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested
 scope] of _sma_ in the name group for the definition kind.
 
-.. If _smm_ is a junction definition that appears inside a state definition,
-then add _s_ to the
+.. If _smm_ is a junction definition, then add _s_ to the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent symbol map]
 of _sma_.
 
