@@ -17,117 +17,117 @@ _sma_ representing the results of analysis so far.
 
 == Procedure
 
-. *State machine definitions:*
-Visit a state machine definition _smd_ by visiting its state machine
-members.
+Visit each of the state machine members _smm_ of _smd_ as specified below.
 
-. *State machine members:* Visit a state machine member _smm_
-as follows:
+=== State Machine Members
 
-.. *Initial transition specifiers:*
+Visit a state machine member _smm_ as follows:
+
+. *Initial transition specifiers:*
 If _smm_ is an initial transition specifier, then visit its enter expression.
 
-.. *Junction definitions:*
+. *Junction definitions:*
 If _smm_ is a junction definition, then
 
-... Visit the identifier following the keyword `if` in the guard name group.
+.. Visit the identifier following the keyword `if` in the guard name group.
 
-... Visit each of the two enter expressions.
+.. Visit each of the two enter expressions.
 
-.. *State definitions:* If _smm_ is a state definition _d_ 
+. *State definitions:* If _smm_ is a state definition _d_ 
 with name _n_, then
 
-... Construct the unique 
+.. Construct the unique 
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[state
 symbol] _sym_ corresponding to _d_.
 
-... Look up the mapping from _sym_ to _s_ in the
+.. Look up the mapping from _sym_ to _s_ in the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
 map] of _sma_.
 If no such mapping exists, then throw an internal error.
 
-... Push _s_ onto the 
+.. Push _s_ onto the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _sma_.
 
-... Visit each member of _d_.
+.. Visit each member of _d_.
 
-... Pop _s_ off the 
+.. Pop _s_ off the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _sma_.
 
-.. *Other members:*
+. *Other members:*
 For other state machine members, do nothing.
 
-. *State definition members:* Visit a state definition member _sdm_
-as follows:
+=== State Definition Members
 
-.. *Initial transition specifiers, junction definitions, and state definitions:*
+Visit a state definition member _sdm_ as follows:
+
+. *Initial transition specifiers, junction definitions, and state definitions:*
 If _sdm_ is an initial transition specifier, junction definition, or
 state definition, then visit it as specified for the corresponding
 state machine member.
 
-.. *State transition specifiers:*
+. *State transition specifiers:*
 If _smm_ is a state transition specifier, then do the following:
 
-... Let _n_ be the identifier following the keyword `on`.
+.. Let _n_ be the identifier following the keyword `on`.
 Visit _n_ in the signal name group.
 
-... If an `if` clause is present, then (a) let _n_ be the identifier
-following the keyword `if` and (b) visit _n_ in the guard name group.
+.. If an `if` clause is present, then visit its identifier
+in the guard name group.
 
-... If an enter expression is present, then visit it.
+.. If an enter expression is present, then visit it.
 Otherwise a `do` clause is present.
 Visit its identifier in the action name group.
 
-. *Enter expressions:* Visit an enter expression _e_ as follows:
+=== Enter Expressions
 
-.. If the optional `do` clause is present in _e_, then visit its identifier in
+Visit an enter expression _e_ as follows:
+
+. If the optional `do` clause is present in _e_, then visit its identifier in
 the action name group.
 
-.. Let _q_ be the qualified identifier appearing after the keyword
+. Let _q_ be the qualified identifier appearing after the keyword
 `enter` in _e_.
 Visit _q_ in the state name group.
 
-. *Identifiers:* Visit an identifier _n_ in name group _G_
-as follows:
+=== Identifiers
 
-.. Look up the mapping from _n_ to _sym_ in the innermost 
+Visit an identifier _n_ in name group _G_ as follows:
+
+. Look up the mapping from _n_ to _sym_ in the innermost 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested 
 scope] of _sma_ in name group _G_.
 If no such mapping exists, then throw a semantic error.
 
-.. Record the mapping from _n_ to _sym_ in the
+. Record the mapping from _n_ to _sym_ in the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _sma_.
 
-. *Qualified identifiers:* Visit a qualified identifier _q_ in name group _G_
-as follows:
+=== Qualified Identifiers
 
-.. *Unqualified names:* If _q_ is an unqualified name _n_, then visit
+Visit a qualified identifier _q_ in name group _G_ as follows:
+
+. *Unqualified names:* If _q_ is an unqualified name _n_, then visit
 the identifier _n_ in name group _G_.
 
-.. *Qualified names:* Otherwise if _q_ is a qualified name _q'.n_, then
+. *Qualified names:* Otherwise if _q_ is a qualified name _q'.n_, then
 
-... Visit _q'_.
+.. Visit _q'_.
 
-... Look up the mapping from _q'_ to _sym'_ in the 
+.. Look up the mapping from _q'_ to _sym'_ in the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _sma_.
 If no such mapping exists, then throw an internal error.
 
-... Look up the mapping from _sym'_ to _s_ in the 
+.. Look up the mapping from _sym'_ to _s_ in the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[symbol-scope 
 map] of _sma_.
 If no such mapping exists, then throw a semantic error.
 
-... Look up the mapping from _n_ to _sym_ in _s_.
+.. Look up the mapping from _n_ to _sym_ in _s_.
 If no such mapping exists, then throw a semantic error.
 
-... Record the mapping from _q_ to _sym_ in the
+.. Record the mapping from _q_ to _sym_ in the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _sma_.
-
-.. *Other expressions:* Otherwise visit each expression and type appearing in 
-_q_.
-

@@ -16,7 +16,7 @@ _sma_ representing the results of analysis so far.
 
 == Procedure
 
-Visit each of the state machine members _smm_ of _smd_.
+Visit each of the state machine members _smm_ of _smd_ as specified below.
 
 === State Machine Members
 
