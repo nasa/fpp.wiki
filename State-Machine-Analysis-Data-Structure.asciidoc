@@ -33,3 +33,7 @@ to the
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbols] 
 representing their definitions.
 
+* *Transition graph:* A map from
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbols] 
+to sets of state machine symbols that represents the possible transitions
+in the state machine.

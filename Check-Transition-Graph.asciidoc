@@ -1,0 +1,31 @@
+This algorithm constructs and checks the transition graph
+for a state machine definition.
+
+== Input
+
+. A state machine definition _smd_.
+
+. A
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
+machine analysis data structure]
+_sma_ representing the results of analysis so far.
+
+== Output
+
+. _sma_ with the transition graph updated if the check passes; otherwise an error.
+
+== Procedure
+
+. Visit all the enter expressions that are transitively part of _smd_
+and construct the transition graph.
+
+. Visit the nodes in the transition graph and compute a map that
+records, for each state definition and junction definition _d_ in the graph,
+the number of graph edges that have _d_ as their terminal nodes.
+Check that each number stored in the map is at least 1.
+
+. Check for illegal cycles in the transition graph.
+
+.. TODO
+
+. Update the transition graph in _sma_.
