@@ -35,7 +35,7 @@ https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested
 scope] of _sma_ in the correct name group for the definition kind.
 There is a separate name group for each of actions, guards, and signal
 definitions.
-Junction definitions reside in the state name space.
+Junction definitions reside in the state name group.
 
 . *State definitions:* If _smm_ is a state definition _d_ with name _n_, 
 then
