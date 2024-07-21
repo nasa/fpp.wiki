@@ -37,6 +37,10 @@ There is a separate name group for each of actions, guards, and signal
 definitions.
 Junction definitions reside in the state name group.
 
+.. Add _s_ to the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent
+symbol map] of _sma_.
+
 . *State definitions:* If _smm_ is a state definition _d_ with name _n_, 
 then
 
