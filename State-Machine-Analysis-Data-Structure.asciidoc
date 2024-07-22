@@ -27,7 +27,7 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine scopes].
 * *Use-def map:* A map from uses 
 (https://github.com/nasa/fpp/wiki/Analysis#data-structures[identifiers]
 and 
-(https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
 identifiers] that refer to definitions of state machine symbols)
 to the 
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbols] 
