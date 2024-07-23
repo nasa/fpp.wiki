@@ -12,9 +12,9 @@ image::diagrams/fpp.png[]
 
 This motto, derived from the Fundamental Theorem of Calculus, explains the name F Prime Prime, or FPP:
 
-* By "integrating" an _F''_ model (i.e., running the FPP tools), you
-get an _F'_ deployment that is partially implemented.
-* By "integrating" the generated _F'_ deployment (i.e., completing the implementation),
+* By "`integrating`" an F&Prime; model (i.e., running the FPP tools), you
+get an F&prime; deployment that is partially implemented.
+* By "`integrating`" the generated F&prime; deployment (i.e., completing the implementation),
 you get a FSW application.
 
 == For Users and Implementers
