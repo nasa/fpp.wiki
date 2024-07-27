@@ -56,7 +56,7 @@ https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[signal-t
 maps].
 The keys in the map are leaf states.
 For each key _S_, the corresponding signal-transition map
-records, for each signal, the transition out of _S_ in the
-flattened state machine.
+records, for each signal _s_, the transition out of _S_ on signal _s_
+in the flattened state machine.
 Each transition records all the entry and exit actions implied 
 by the state hierarchy.

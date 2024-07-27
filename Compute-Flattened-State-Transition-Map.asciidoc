@@ -63,8 +63,8 @@ same signal specified higher in the tree.
 To construct a state transition from _sd_ to _D_ with actions _A_,
 do the following:
 
-. Compute the state definition _sd'_ which is the least common ancestor of _sd_ and _D_
-in the AST.
+. Compute the state definition _sd'_ which is the lowest common ancestor
+of _sd_ and _D_ in the AST.
 
 . Let _A'_ be the list of exit actions, in order, seen when passing from
 _sd_ to _sd'_.
