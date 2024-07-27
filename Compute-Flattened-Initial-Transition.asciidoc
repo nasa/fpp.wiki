@@ -19,7 +19,7 @@ updated.
 
 == Procedure
 
-Visit the initial transition specifier _I_ of _smd_.
+Visit the initial transition specifier member of _smd_.
 
 === Visiting Initial Transition Specifiers
 
