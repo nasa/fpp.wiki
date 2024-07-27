@@ -54,9 +54,9 @@ The initial value is _None_.
 A map from state definition symbols to 
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[signal-transition
 maps].
-Each state definition in the map is a leaf state.
-For each state definition in the map, the corresponding signal-transition map
-records, for each signal, the transition out of the leaf state in the
+The keys in the map are leaf states.
+For each key _S_, the corresponding signal-transition map
+records, for each signal, the transition out of _S_ in the
 flattened state machine.
 Each transition records all the entry and exit actions implied 
 by the state hierarchy.
