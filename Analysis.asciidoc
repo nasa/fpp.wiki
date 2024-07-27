@@ -124,29 +124,6 @@ identifiers.
 (the global scope or a brace-delimited scope). Within each scope, there is
 one name-symbol map for each name group (values, types, etc.).
 
-* *State machine analysis data structure:* Defined
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[here].
-
-* *State machine name-symbol map:* A local mapping of unqualified names to symbols
-inside a state machine definition.
-State machine name-symbol maps operate in the same way as name-symbol maps.
-
-* *State machine nested scope:* A stack of scopes that represents the nesting of scopes
-inside a state machine definition.
-State machine nested scopes operate in the same way as nested scopes.
-
-* *State machine scope:* A collection of state machine name-symbol maps
-that represents a single flat scope within a state machine definition.
-State machine scopes operate in the same way as scopes.
-
-* *State machine symbol:* A data structure that represents a definition
-of a state machine element inside a state machine definition.
-There is one kind of state machine symbol for each kind of definition.
-
-* *State machine:* An FPP state machine.
-It stores a state machine analysis data structure
-representing the results of analysis on the state machine.
-
 * *Symbol:* A data structure that represents a definition. There is one kind of
 symbol for each kind of definition. A module symbol for a module _M_ stores the
 first AST
@@ -204,6 +181,59 @@ name appearing in the use), and a symbol (the definition
 that the use refers to).
 
 * *Value:* An FPP value.
+
+== State Machine Data Structures
+
+* *Initial transition:*
+A data structure representing an initial transition in a state machine.
+It stores an initial transition specifier,
+a list of actions, and a state or junction.
+
+* *Signal-transiton map:*
+A map from signals to transition.
+For each signal in the map, the corresponding transition is
+the transition on that signal.
+
+* *State machine analysis data structure:* Defined
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[here].
+
+* *State machine name-symbol map:* A local mapping of unqualified names to symbols
+inside a state machine definition.
+State machine name-symbol maps operate in the same way as name-symbol maps.
+
+* *State machine nested scope:* A stack of scopes that represents the nesting of scopes
+inside a state machine definition.
+State machine nested scopes operate in the same way as nested scopes.
+
+* *State machine scope:* A collection of state machine name-symbol maps
+that represents a single flat scope within a state machine definition.
+State machine scopes operate in the same way as scopes.
+
+* *State machine symbol:* A data structure that represents a definition
+of a state machine element inside a state machine definition.
+There is one kind of state machine symbol for each kind of definition.
+
+* *State machine:* An FPP state machine.
+It stores a state machine analysis data structure
+representing the results of analysis on the state machine.
+
+* *State or junction:* A data structure that represents either a
+state definition symbol or a junction definition symbol.
+
+* *State transition:*
+A data structure representing a state transition in a state mchine.
+It stores a state or junction, a list of actions, and a state or junction.
+The first state or junction is the source of the transition.
+The second state or junction is the destination of the transition.
+
+* *Transition graph node:*
+A data structure that represents a node in the transition graph.
+It stores an initial transition specifier, a state definition,
+or a junction definition.
+
+* *Transition graph:* A map from transition graph nodes to sets of
+transition graph nodes that represents the possible transitions
+in the state machine.
 
 == Algorithms
 

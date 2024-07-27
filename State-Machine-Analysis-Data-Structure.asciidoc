@@ -3,12 +3,12 @@ on an FPP state machine.
 It contains the following members.
 
 * *Nested scope:* A
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine nested
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine nested
 scope] object
 that represents the current position in a scope traversal.
 
 * *Parent symbol map:* A map from
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine
 symbols] to their parent state machine symbols.
 For example, the symbol for a state definition appearing inside a state
 definition _S_ is mapped to the symbol _S_.
@@ -20,9 +20,9 @@ for the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis data structure].
 
 * *Symbol-scope map:* A map from
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbols]
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine symbols]
 to their
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine scopes].
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine scopes].
 
 * *Use-def map:* A map from uses 
 (https://github.com/nasa/fpp/wiki/Analysis#data-structures[identifiers]
@@ -30,13 +30,30 @@ and
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
 identifiers] that refer to definitions of state machine symbols)
 to the 
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbols] 
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine symbols] 
 representing their definitions.
 
-* *Transition graph:* A map from transition graph nodes to sets of
-transition graph nodes that represents the possible transitions
-in the state machine.
-A transition graph node is one of the following kinds of
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[state machine symbols]:
-an initial transition symbol, a state definition symbol, or a junction
-definition symbol.
+* *Transition graph:* The
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition
+graph] for the state machine.
+
+* *Enter expression type map:*
+A map from node identifiers representing enter expressions to type options.
+
+* *Flattened initial transition:*
+The initial transition in the flattened state machine corresponding
+to the state machine.
+This transition goes to a leaf state or junction, and it
+records all the actions implied by the entry actions
+and initial transition specifiers in the state machine.
+
+* *Flattened state transition map:*
+A map from state definition symbols to 
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[signal-transition
+maps].
+Each state definition in the map is a leaf state.
+For each state definition in the map, the corresponding signal-transition map
+records, for each signal, the transition out of the leaf state in the
+flattened state machine corresponding to the state machine.
+Each transition records all the entry and exit actions implied 
+by the state hierarchy.

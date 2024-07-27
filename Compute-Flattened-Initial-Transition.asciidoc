@@ -1,0 +1,22 @@
+This algorithm computes the initial transition for the flattened state machine
+corresponding to a state machine definition.
+
+== Input
+
+. A state machine definition _smd_.
+
+. A
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
+machine analysis data structure]
+_sma_ representing the results of analysis so far.
+
+== Output
+
+. _sma_ with the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[flattened 
+initial transition]
+updated.
+
+== Procedure
+
+TODO
