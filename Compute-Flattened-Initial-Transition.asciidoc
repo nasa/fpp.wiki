@@ -19,4 +19,29 @@ updated.
 
 == Procedure
 
-TODO
+Visit the initial transition specifier _I_ of _smd_.
+
+=== Visiting Initial Transition Specifiers
+
+. Let _A_ be the actions and _D_ be the destination of the
+initial transition specifier being visited.
+
+. Let _T_ be the following:
+
+.. If the initial transition of _sma_ is _None_, then
+let _T_ be a new initial transition with actions
+_A_ and destination _D_.
+
+.. Otherwise the initial transition of _sma_ is
+_Some(T')_.
+Let _T_ be the transition whose actions are the
+actions of _T'_ followed by _A_ and whose destination is _D_.
+
+. If _D_ is a state, then
+
+.. Add the entry actions of _D_ to the end of the actions
+of _T_.
+
+.. Set the flattened initial transition of _sma_ to _Some(T)_.
+
+.. If _D_ has an initial transition specifier, then visit it.

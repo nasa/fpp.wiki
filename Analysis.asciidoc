@@ -189,7 +189,7 @@ A data structure representing an initial transition in a state machine.
 It stores an initial transition specifier,
 a list of actions, and a state or junction.
 
-* *Signal-transiton map:*
+* *Signal-transition map:*
 A map from signals to transition.
 For each signal in the map, the corresponding transition is
 the transition on that signal.
@@ -221,15 +221,15 @@ representing the results of analysis on the state machine.
 state definition symbol or a junction definition symbol.
 
 * *State transition:*
-A data structure representing a state transition in a state mchine.
+A data structure representing a state transition in a state machine.
 It stores a state or junction, a list of actions, and a state or junction.
 The first state or junction is the source of the transition.
 The second state or junction is the destination of the transition.
 
 * *Transition graph node:*
 A data structure that represents a node in the transition graph.
-It stores an initial transition specifier, a state definition,
-or a junction definition.
+It stores an initial transition specifier symbol, a state definition
+symbol, or a junction definition symbol.
 
 * *Transition graph:* A map from transition graph nodes to sets of
 transition graph nodes that represents the possible transitions

@@ -14,7 +14,7 @@ This algorithm traverses a hierarchical state machine model and creates the equi
 
 . For each state _state_ in _statechart_, add new inherited transitions to _statechart_ starting at the root state.  This ensures that by the time you get to the leaf state, the leaf state will contain all the inherited transitions from all its ancestors.
 
-.. If _state_ has a parent, then for each parent transtion, add the transtion to _state_ only if there is not already a transition with the same signal.  This enforces the polymorphic behavior of state hierarchy.
+.. If _state_ has a parent, then for each parent transition, add the transition to _state_ only if there is not already a transition with the same signal.  This enforces the polymorphic behavior of state hierarchy.
 
 . Create an empty *TreeType* named _flatchart_
 
