@@ -45,23 +45,23 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[type] options.
 
 * *Flattened initial transition:*
 An optional
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition]
-with initial value _None_.
-This value represents
-the initial transition in the flattened state machine.
-This transition goes to a leaf state or junction, and it
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition].
+The value is _None_ until it is filled in by the analysis.
+Once filled in, this value represents the initial transition in the flattened state machine.
+It goes to a leaf state or junction, and it
 records all the actions implied by the entry actions
 and initial transition specifiers in the state machine.
 
 * *Flattened state transition map:*
-A map from 
+A map _m_ from 
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state definition symbols]
 to
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[signal-transition
 maps].
-The keys in the map are leaf states.
-For each key _S_, the corresponding signal-transition map
-records, for each signal _s_, the transition out of _S_ on signal _s_
+The keys in the map are leaf states in the hierarchical state machine.
+For each key _S_ in _m_, _m(S)_ is a signal-transition map.
+For each signal _s_ in _m(S)_,
+_m(S)(s)_ records the transition out of _S_ on signal _s_
 in the flattened state machine.
 Each transition records all the entry and exit actions implied
 by the state hierarchy.
@@ -73,8 +73,8 @@ to
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction
 transitions].
 The keys in the map are enter expressions
-appearing in junctions.
-For each key _e_, the map records transition represented
+appearing in junctions in the hierarchical state machine.
+For each key _e_, the map records the transition represented
 by _e_ in the flattened state machine.
 Each transition records all the entry and exit actions implied
 by the state hierarchy.
