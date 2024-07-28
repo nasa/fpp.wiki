@@ -184,6 +184,13 @@ that the use refers to).
 
 == State Machine Data Structures
 
+* *Enter expression:*
+An expression that provides the destination for an initial transition,
+state transition, or junction transition, together with an optional
+list of actions to perform.
+Each enter expression appearing in the source syntax has a distinct
+identity.
+
 * *Initial transition:*
 A data structure representing an initial transition in a state machine.
 It stores an initial transition specifier,

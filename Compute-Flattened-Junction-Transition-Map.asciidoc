@@ -23,7 +23,30 @@ The following diagrams illustrate how junction transitions are flattened.
 
 === Junction Transitions to States
 
-TODO
+<<junction-to-state,Figure 1>> shows how junction transitions to states are flattened.
+S1 is a state with a junction J.
+S2 is a state with substate S3.
+It has an initial transition specifier with do actions _A'_ and
+destination S5.
+(That is, whenever we transition to S2, we immediately do actions _A'_
+and transition to S3.)
+
+The solid left-to-right arrow represents a transition _T_ in the hierarchical
+state machine from J to S2 with do actions _A_.
+In the flattened state machine, _T_ generates the transition
+represented by the dashed arrow.
+The action list for this transition is the concatenation
+of the action lists shown.
+In these lists,
+exit(_S_) represents the list of exit functions specified by _S_,
+and similarly for entry(_S_).
+
+[#junction-to-state]
+.Junction transitions to states.
+image::diagrams/state-machine/junction-to-state.png[Junction transitions to states,700]
+
+Note that each transition in the flattened state machine goes from a junction
+to a leaf state.
 
 === Junction Transitions to Junctions
 
