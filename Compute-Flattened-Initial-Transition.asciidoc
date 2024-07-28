@@ -1,5 +1,4 @@
-This algorithm computes the initial transition for the flattened state machine
-corresponding to a state machine definition.
+This algorithm computes the initial transition for a flattened state machine.
 
 == Input
 
@@ -16,6 +15,22 @@ _sma_ representing the results of analysis so far.
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[flattened 
 initial transition]
 updated.
+
+== Diagram
+
+<<initial,Figure 1>> shows how initial transitions to states are flattened.
+The state machine has a state S1 with a substate S2.
+The initial transition for the state machine goes to S1 with actions _A_.
+The initial transition for S1 goes to S2 with actions _A'_.
+The dashed arrow shows the initial transition in the flattened state
+machine.
+It goes to S2 with the actions shown.
+In the actions, entry(_S_) represents the list of entry functions specified by _S_,
+
+[#initial]
+.Initial transitions
+image::diagrams/state-machine/initial.png[Initial transitions,400]
+
 
 == Procedure
 

@@ -50,7 +50,6 @@ following a chain of initial transition specifiers.
 .. Let _A'''_ be the list of do actions and entry actions
 seen when following the chain, in the order they are seen.
 
-. Return the state
-transition whose actions are the concatenation
+. Return the transition whose actions are the concatenation
 of _A'_, _A_, _A''_, and _A'''_ and whose destination is _soj2'_.
 
