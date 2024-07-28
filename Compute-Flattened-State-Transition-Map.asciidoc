@@ -85,9 +85,13 @@ specified in S2 on the same signal, and similarly for S3.
 
 == Procedure
 
-Visit each of the state definitions in _smd_, walking the AST in depth-first 
-order.
+. <<visiting-state-definitions,Visit>> each of the state definitions
+in _smd_, walking the AST in depth-first order.
 
+. <<flattening-transitions,Flatten>> the transitions in the flattened
+state transition map.
+
+[[visiting-state-definitions]]
 === Visiting State Definitions
 
 . Let _sd_ be the state definition being visited.
@@ -107,21 +111,39 @@ as its only element.)
 
 .. For each state definition _sd'_ in _S_
 
-... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
-the transition _t_ from _sd'_ to _soj_ with actions _A_
+... Let _t_ be the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[transition]
+with actions _A_ and destination _soj_.
 
-... If the flattened state transition map has no entry for _sd'_, then
-map _sd'_ to the map that takes _s_ to _t_
+... Let _m_ be the flattened state transition map of _sma_.
 
-... Otherwise
+... If _m_ has no entry for _sd'_, then
+set _m(sd')_ to the map that takes _s_ to _t_.
 
-.... Let _M_ be the map corresponding to _sd'_ in the
-flattened state transition map.
-
-.... Update _M_ so that it maps _s_ to _t_.
+... Otherwise update the map _m(sd')_ so that it maps _s_ to _t_.
 If there is
 any preexisting transition mapped to _s_, it is overridden.
 Because we walk the AST in depth-first order, a transition
 specified lower in the tree overrides any transition on the
 same signal specified higher in the tree.
 Thus the algorithm respects behavioral polymorphism.
+
+[[flattening-transitions]]
+=== Flattening Transitions
+
+. Let _m_ be the flattened state transition map of _sma_.
+
+. For each state definition _sd_ in _m_
+
+.. For each signal _s_ in _m(sd)_
+
+... Let _t_ be _m(sd)(s)_.
+
+... Let _A_ be the actions of _t_.
+
+... Let _soj_ be the state or junction that is the destination of _t_.
+
+... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
+the flattened transition _t'_ from _Some(sd)_ to _soj_ with actions _A_.
+
+... Set _m(sd)(s)_ to _t'_.

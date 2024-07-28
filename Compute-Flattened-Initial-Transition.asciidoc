@@ -19,29 +19,15 @@ updated.
 
 == Procedure
 
-Visit the initial transition specifier member of _smd_.
+. Let _its_ be the initial transition specifier member of _smd_.
 
-=== Visiting Initial Transition Specifiers
+. Let _A_ be the actions of _its_.
 
-. Let _A_ be the actions and _D_ be the destination of the
-initial transition specifier being visited.
+. Let _soj_ be the state or junction definition that is the destination of _its_.
 
-. Let _T_ be the following:
+. If _soj_ is a state definition, then add its entry actions to the end of _A_.
 
-.. If the initial transition of _sma_ is _None_, then
-let _T_ be a new initial transition with actions
-_A_ and destination _D_.
+. https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
+the flattened transition _t'_ from _None_ to _soj_ with actions _A_.
 
-.. Otherwise the initial transition of _sma_ is
-_Some(T')_.
-Let _T_ be the transition whose actions are the
-actions of _T'_ followed by _A_ and whose destination is _D_.
-
-. If _D_ is a state, then
-
-.. Add the entry actions of _D_ to the end of the actions
-of _T_.
-
-.. Set the flattened initial transition of _sma_ to _Some(T)_.
-
-.. If _D_ has an initial transition specifier, then visit it.
+. Set the flattened initial transition of _sma_ to _t'_.
