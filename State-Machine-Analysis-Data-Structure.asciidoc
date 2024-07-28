@@ -24,13 +24,13 @@ https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state ma
 to their
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine scopes].
 
-* *Use-def map:* A map from uses 
+* *Use-def map:* A map from uses
 (https://github.com/nasa/fpp/wiki/Analysis#data-structures[identifiers]
-and 
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified 
+and
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[qualified
 identifiers] that refer to definitions of state machine symbols)
-to the 
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine symbols] 
+to the
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine symbols]
 representing their definitions.
 
 * *Transition graph:* The
@@ -38,12 +38,15 @@ https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transiti
 graph] for the state machine.
 
 * *Enter expression type map:*
-A map from node identifiers representing enter expressions to type options.
+A map from node identifiers representing
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[enter expressions]
+enter expressions to
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[type] options.
 
 * *Flattened initial transition:*
-An optional 
+An optional
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[initial
-transition] representing 
+transition] representing
 the initial transition in the flattened state machine.
 This transition goes to a leaf state or junction, and it
 records all the actions implied by the entry actions
@@ -51,20 +54,26 @@ and initial transition specifiers in the state machine.
 The initial value is _None_.
 
 * *Flattened state transition map:*
-A map from state definition symbols to 
+A map from 
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state definition symbols]
+to
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[signal-transition
 maps].
 The keys in the map are leaf states.
 For each key _S_, the corresponding signal-transition map
 records, for each signal _s_, the transition out of _S_ on signal _s_
 in the flattened state machine.
-Each transition records all the entry and exit actions implied 
+Each transition records all the entry and exit actions implied
 by the state hierarchy.
 
 * *Flattened junction transition map:*
-A map from enter expression nodes to
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transitions].
-The keys in the map are enter expressions appearing in junctions.
+A map from
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[enter expressions]
+to
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction
+transitions].
+The keys in the map are enter expressions
+appearing in junctions.
 For each key _e_, the map records transition represented
 by _e_ in the flattened state machine.
 Each transition records all the entry and exit actions implied

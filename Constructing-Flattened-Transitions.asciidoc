@@ -1,0 +1,53 @@
+This algorithm constructs a flattened transition from a state or
+junction to a state or junction.
+
+== Input
+
+. A
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction]
+_soj1_ representing the source of the transition in the hierarchical state machine.
+
+. A
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction]
+_soj2_ representing the destination of the transition in the hierarchical state machine.
+
+. A list _A_ of actions specified in the source model.
+
+== Output
+
+. A
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction
+transition]
+that goes to a leaf state or junction and that records all actions specified
+in the source model together with all entry actions, exit actions,
+and initial transition actions implied by the hierarchical structure.
+
+== Procedure
+
+. Let _sd1_ be the state definition where _soj1_ is defined.
+Let _sd2_ be the state definition where _soj2_ is defined.
+
+. Compute the state definition _sd_ which is the lowest common ancestor
+of _sd1_ and _sd2_ in the AST.
+
+. Let _A'_ be the list of exit actions, in order, seen when passing from
+_sd1_ to _sd_.
+
+. Let _A''_ be the list of entry actions, in order, seen when passing
+from _sd_ to _sd2_.
+
+. If _sd2_ is a leaf state or junction, then let _soj2'_ be _soj2_, and
+let _A'''_ be the empty list of actions.
+
+. Otherwise
+
+.. Let _soj2'_ be the unique leaf state reachable from _soj2_ by
+following a chain of initial transition specifiers.
+
+.. Let _A'''_ be the list of do actions and entry actions
+seen when following the chain, in the order they are seen.
+
+. Return the state
+transition from _soj1_ to _soj2'_ whose actions are the concatenation
+of _A'_, _A_, _A''_, and _A'''_.
+
