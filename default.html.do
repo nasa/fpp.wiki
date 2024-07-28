@@ -1,4 +1,4 @@
-redo-ifchange $2.asciidoc
+redo-ifchange $2.asciidoc diagrams/state-machine/*.png
 title=`echo $2 | sed 's/-/ /g'`
 {
   echo "# $title"

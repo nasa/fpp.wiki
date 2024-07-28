@@ -1,0 +1,43 @@
+This algorithm computes the junction transitions for the flattened state
+machine corresponding to a state machine definition.
+
+== Input
+
+. A state machine definition _smd_.
+
+. A
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
+machine analysis data structure]
+_sma_ representing the results of analysis so far.
+
+== Output
+
+. _sma_ with the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[flattened 
+junction transition map]
+updated.
+
+== Diagrams
+
+The following diagrams illustrate how junction transitions are flattened.
+
+=== Junction Transitions to States
+
+TODO
+
+=== Junction Transitions to Junctions
+
+TODO
+
+== Procedure
+
+Visit each of the junctions in _smd_, walking the AST in depth-first order.
+
+=== Visiting Junctions
+
+TODO
+
+[[constructing-junction-transitions]]
+=== Constructing Junction Transitions
+
+TODO

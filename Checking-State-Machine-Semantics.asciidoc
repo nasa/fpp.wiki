@@ -40,3 +40,6 @@ flattened initial transition] for _sma_ and _d_.
 . https://github.com/nasa/fpp/wiki/Compute-Flattened-State-Transition-Map[Compute the 
 flattened state transition map] for _sma_ and _d_.
 
+. https://github.com/nasa/fpp/wiki/Compute-Flattened-Junction-Transition-Map[Compute the 
+flattened junction transition map] for _sma_ and _d_.
+

@@ -1,0 +1,14 @@
+.PS
+S1: box width 2 height 1.5
+"S1" with .nw at S1.nw + (0.1,-0.1)
+S2: box width 1 height 0.75 with .sw at S1.sw + (0.25, 0.25)
+"S2" with .nw at S2.nw + (0.1, -0.1)
+S4: box width 1.5 height 1 with .w at S1.e + (1,0)
+"S4" with .nw at S4.nw + (0.1, -0.1)
+J: circle rad 0.05 with .c at S4.c
+arrow from S1.e to J.w "$A$" above
+
+line dashed up 0.75 from S2.n
+line dashed right 3 "$\fRconcat\fI(\fRexit\fI(\fRS2\fI), \fRexit\fI(\fRS1\fI), A, \fRentry\fI(\fRS4\fI))$" above
+arrow dashed down to J.n
+.PE
