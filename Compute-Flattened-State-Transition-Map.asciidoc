@@ -97,62 +97,31 @@ in the AST.
 (If _sd_ itself is a leaf state definition, then _S_ contains _sd_
 as its only element.)
 
-. For each state transition _st_ in _sd_
+. For each state transition specifier _sts_ in _sd_
 
-.. Let _s_ be the signal of _st_
+.. Let _s_ be the signal of _sts_.
 
-.. Let _A_ be the actions of _st_
+.. Let _A_ be the actions of _sts_.
 
-.. Let _D_ be the destination of _st_
+.. Let _soj_ be the state or junction that is the destination of _sts_.
 
 .. For each state definition _sd'_ in _S_
 
-... <<constructing-state-transitions,Construct>>
-the state transition _st'_ from _sd'_ to _D_ with actions _A_
+... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
+the state or junction transition _sojt_ from _sd'_ to _soj_ with actions _A_
 
 ... If the flattened state transition map has no entry for _sd'_, then
-map _sd'_ to the map that takes _s_ to _st'_
+map _sd'_ to the map that takes _s_ to _sojt_
 
 ... Otherwise
 
 .... Let _M_ be the map corresponding to _sd'_ in the
 flattened state transition map.
 
-.... Update _M_ so that it maps _s_ to _st'_.
+.... Update _M_ so that it maps _s_ to _sojt_.
 If there is
 any preexisting transition mapped to _s_, it is overridden.
 Because we walk the AST in depth-first order, a transition
 specified lower in the tree overrides any transition on the
 same signal specified higher in the tree.
 Thus the algorithm respects behavioral polymorphism.
-
-[[constructing-state-transitions]]
-=== Constructing State Transitions
-
-To construct a state transition from a state definition
-_sd_ to _D_ with actions _A_, do the following:
-
-. Compute the state definition _sd'_ which is the lowest common ancestor
-of _sd_ and _D_ in the AST.
-
-. Let _A'_ be the list of exit actions, in order, seen when passing from
-_sd_ to _sd'_.
-
-. Let _A''_ be the list of entry actions, in order, seen when passing
-from _sd'_ to _D_.
-
-. If _sd_ is a leaf state or junction, then let _D'_ be _D_ and let _A'''_ be
-the empty list of actions.
-
-. Otherwise
-
-.. Let _D'_ be the unique leaf state reachable from _D_ by
-following a chain of initial transition specifiers.
-
-.. Let _A'''_ be the list of do actions and entry actions
-seen when following the chain, in the order they are seen.
-
-. Return the state
-transition from _sd_ to _D'_ whose actions are the concatenation
-of _A'_, _A_, _A''_, and _A'''_.
-

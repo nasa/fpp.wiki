@@ -182,6 +182,7 @@ that the use refers to).
 
 * *Value:* An FPP value.
 
+[[state-machine-data-structures]]
 == State Machine Data Structures
 
 * *Enter expression:*
@@ -197,9 +198,9 @@ It stores an initial transition specifier,
 a list of actions, and a state or junction.
 
 * *Signal-transition map:*
-A map from signals to transition.
+A map from signals to state or junction transitions.
 For each signal in the map, the corresponding transition is
-the transition on that signal.
+the state transition on that signal.
 
 * *State machine analysis data structure:* Defined
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[here].
@@ -227,8 +228,8 @@ representing the results of analysis on the state machine.
 * *State or junction:* A data structure that represents either a
 state definition symbol or a junction definition symbol.
 
-* *State transition:*
-A data structure representing a state transition in a state machine.
+* *State or junction transition:*
+A data structure representing a state or junction transition in a state machine.
 It stores a state or junction, a list of actions, and a state or junction.
 The first state or junction is the source of the transition.
 The second state or junction is the destination of the transition.
