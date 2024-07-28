@@ -108,17 +108,17 @@ as its only element.)
 .. For each state definition _sd'_ in _S_
 
 ... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
-the transition _sojt_ from _sd'_ to _soj_ with actions _A_
+the transition _t_ from _sd'_ to _soj_ with actions _A_
 
 ... If the flattened state transition map has no entry for _sd'_, then
-map _sd'_ to the map that takes _s_ to _sojt_
+map _sd'_ to the map that takes _s_ to _t_
 
 ... Otherwise
 
 .... Let _M_ be the map corresponding to _sd'_ in the
 flattened state transition map.
 
-.... Update _M_ so that it maps _s_ to _sojt_.
+.... Update _M_ so that it maps _s_ to _t_.
 If there is
 any preexisting transition mapped to _s_, it is overridden.
 Because we walk the AST in depth-first order, a transition
