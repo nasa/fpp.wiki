@@ -40,8 +40,8 @@ graph] for the state machine.
 * *Enter expression type map:*
 A map from node identifiers representing
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[enter expressions]
-enter expressions to
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[type] options.
+enter expressions to optional
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[types].
 
 * *Flattened initial transition:*
 An optional

@@ -1,5 +1,5 @@
-This algorithm computes the junction transitions for the flattened state
-machine corresponding to a state machine definition.
+This algorithm computes the junction transitions for a flattened state
+machine.
 
 == Input
 
@@ -26,13 +26,11 @@ The following diagrams illustrate how junction transitions are flattened.
 <<junction-to-state,Figure 1>> shows how junction transitions to states are flattened.
 S1 is a state with a junction J.
 S2 is a state with a substate S3.
-It has an initial transition specifier with do actions _A'_ and
+It has an initial transition specifier with actions _A'_ and
 destination S3.
-(That is, whenever we transition to S2, we immediately do actions _A'_
-and transition to S3.)
 
 The solid left-to-right arrow represents a transition _T_ in the hierarchical
-state machine from J to S2 with do actions _A_.
+state machine from J to S2 with actions _A_.
 In the flattened state machine, _T_ generates the transition
 represented by the dashed arrow.
 The action list for this transition is the concatenation
@@ -43,7 +41,7 @@ and similarly for entry(_S_).
 
 [#junction-to-state]
 .Junction transitions to states.
-image::diagrams/state-machine/junction-to-state.png[Junction transitions to states,700]
+image::diagrams/state-machine/junction-to-state.png[Junction transitions to states,500]
 
 Note that each transition in the flattened state machine goes from a junction
 to a leaf state.
@@ -62,7 +60,7 @@ of the action lists shown.
 
 [#junction-to-junction]
 .Junction transitions to junctions.
-image::diagrams/state-machine/junction-to-junction.png[Junction transitions to junctions,700]
+image::diagrams/state-machine/junction-to-junction.png[Junction transitions to junctions,500]
 
 == Procedure
 

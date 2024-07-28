@@ -1,6 +1,5 @@
 This algorithm assigns a type option to each enter expression.
-It checks the type options so assigned for consistency with
-the semantic rules.
+It checks the type options for consistency with the semantic rules.
 
 == Input
 

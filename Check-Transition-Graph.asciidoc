@@ -38,7 +38,7 @@ the number of graph edges that have _d_ as their terminal nodes.
 
 === Checking for Illegal Cycles
 
-. Create and the following data structures, initially empty:
+. Create the following data structures, initially empty:
 
 .. *path*: A list of graph edges representing the current path being traversed.
 A graph edge stores an initial node and a terminal node.

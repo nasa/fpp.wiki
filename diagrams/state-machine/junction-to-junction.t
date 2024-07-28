@@ -9,6 +9,6 @@ J2: circle rad 0.05 with .c at S3.c
 "J2" with .w at J2.e + (0.1,0)
 T1: arrow from J1.e to J2.w "$A$" above
 line dashed down 0.75 from J1.s
-line dashed right 2.25 "$\fRconcat\fI(\fRexit\fI(\fRS1\fI), A, \fRentry\fI(\fRJ2\fI))$" below
+line dashed right 2.25 "$\fRconcat\fI(\fRexit\fI(\fRS1\fI), A, \fRentry\fI(\fRS3\fI))$" below
 arrow dashed up to J2.s
 .PE

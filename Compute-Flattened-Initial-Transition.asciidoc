@@ -16,21 +16,40 @@ https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[flattened
 initial transition]
 updated.
 
-== Diagram
+== Diagrams
 
-<<initial,Figure 1>> shows how initial transitions to states are flattened.
+The following diagrams illustrate how initial transitions are flattened.
+
+=== Initial Transitions to States
+
+<<initial-to-state,Figure 1>> shows how initial transitions to states are flattened.
 The state machine has a state S1 with a substate S2.
 The initial transition for the state machine goes to S1 with actions _A_.
 The initial transition for S1 goes to S2 with actions _A'_.
 The dashed arrow shows the initial transition in the flattened state
 machine.
 It goes to S2 with the actions shown.
-In the actions, entry(_S_) represents the list of entry functions specified by _S_,
+In the actions, entry(S1) represents the list of entry functions specified by S1,
+and similarly for entry(S2).
 
-[#initial]
-.Initial transitions
-image::diagrams/state-machine/initial.png[Initial transitions,400]
+[#initial-to-state]
+.Initial transitions to states
+image::diagrams/state-machine/initial-to-state.png[Initial transitions to states,300]
 
+=== Initial Transitions to Junctions
+
+<<initial-to-junction,Figure 2>> shows how initial transitions to junctions are flattened.
+The state machine has a state S1 with a junction J.
+The initial transition for the state machine goes to S1 with actions _A_.
+The initial transition for S1 goes to J with actions _A'_.
+The dashed arrow shows the initial transition in the flattened state
+machine.
+It goes to J with the actions shown.
+In the actions, entry(S1) represents the list of entry functions specified by S1.
+
+[#initial-to-junction]
+.Initial transitions to junctions
+image::diagrams/state-machine/initial-to-junction.png[Initial transitions to junctions,400]
 
 == Procedure
 

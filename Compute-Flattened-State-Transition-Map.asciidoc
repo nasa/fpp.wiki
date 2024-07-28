@@ -26,13 +26,11 @@ The following diagrams illustrate how state transitions are flattened.
 <<state-to-state,Figure 1>> shows how state transitions to states are flattened.
 S1 is a state with substates S2 and S3.
 S4 is a state with substate S5.
-It has an initial transition specifier with do actions _A'_ and
+It has an initial transition specifier with actions _A'_ and
 destination S5.
-(That is, whenever we transition to S4, we immediately do actions _A'_
-and transition to S5.)
 
 The solid left-to-right arrow represents a transition _T_ in the hierarchical
-state machine from S1 to S4 with do actions _A_.
+state machine from S1 to S4 with actions _A_.
 In the flattened state machine, _T_ generates each of the transitions
 represented by the dashed arrows.
 For each dashed arrow, the action list is the concatenation
@@ -120,7 +118,7 @@ with actions _A_ and destination _soj_.
 ... If _m_ has no entry for _sd'_, then
 set _m(sd')_ to the map that takes _s_ to _t_.
 
-... Otherwise update the map _m(sd')_ so that it maps _s_ to _t_.
+... Otherwise set _m(sd')(s)_ to _t_.
 If there is
 any preexisting transition mapped to _s_, it is overridden.
 Because we walk the AST in depth-first order, a transition
