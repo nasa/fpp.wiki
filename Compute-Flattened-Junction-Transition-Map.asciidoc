@@ -50,11 +50,23 @@ to a leaf state.
 
 === Junction Transitions to Junctions
 
-TODO
+<<junction-to-junction,Figure 2>> shows how junction transitions to junctions are flattened.
+S1 is a state with a junction J1.
+S2 is a state with a junction J2.
+The solid left-to-right arrow represents a transition _T_ in the hierarchical
+state machine from J1 to J2.
+In the flattened state machine, _T_ generates the transition
+represented by the dashed arrow.
+The action list for this transition is the concatenation
+of the action lists shown.
+
+[#junction-to-junction]
+.Junction transitions to junctions.
+image::diagrams/state-machine/junction-to-junction.png[Junction transitions to junctions,700]
 
 == Procedure
 
-Visit each of the junctions in _smd_, walking the AST in depth-first order.
+Visit each of the junctions in _smd_.
 
 === Visiting Junctions
 

@@ -65,7 +65,7 @@ by the state hierarchy.
 A map from enter expression nodes to
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transitions].
 The keys in the map are enter expressions appearing in junctions.
-For each key _e_, the corresponding transition is the transition represented
+For each key _e_, the map records transition represented
 by _e_ in the flattened state machine.
 Each transition records all the entry and exit actions implied
 by the state hierarchy.
