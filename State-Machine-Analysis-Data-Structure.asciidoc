@@ -45,13 +45,13 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[type] options.
 
 * *Flattened initial transition:*
 An optional
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[initial
-transition] representing
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition]
+with initial value _None_.
+This value represents
 the initial transition in the flattened state machine.
 This transition goes to a leaf state or junction, and it
 records all the actions implied by the entry actions
 and initial transition specifiers in the state machine.
-The initial value is _None_.
 
 * *Flattened state transition map:*
 A map from 

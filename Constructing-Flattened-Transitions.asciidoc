@@ -1,5 +1,4 @@
-This algorithm constructs a flattened transition from a state or
-junction to a state or junction.
+This algorithm constructs a flattened transition to a state or junction.
 
 == Input
 

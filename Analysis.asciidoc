@@ -192,13 +192,8 @@ list of actions to perform.
 Each enter expression appearing in the source syntax has a distinct
 identity.
 
-* *Initial transition:*
-A data structure representing an initial transition in a state machine.
-It stores an initial transition specifier,
-a list of actions, and a state or junction.
-
 * *Signal-transition map:*
-A map from signals to state or junction transitions.
+A map from signals to transitions.
 For each signal in the map, the corresponding transition is
 the state transition on that signal.
 
@@ -228,11 +223,11 @@ representing the results of analysis on the state machine.
 * *State or junction:* A data structure that represents either a
 state definition symbol or a junction definition symbol.
 
-* *State or junction transition:*
-A data structure representing a state or junction transition in a state machine.
-It stores a state or junction, a list of actions, and a state or junction.
-The first state or junction is the source of the transition.
-The second state or junction is the destination of the transition.
+* *Transition:*
+A data structure representing a transition in a state machine.
+It stores a list of actions and a state or junction.
+The actions are performed when making the transition.
+The state or junction is the destination of the transition.
 
 * *Transition graph node:*
 A data structure that represents a node in the transition graph.
