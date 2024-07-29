@@ -21,9 +21,10 @@ updated.
 
 The following diagrams illustrate how state transitions are flattened.
 
-=== State Transitions to States
+=== State Transitions to States Other Than Self
 
-<<state-to-state,Figure 1>> shows how state transitions to states are flattened.
+<<state-to-state,Figure 1>> shows how transitions from a state _s_
+to a state _s'_ are flattened in the case when _s_ and _s'_ are different states.
 S1 is a state with substates S2 and S3.
 S4 is a state with substate S5.
 It has an initial transition specifier with actions _A'_ and
@@ -53,13 +54,33 @@ However, if the hierarchical state machine specifies a
 transition _T'_ out of S2,
 and _T'_ is triggered by the same signal as _T_, then _T'_ overrides _T_;
 and similarly for a transition _T''_ out of S3.
-This behavior is called 
-*behavioral polymorphism*, and it must be respected in the algorithm
-that generates the flattened transitions.
+This rule is called *behavioral polymorphism*.
+
+=== State Transitions to Self
+
+<<state-to-state,Figure 2>> shows how transitions from a state _S_
+to itself are flattened.
+S1 is a state with substates S2 and S3.
+It has an initial transition specifier with actions _A'_ and
+destination S2.
+
+The solid clockwise arrow represents a transition _T_ in the hierarchical
+state machine from S1 to itself with actions _A_.
+In the flattened state machine, _T_ generates each of the transitions
+represented by the dashed arrows.
+For each dashed arrow, the action list is the concatenation
+of the action lists shown.
+
+[#self]
+.State transitions to self.
+image::diagrams/state-machine/self.png[State transitions to self,500]
+
+Note that when flattening a transition from _S_ to itself, we exit
+and re-enter _S_.
 
 === State Transitions to Junctions
 
-<<state-to-junction,Figure 2>> shows how state transitions to junctions are flattened.
+<<state-to-junction,Figure 3>> shows how state transitions to junctions are flattened.
 Again S1 is a state with substates S2 and S3.
 S4 is a state with a junction definition J.
 The solid left-to-right arrow represents a transition in the hierarchical
