@@ -1,4 +1,4 @@
-This algorithm assigns a type option to each enter expression.
+This algorithm assigns a type option to each typed element.
 It checks the type options for consistency with the semantic rules.
 
 == Input
@@ -13,8 +13,8 @@ _sma_ representing the results of analysis so far.
 == Output
 
 . _sma_ with the
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[enter 
-expression type map] updated if the check passes; otherwise an error.
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[type map]
+updated if the check passes; otherwise an error.
 
 == Procedure
 

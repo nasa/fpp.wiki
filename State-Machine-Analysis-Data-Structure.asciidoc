@@ -37,10 +37,10 @@ representing their definitions.
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition
 graph] for the state machine.
 
-* *Enter expression type map:*
+* *Type map:*
 A map from node identifiers representing
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[enter expressions]
-enter expressions to optional
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[typed elements]
+to optional
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[types].
 
 * *Flattened initial transition:*

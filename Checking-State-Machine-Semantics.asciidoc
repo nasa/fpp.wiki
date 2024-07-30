@@ -31,8 +31,8 @@ _sma_ and _d_.
 . https://github.com/nasa/fpp/wiki/Check-Transition-Graph[Check the transition 
 graph] for _sma_ and _d_.
 
-. https://github.com/nasa/fpp/wiki/Check-Enter-Expression-Types[Check enter 
-expression types] for _sma_ and _d_.
+. https://github.com/nasa/fpp/wiki/Check-Typed-Elements[Check typed
+elements] for _sma_ and _d_.
 
 . https://github.com/nasa/fpp/wiki/Compute-Flattened-Initial-Transition[Compute the 
 flattened initial transition] for _sma_ and _d_.
