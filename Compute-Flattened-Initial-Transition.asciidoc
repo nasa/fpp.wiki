@@ -1,4 +1,5 @@
 This algorithm computes the initial transition for a flattened state machine.
+By flattening transitions, we simplify the code generation.
 
 == Input
 

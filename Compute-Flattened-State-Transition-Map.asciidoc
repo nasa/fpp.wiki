@@ -1,5 +1,6 @@
 This algorithm computes the state transitions for the flattened state machine
 corresponding to a state machine definition.
+By flattening transitions, we simplify the code generation.
 
 == Input
 
