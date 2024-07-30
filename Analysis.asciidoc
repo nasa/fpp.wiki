@@ -241,7 +241,7 @@ symbol, or a junction definition symbol.
 transition graph nodes that represents the possible transitions
 in the state machine.
 
-* *Typed elements:* A typed element is an element of a state
+* *Typed element:* A typed element is an element of a state
 machine definition that is assigned an optional type.
 It is an initial transition specifier, a state transition
 specifier, or a junction definition.

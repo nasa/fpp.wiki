@@ -18,4 +18,79 @@ updated if the check passes; otherwise an error.
 
 == Procedure
 
-TODO
+. Compute the reverse junction map.
+
+. Compute the type options of all the typed elements.
+
+. Check the types of the actions and guards.
+
+=== Computing the Reverse Junction Map
+
+. Let _m_ be the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse junction map]
+of _sma_.
+
+. Visit each 
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[typed element]
+of _smd_.
+
+.. Let _n_ be the node being visited.
+
+.. If _n_ is an initial transition specifier or a state transition specifier
+whose destination is a junction _j_, then add _n_ to _m(j)_.
+
+.. Otherwise _n_ is a junction definition _j_.
+For each enter expression _e_ in _j_, if the destination is a junction _j'_,
+then add _n_ to _m(j')_.
+
+=== Computing Type Options
+
+. Let _m_ be the 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[type map]
+of _sma_.
+
+. Set the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[visited
+symbol set] of _sma_ to the empty set.
+
+. Visit each typed element of _smd_.
+
+.. Let _n_ be the node being visited.
+
+.. If _n_ is an initial transition specifier, then set _m(n)_ to _None_.
+
+.. Otherwise if _n_ is a state definition _sd_, then for each state
+transition specifier _sts_ in _sd_
+
+... Let _o_ be the type option specified in the signal of _sts_.
+
+... Set _m(sts)_ to _o_.
+
+.. Otherwise _n_ is a junction _j_.
+
+... Let _m_ be the reverse junction map of _sma_.
+
+... Let _E_ be the set of typed elements _m(n)_.
+
+... Visit each typed element in _E_.
+
+... Let _O_ be the set of type options of elements of _E_.
+
+... Let _o_ be the common type option of _O_.
+If there is no common type, then return an error.
+
+=== Checking the Types of Actions and Guards
+
+. Visit each typed element _e_ of _smd_.
+
+.. Let _o_ be the type option associated with _e_ in the type map.
+
+.. If _e_ is a initial transition specifier, then check
+that _o_ is convertible to the type option of each of the
+actions specified in _e_.
+
+.. Otherwise if _e_ is a state transition specifier
+or junction definition, then
+check that all guards and actions specified in _e_ have
+type options _o'_ such that _o_ is covertible to _o'_.
+
