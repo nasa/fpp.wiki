@@ -128,3 +128,4 @@ An empty analysis data structure has the following configuration:
 . The sets, lists, and maps are empty.
 
 . The nested scope contains a single empty scope representing the global scope.
+

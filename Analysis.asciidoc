@@ -229,6 +229,9 @@ It stores a list of actions and a state or junction.
 The actions are performed when making the transition.
 The state or junction is the destination of the transition.
 
+* *Transition graph arc:* An arc in the transition graph.
+It is a pair consisting of an initial node and a terminal node.
+
 * *Transition graph node:*
 A data structure that represents a node in the transition graph.
 It stores an initial transition specifier symbol, a state definition

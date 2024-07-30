@@ -19,51 +19,81 @@ updated if the check passes; otherwise an error.
 
 == Procedure
 
-. Visit all the enter expressions that are transitively part of _smd_
-and construct the transition graph.
+. Construct the transition graph.
 
 . Check that the transition graph is connected.
 
 . Check for illegal cycles in the transition graph.
 
-. Update the transition graph in _sma_.
+=== Constructing the Transition Graph
+
+. Let _G_ be an empty transition graph.
+
+. For each transition graph node _n_ in _smd_
+
+.. If _n_ is an initial specifier or a state definition, then
+
+... Let _n'_ be the destination of _n_.
+
+... Let _n''_ be the transitive destination of _n_.
+If _n'_ is a leaf, then _n'' = n_.
+Otherwise _n''_ is the unique leaf reachable from _n'_
+by following a chain of initial transition specifiers.
+
+... Add _n''_ to the set _G(n)_.
+
+.. Otherwise _n_ is a junction.
+For each enter expression _e_ in _n_
+
+... Let _n'_ be the transitive destination of _e_.
+
+... Add _n'_ to the set _G(n)_.
+
+. Set the transition graph of _sma_ to _G_.
 
 === Checking That the Graph is Connected
 
-. Visit the nodes in the transition graph and compute a map that
-records, for each state definition and junction definition _d_ in the graph,
-the number of graph edges that have _d_ as their terminal nodes.
+. Let _m_ be the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[terminal
+node map] of _sma_.
 
-. Check that each number stored in the map is at least 1.
+. Visit each node in the transition graph and map it to zero in _m_.
+
+. Visit each node _n_ in the transition graph.
+For each arc out of the node in the graph
+
+.. Let _n'_ be the destination of _n_.
+
+.. Increment _m(n')_.
+
+. Check that each integer stored in the transition graph map is at least 1.
 
 === Checking for Illegal Cycles
 
-. Create the following data structures, initially empty:
-
-.. *path*: A list of graph edges representing the current path being traversed.
-A graph edge stores an initial node and a terminal node.
-
-.. *path node set*: The set of nodes in the current path.
-
-.. *visited node set*: The set of nodes visited so far.
-
 . For each junction definition node _n_ in the transition graph
 
-.. Check whether _n_ appears in the path node set.
-If so, then the path node list represents an illegal cycle.
+.. Check whether _n_ appears in the 
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[transition
+graph node set].
+If so, then the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[transition
+graph path]
+represents an illegal cycle.
 Throw a semantic error.
-Use the path node list to construct the cycle for the error message.
+Use the path to construct the cycle for the error message.
 
-..  Otherwise if _n_ is not in the visited node set, then
+..  Otherwise if _n_ is not in the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[visited
+symbol set], then
 
-... Add _n_ to the path node set.
+... Add _n_ to the transition graph node set.
 
-... For each edge _e = (n,n')_ such that _n'_ is a junction definition
+... For each arc _a = (n,n')_ such that _n'_ is a junction definition
 
-.... Add _e_ to the path.
+.... Add _a_ to the transition graph path.
 
 .... Visit _n'_.
 
-... Add _n_ to the visited node set.
+... Add _n_ to the visited symbol set.
 
 .. Otherwise we have already visited _n_; do nothing.
