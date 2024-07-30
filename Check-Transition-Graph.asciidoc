@@ -21,6 +21,8 @@ updated if the check passes; otherwise an error.
 
 . Construct the transition graph.
 
+. Construct the reverse transition graph.
+
 . Check that the transition graph is connected.
 
 . Check for illegal cycles in the transition graph.
@@ -51,22 +53,24 @@ For each enter expression _e_ in _n_
 
 . Set the transition graph of _sma_ to _G_.
 
-=== Checking That the Graph is Connected
+=== Constructing the Reverse Transition Graph
 
 . Let _m_ be the
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[terminal
-node map] of _sma_.
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
+transition graph] of _sma_.
 
-. Visit each node in the transition graph and map it to zero in _m_.
+. Visit each node in the transition graph and map it to the empty set in _m_.
 
 . Visit each node _n_ in the transition graph.
 For each arc out of the node in the graph
 
 .. Let _n'_ be the destination of _n_.
 
-.. Increment _m(n')_.
+.. Add _n_ to _m(n')_.
 
-. Check that each integer stored in the transition graph map is at least 1.
+=== Checking That the Transition Graph is Connected
+
+. Check that each set in the range of the reverse transition graph is nonempty.
 
 === Checking for Illegal Cycles
 

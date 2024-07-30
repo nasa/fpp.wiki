@@ -49,11 +49,6 @@ symbols] to their parent state machine symbols.
 For example, the symbol for a state definition appearing inside a state
 definition _S_ is mapped to the symbol _S_.
 
-* *Reverse junction map:* A map from
-junction definitions to sets of
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[typed elements].
-For each junction _J_, the map records the typed elements that point to _J_.
-
 * *Scope name list:* A list of unqualified names representing the enclosing
 scopes, with the innermost name at the head of the list.
 The scope name list operates in the same way as the scope name list
@@ -65,11 +60,11 @@ https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state ma
 to their
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine scopes].
 
-* *Terminal node map:* A map from
+* *Reverse transition graph:* A map from
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition graph nodes]
-to integers.
-For each node _n_, it records the number of arcs in the transition graph that
-have _n_ as their terminal nodes.
+to sets of transition graph nodes.
+For each node _n_, it records the nodes _n'_ such that there is an arc from _n'_
+to _n_ in the transition graph.
 
 * *Transition graph node set*: The set of transition graph nodes in the transition graph path.
 

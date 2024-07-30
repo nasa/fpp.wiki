@@ -99,7 +99,7 @@ of the action lists shown.
 
 [#internal]
 .Internal transitions.
-image::diagrams/state-machine/internal.png[Internal transitiosn,400]
+image::diagrams/state-machine/internal.png[Internal transitions,400]
 
 Note the following:
 
