@@ -45,7 +45,7 @@ by following a chain of initial transition specifiers.
 ... Add _n''_ to the set _G(n)_.
 
 .. Otherwise _n_ is a junction.
-For each enter expression _e_ in _n_
+For each transition expression _e_ in _n_
 
 ... Let _n'_ be the transitive destination of _e_.
 

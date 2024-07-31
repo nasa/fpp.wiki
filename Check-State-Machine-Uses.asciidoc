@@ -24,14 +24,14 @@ Visit each of the state machine members _smm_ of _smd_ as specified below.
 Visit a state machine member _smm_ as follows:
 
 . *Initial transition specifiers:*
-If _smm_ is an initial transition specifier, then visit its enter expression.
+If _smm_ is an initial transition specifier, then visit its transition expression.
 
 . *Junction definitions:*
 If _smm_ is a junction definition, then
 
 .. Visit the identifier following the keyword `if` in the guard name group.
 
-.. Visit each of the two enter expressions.
+.. Visit each of the two transition expressions.
 
 . *State definitions:* If _smm_ is a state definition _d_ 
 with name _n_, then
@@ -79,11 +79,11 @@ in the guard name group.
 .. Visit each of the identifiers in the action list of _smm_ in the
 action name group.
 
-.. If an enter expression is present, then visit it.
+.. If a transition expression is present, then visit it.
 
-=== Visiting Enter Expressions
+=== Visiting Transition Expressions
 
-Visit an enter expression _e_ as follows:
+Visit a transition expression _e_ as follows:
 
 . Visit the each identifier in the action list of _e_
 in the action name group.

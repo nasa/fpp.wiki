@@ -13,11 +13,11 @@ and initial transition specifiers in the state machine.
 
 * *Flattened junction transition map:*
 A map from
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[enter expressions]
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition expressions]
 to
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction
 transitions].
-The keys in the map are enter expressions
+The keys in the map are transition expressions
 appearing in junctions in the hierarchical state machine.
 For each key _e_, the map records the transition represented
 by _e_ in the flattened state machine.

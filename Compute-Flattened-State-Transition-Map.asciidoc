@@ -156,7 +156,7 @@ as its only element.)
 
 .. Let _s_ be the signal of _sts_.
 
-.. If _sts_ is a self transition (i.e., _sts_ has an enter expression whose destination
+.. If _sts_ is a self transition (i.e., _sts_ has a transition expression whose destination
 is _sd_), then let _A'_ be the concatenation of the following action lists:
 the exit actions of _sd_, _A_, the entry actions of _sd_.
 

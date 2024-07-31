@@ -185,13 +185,6 @@ that the use refers to).
 [[state-machine-data-structures]]
 == State Machine Data Structures
 
-* *Enter expression:*
-An expression that provides the destination for an initial transition,
-state transition, or junction transition, together with an optional
-list of actions to perform.
-Each enter expression appearing in the source syntax has a distinct
-identity.
-
 * *Signal-transition map:*
 A map from signals to transitions.
 For each signal in the map, the corresponding transition is
@@ -228,6 +221,13 @@ A data structure representing a transition in a state machine.
 It stores a list of actions and a state or junction.
 The actions are performed when making the transition.
 The state or junction is the destination of the transition.
+
+* *Transition expression:*
+An expression that provides the destination for an initial transition,
+state transition, or junction transition, together with an optional
+list of actions to perform.
+Each transition expression appearing in the source syntax has a distinct
+identity.
 
 * *Transition graph arc:* An arc in the transition graph.
 It is a pair consisting of an initial node and a terminal node.

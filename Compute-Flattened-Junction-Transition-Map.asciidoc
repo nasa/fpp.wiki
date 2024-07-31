@@ -73,7 +73,7 @@ Visit each of the junctions in _smd_.
 
 . For each junction definition _jd_ in _sd_
 
-.. For each enter expression _e_ in _jd_
+.. For each transition expression _e_ in _jd_
 
 ... Let _A_ be the actions of _e_.
 
