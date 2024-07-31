@@ -76,16 +76,17 @@ Visit _n_ in the signal name group.
 .. If an `if` clause is present, then visit its identifier
 in the guard name group.
 
+.. Visit each of the identifiers in the action list of _smm_ in the
+action name group.
+
 .. If an enter expression is present, then visit it.
-Otherwise a `do` clause is present.
-Visit its identifier in the action name group.
 
 === Visiting Enter Expressions
 
 Visit an enter expression _e_ as follows:
 
-. If the optional `do` clause is present in _e_, then visit its identifier in
-the action name group.
+. Visit the each identifier in the action list of _e_
+in the action name group.
 
 . Let _q_ be the qualified identifier appearing after the keyword
 `enter` in _e_.
