@@ -32,7 +32,8 @@ check that the state definition or junction definition referred to in the enter
 expression of _s_ is a member of the enclosing state machine.
 
 . Otherwise if _smm_ is a state definition _d_ that has a state
-definition member sequence _sdms_, then
+definition member sequence _sdms_, and _sdms_ has at least
+one state definition, then
 
 .. Check that _sdms_ has exactly one initial transition specifier.
 
