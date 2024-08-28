@@ -31,23 +31,13 @@ updated if the check passes; otherwise an error.
 
 . Let _G_ be an empty transition graph.
 
-. For each transition graph node _n_ in _smd_
+. For each enter expression _e_ in _smd_
 
-.. If _n_ is an initial transition specifier or a state definition, then
+.. Let _n_ be the initial node corresponding to _e_.
 
-... Let _n'_ be the destination of _n_.
+.. Let _n'_ be the initial node corresponding to _e_.
 
-... Let _S_ be the set of leaf states reachable from _n'_
-by following junction transitions and initial transitions.
-
-... Add _S_ to the set _G(n)_.
-
-.. Otherwise _n_ is a junction.
-
-... Let _S_ be the set of leaf states reachable from _n_
-by following junction transitions and initial transitions.
-
-... Add _S_ to the set _G(n)_.
+.. Add _n'_ to the set _G(n)_.
 
 . Set the transition graph of _sma_ to _G_.
 

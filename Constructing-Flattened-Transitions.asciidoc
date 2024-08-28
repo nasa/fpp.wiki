@@ -44,8 +44,9 @@ let _A'''_ be the empty list of actions.
 
 . Otherwise
 
-.. Let _soj2'_ be the unique leaf state reachable from _soj2_ by
+.. Let _soj2'_ be the unique leaf state or junction reachable from _soj2_ by
 following a chain of initial transition specifiers.
+Note that we do not follow transitions out of junctions in this step.
 
 .. Let _A'''_ be the list of do actions and entry actions
 seen when following the chain, in the order they are seen.
