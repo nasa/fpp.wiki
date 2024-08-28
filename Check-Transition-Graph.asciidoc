@@ -33,23 +33,21 @@ updated if the check passes; otherwise an error.
 
 . For each transition graph node _n_ in _smd_
 
-.. If _n_ is an initial specifier or a state definition, then
+.. If _n_ is an initial transition specifier or a state definition, then
 
 ... Let _n'_ be the destination of _n_.
 
-... Let _n''_ be the transitive destination of _n_.
-If _n'_ is a leaf, then _n'' = n_.
-Otherwise _n''_ is the unique leaf reachable from _n'_
-by following a chain of initial transition specifiers.
+... Let _S_ be the set of leaf states reachable from _n'_
+by following junction transitions and initial transitions.
 
-... Add _n''_ to the set _G(n)_.
+... Add _S_ to the set _G(n)_.
 
 .. Otherwise _n_ is a junction.
-For each transition expression _e_ in _n_
 
-... Let _n'_ be the transitive destination of _e_.
+... Let _S_ be the set of leaf states reachable from _n_
+by following junction transitions and initial transitions.
 
-... Add _n'_ to the set _G(n)_.
+... Add _S_ to the set _G(n)_.
 
 . Set the transition graph of _sma_ to _G_.
 
