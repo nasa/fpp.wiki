@@ -29,15 +29,19 @@ Visit a state machine member _smm_ as follows:
 
 . If _smm_ is an initial transition specifier _s_, then
 check that the state definition or junction definition referred to in the enter 
-expression of _s_ is a member of the enclosing state machine.
+expression of _s_ leads to a member of the enclosing state machine.
 
 . Otherwise if _smm_ is a state definition _d_ with state
-definition member sequence _sdms_, and _sdms_ has at least
-one state definition, then
+definition member sequence _sdms_, then
 
-.. Check that _sdms_ has exactly one initial transition specifier.
+.. If _sdms_ has no state definitions, then check that _sdms_ has
+no initial transition specifiers.
 
-.. Visit each element _sdm_ of _sdms_.
+.. Otherwise if _sdms_ has at least one state definition, then
+
+... Check that _sdms_ has exactly one initial transition specifier.
+
+... Visit each element _sdm_ of _sdms_.
 
 . Otherwise do nothing.
 
@@ -47,7 +51,7 @@ Visit a state definition member _sdm_ as follows:
 
 . If _smm_ is an initial transition specifier _s_, then
 check that the state definition or junction definition referred to in the enter 
-expression of _s_ is a member of the enclosing state definition.
+expression of _s_ leads to a member of the enclosing state definition.
 
 . Otherwise if _sdm_ is a state definition,
 then visit it in the same way as for the corresponding state
