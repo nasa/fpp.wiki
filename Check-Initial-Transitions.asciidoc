@@ -16,6 +16,8 @@ _sma_ representing the results of analysis so far.
 
 == Procedure
 
+If _smd_ has state machine members, then
+
 . Check that _smd_ has exactly one initial transition specifier
 in its members.
 
