@@ -1,6 +1,7 @@
 This algorithm computes the state transitions for the flattened state machine
 corresponding to a state machine definition.
-By flattening transitions, we simplify the code generation.
+By flattening transitions, we simplify the code generation
+and runtime logic.
 
 == Input
 
@@ -28,11 +29,9 @@ The following diagrams illustrate how state transitions are flattened.
 to a state _S'_ are flattened in the case when _S_ and _S'_ are different states.
 S1 is a state with substates S2 and S3.
 S4 is a state with substate S5.
-It has an initial transition specifier with actions _A'_ and
-destination S5.
 
 The solid left-to-right arrow represents a transition _T_ in the hierarchical
-state machine from S1 to S4 with actions _A_.
+state machine from S1 to S5 with actions _A_.
 In the flattened state machine, _T_ generates each of the transitions
 represented by the dashed arrows.
 For each dashed arrow, the action list is the concatenation
@@ -48,7 +47,7 @@ image::diagrams/state-machine/state-to-state.png[State transitions to states,700
 Note the following:
 
 . Each transition in the flattened state machine goes from a leaf
-state to a leaf state.
+state but not necessarily to a leaf state.
 
 . In general, _T_ generates the transitions out of S2 and S3 as shown.
 However, if the hierarchical state machine specifies a
@@ -62,8 +61,6 @@ This rule is called *behavioral polymorphism*.
 <<state-to-state,Figure 2>> shows how transitions from a state _S_
 to itself are flattened.
 Again S1 is a state with substates S2 and S3.
-It has an initial transition specifier with actions _A'_ and
-destination S2.
 
 The solid clockwise arrow represents a transition _T_ in the hierarchical
 state machine from S1 to itself with actions _A_.
@@ -74,7 +71,7 @@ of the action lists shown.
 
 [#self]
 .State transitions to self.
-image::diagrams/state-machine/self.png[State transitions to self,500]
+image::diagrams/state-machine/self.png[State transitions to self,400]
 
 Note the following:
 
@@ -84,35 +81,9 @@ and re-enter _S_.
 . Again the transition out of S2 will be be overridden if there is a transition
 specified in S2 on the same signal, and similarly for S3.
 
-=== Internal Transitions
-
-<<internal,Figure 3>> shows how internal state transitions are flattened.
-Again S1 is a state with substates S2 and S3.
-It has an internal initial transition specifier with actions _A'_ and
-destination S2.
-
-The solid arrow represents an internal transition _T_ in the hierarchical
-state machine from S1 to itself with actions _A_.
-In the flattened state machine, _T_ generates each of the transitions
-represented by the dashed arrows.
-For each dashed arrow, the action list is the concatenation
-of the action lists shown.
-
-[#internal]
-.Internal transitions.
-image::diagrams/state-machine/internal.png[Internal transitions,400]
-
-Note the following:
-
-. When flattening an internal transition of _S_ to itself, we do
-not exit and re-enter _S_.
-
-. Again the transition out of S2 will be be overridden if there is a transition
-specified in S2 on the same signal, and similarly for S3.
-
 === State Transitions to Junctions
 
-<<state-to-junction,Figure 4>> shows how state transitions to junctions are flattened.
+<<state-to-junction,Figure 3>> shows how state transitions to junctions are flattened.
 Again S1 is a state with substates S2 and S3.
 S4 is a state with a junction definition J.
 The solid left-to-right arrow represents a transition in the hierarchical
@@ -127,11 +98,33 @@ image::diagrams/state-machine/state-to-junction.png[State transitions to junctio
 Note the following:
 
 . Each transition in the flattened state machine goes from a leaf
-state to a junction, which is a leaf in the AST.
+state to a junction.
 
 . Junctions do not have entry actions or substates.
 
 . Again the transition out of S2 will be be overridden if there is a transition
+specified in S2 on the same signal, and similarly for S3.
+
+=== Internal Transitions
+
+<<internal,Figure 4>> shows how internal state transitions are flattened.
+Again S1 is a state with substates S2 and S3.
+
+The solid arrow represents an internal transition _T_ in the hierarchical
+state machine from S1 to itself with actions _A_.
+In the flattened state machine, _T_ generates each of the internal transitions
+represented by the dashed arrows.
+
+[#internal]
+.Internal transitions.
+image::diagrams/state-machine/internal.png[Internal transitions,400]
+
+Note the following:
+
+. When flattening an internal transition, we do
+exit or enter any states.
+
+. Again the transition from S2 will be be overridden if there is a transition
 specified in S2 on the same signal, and similarly for S3.
 
 == Procedure
@@ -154,22 +147,27 @@ as its only element.)
 
 . For each state transition specifier _sts_ in _sd_
 
-.. Let _s_ be the signal of _sts_.
+.. Let _s_ be the signal of _sts_, and let _A_ be the actions of _sts_.
 
-.. If _sts_ is a self transition (i.e., _sts_ has a transition expression whose destination
-is _sd_), then let _A'_ be the concatenation of the following action lists:
-the exit actions of _sd_, _A_, the entry actions of _sd_.
+.. If _sts_ specifies an internal transition, then let _t_ be the
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[internal transition]
+with actions _A_.
 
-.. Otherwise let _A'_ be _A_.
+.. Otherwise if _sts_ specifies a self transition (i.e., _sts_ has a transition expression whose destination
+is _sd_), then
 
-.. Let _soj_ be the state or junction that is the destination of _sts_.
-In the case of an internal transition, the destination is _sd_.
+... Let _A'_ be the concatenation of the exit actions of _sd_ and _A_.
+
+... Let _soj_ be the state or junction that is the destination of _sts_.
+
+... Let _t_ be the 
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[external transition]
+with actions _A'_ and destination _soj_.
+
+.. Otherwise let _t_ be the external transition whose actions are _A_ and whose
+destination is the destination of _sts_.
 
 .. For each state definition _sd'_ in _S_
-
-... Let _t_ be the
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition]
-with actions _A'_ and destination _soj_.
 
 ... Let _m_ be the flattened state transition map of _sma_.
 
@@ -189,17 +187,18 @@ Thus the algorithm respects behavioral polymorphism.
 
 . Let _m_ be the flattened state transition map of _sma_.
 
-. For each state definition _sd_ in _m_
+. For each state definition _sd_ in _m_,
+for each signal _s_ in _m(sd)_,
 
-.. For each signal _s_ in _m(sd)_
+.. Let _t_ be _m(sd)(s)_.
 
-... Let _t_ be _m(sd)(s)_.
+.. If _t_ is an external transition, then
 
 ... Let _A_ be the actions of _t_.
 
 ... Let _soj_ be the state or junction that is the destination of _t_.
 
 ... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
-the flattened transition _t'_ from _Some(sd)_ to _soj_ with actions _A_.
+the flattened transition _t'_ from _sd_ to _soj_ with actions _A_.
 
 ... Set _m(sd)(s)_ to _t'_.

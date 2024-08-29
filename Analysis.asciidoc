@@ -218,14 +218,16 @@ state definition symbol or a junction definition symbol.
 
 * *Transition:*
 A data structure representing a transition in a state machine.
-It stores a list of actions and a state or junction.
+It is either an *external transition* or an *internal transition*.
+An external transition stores a list of actions and a state or junction.
 The actions are performed when making the transition.
 The state or junction is the destination of the transition.
+An internal transition stores a list of actions to perform
+without leaving the current state.
 
 * *Transition expression:*
-An expression that provides the destination for an initial transition,
-state transition, or junction transition, together with an optional
-list of actions to perform.
+An expression that provides the destination for an external transition,
+together with an optional list of actions to perform.
 Each transition expression appearing in the source syntax has a distinct
 identity.
 

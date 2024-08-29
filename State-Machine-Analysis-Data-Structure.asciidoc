@@ -2,15 +2,6 @@ The *State machine analysis data structure* represents the results of source ana
 on an FPP state machine.
 It contains the following members.
 
-* *Flattened initial transition:*
-An optional
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition].
-The value is _None_ until it is filled in by the analysis.
-Once filled in, this value represents the initial transition in the flattened state machine.
-It goes to a leaf state or junction, and it
-records all the actions implied by the entry actions
-and initial transition specifiers in the state machine.
-
 * *Flattened junction transition map:*
 A map from
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition expressions]

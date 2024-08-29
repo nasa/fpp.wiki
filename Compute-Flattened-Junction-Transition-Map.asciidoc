@@ -1,6 +1,7 @@
 This algorithm computes the junction transitions for a flattened state
 machine.
-By flattening transitions, we simplify the code generation.
+By flattening transitions, we simplify the code generation
+and runtime logic.
 
 == Input
 
@@ -80,7 +81,7 @@ Visit each of the junctions in _smd_.
 ... Let _soj_ be the state or junction that is the destination of _e_.
 
 ... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
-the transition _t_ from _Some(jd)_ to _soj_ with actions _A_
+the transition _t_ from _jd_ to _soj_ with actions _A_
 
 ... Map _e_ to _t_ in the flattened junction transition map of _sma_.
 

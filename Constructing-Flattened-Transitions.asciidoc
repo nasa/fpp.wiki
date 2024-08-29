@@ -2,55 +2,48 @@ This algorithm constructs a flattened transition to a state or junction.
 
 == Input
 
-. An optional
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction]
-_soj1Opt_ representing the source of the transition in the hierarchical state machine.
+. A
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state 
+or junction]
+_soj1_ representing the source of the transition in the hierarchical state 
+machine.
 
 . A
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction]
-_soj2_ representing the destination of the transition in the hierarchical state machine.
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state 
+or junction]
+_soj2_ representing the destination of the transition in the hierarchical state 
+machine.
 
 . A list _A_ of actions specified in the source model.
 
 == Output
 
-. A
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition]
-that goes to a leaf state or junction and that records all actions specified
-in the source model together with all entry actions, exit actions,
-and initial transition actions implied by the hierarchical structure.
+. An
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[external
+transition]
+that records all actions specified in the source model together with all
+entry and exit actions implied by the hierarchical structure.
 
 == Procedure
 
-. If _soj1Opt_ is _Some(soj1)_ then
+. If _soj1_ is a state definition, then let _sd1_ be that state definition.
+Otherwise let _sd1_ be the state definition where _soj1_ is defined.
 
-.. Let _sd1_ be the state definition where _soj1_ is defined.
+. Let _sd2_ be the state definition where _soj2_ is defined.
 
-.. Let _sd2_ be the state definition where _soj2_ is defined.
-
-.. Compute the state definition _sd_ which is the lowest common ancestor
+. Compute the definition _d_ which is the lowest common ancestor
 of _sd1_ and _sd2_ in the AST.
+This is either a state definition or a state machine definition.
 
-.. Let _A'_ be the list of exit actions, in order, seen when passing from
-_sd1_ to _sd_.
+. Let _L'_ be the list of state definitions in the state hierarchy connecting
+_sd1_ to _d_, not including _d_, lowest first.
+Let _A'_ be the concatenation of the exit action lists of the elements of _L'_.
 
-.. Let _A''_ be the list of entry actions, in order, seen when passing
-from _sd_ to _sd2_.
-
-. Otherwise let _A'_ and _A''_ each be the empty list of actions.
-
-. If _sd2_ is a leaf state or junction, then let _soj2'_ be _soj2_, and
-let _A'''_ be the empty list of actions.
-
-. Otherwise
-
-.. Let _soj2'_ be the unique leaf state or junction reachable from _soj2_ by
-following a chain of initial transition specifiers.
-Note that we do not follow transitions out of junctions in this step.
-
-.. Let _A'''_ be the list of do actions and entry actions
-seen when following the chain, in the order they are seen.
+. Let _L''_ be the list of state definitions in the state hierarchy connecting
+_d_ to _sd2_, not including _d_, highest first.
+Let _A''_ be the concatenation of the entry action lists of the elements of 
+_L''_.
 
 . Return the transition whose actions are the concatenation
-of _A'_, _A_, _A''_, and _A'''_ and whose destination is _soj2'_.
+of _A'_, _A_, and _A''_, and whose destination is _soj2_.
 
