@@ -23,7 +23,7 @@ updated if the check passes; otherwise an error.
 
 . Construct the reverse transition graph.
 
-. Check that the transition graph is connected.
+. Check the transition graph for reachability.
 
 . Check for illegal cycles in the transition graph.
 
@@ -56,9 +56,27 @@ For each arc out of the node in the graph
 
 .. Add _n_ to _m(n')_.
 
-=== Checking That the Transition Graph is Connected
+=== Checking for Reachability
 
-. Check that each set in the range of the reverse transition graph is nonempty.
+*Algorithm:*
+
+. Let _R_ be an empty set of transition graph nodes.
+
+. Visit the destination of the initial transition and update _R_.
+
+. Check that _R_ contains all the nodes of the transition graph.
+
+*Visiting nodes:*
+To visit a node _n_ of the transition graph _T_, do the following:
+
+. If _R_ contains _n_, then do nothing.
+
+. Otherwise
+
+.. Add _n_ to _R_.
+
+.. Visit all the nodes _n'_ such that there is an arc from
+_n_ to _n'_ in _T_.
 
 === Checking for Illegal Cycles
 
