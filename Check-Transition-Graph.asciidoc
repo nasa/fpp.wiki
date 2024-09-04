@@ -35,7 +35,7 @@ updated if the check passes; otherwise an error.
 
 .. Let _n_ be the initial node corresponding to _e_.
 
-.. Let _n'_ be the initial node corresponding to _e_.
+.. Let _n'_ be the terminal node corresponding to _e_.
 
 .. Add the arc _(n, e, n')_ to the set _G(n)_.
 
@@ -46,15 +46,15 @@ updated if the check passes; otherwise an error.
 . Let _m_ be the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
 transition graph] of _sma_.
-
-. Visit each node in the transition graph and map it to the empty set in _m_.
+Initially it is an empty map.
 
 . Visit each node _n_ in the transition graph.
-For each arc out of the node in the graph
+For each arc _a = (n, e, n')_ out of _n_ in the graph,
 
-.. Let _n'_ be the destination of _n_.
+.. If _m_ has no mapping for _n'_, then map _n'_ to the
+set containing _a_ in _m_.
 
-.. Add _n_ to _m(n')_.
+.. Otherwise add _a_ to _m(n')_.
 
 === Checking for Reachability
 
