@@ -20,7 +20,7 @@ _sma_ representing the results of analysis so far.
 Visit each state definition _d_ that is a transitive member of _smd_ and
 do the following:
 
-. Initialize a set _S_ of signal symbols to the empty set.
+. Initialize a set _S_ of signal symbols to an empty map.
 
 .  Visit each state transition specifier _sts_ that is a member of _d_
 and do the following:
@@ -29,6 +29,6 @@ and do the following:
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[use-def map]
 of _sma_ to look up the symbol _s_ referred to in the `on` clause of _sts_.
 
-.. If _S_ contains _s_, then return an error.
+.. If _S_ contains a mapping from _s_ to _sts'_, then use _sts'_ to report the error.
 
-.. Otherwise add _s_ to _S_.
+.. Otherwise map _s_ to _sts_ in _S_.
