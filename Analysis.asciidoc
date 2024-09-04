@@ -237,8 +237,7 @@ and a terminal node.
 
 * *Transition graph initial node:*
 A data structure that represents an initial node in the transition graph.
-It stores an initial transition specifier symbol, a state definition
-symbol, or a junction definition symbol.
+It stores (1) an initial transition specifier node or (2) a state or junction.
 
 * *Transition graph terminal node:* 
 A data structure that represents a terminal node in the transition graph.
@@ -246,7 +245,7 @@ It stores a state or junction.
 
 * *Transition graph:* A data structure that represents the
 possible transitions in the state machine.
-It is a map from transition graph nodes to sets of
+It is a map from transition graph initial nodes to sets of
 transition graph arcs.
 
 * *Typed element:* A typed element is an element of a state

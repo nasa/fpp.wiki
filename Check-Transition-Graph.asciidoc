@@ -21,11 +21,12 @@ updated if the check passes; otherwise an error.
 
 . Construct the transition graph.
 
-. Construct the reverse transition graph.
-
 . Check the transition graph for reachability.
 
 . Check for illegal cycles in the transition graph.
+
+. Construct the reverse transition graph.
+
 
 === Constructing the Transition Graph
 
@@ -40,21 +41,6 @@ updated if the check passes; otherwise an error.
 .. Add the arc _(n, e, n')_ to the set _G(n)_.
 
 . Set the transition graph of _sma_ to _G_.
-
-=== Constructing the Reverse Transition Graph
-
-. Let _m_ be the
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
-transition graph] of _sma_.
-Initially it is an empty map.
-
-. Visit each node _n_ in the transition graph.
-For each arc _a = (n, e, n')_ out of _n_ in the graph,
-
-.. If _m_ has no mapping for _n'_, then map _n'_ to the
-set containing _a_ in _m_.
-
-.. Otherwise add _a_ to _m(n')_.
 
 === Checking for Reachability
 
@@ -80,9 +66,9 @@ _n_ to _n'_ in _T_.
 
 === Checking for Illegal Cycles
 
-. For each junction definition node _n_ in the transition graph
+For each junction definition node _n_ in the transition graph
 
-.. Check whether _n_ appears in the 
+. Check whether _n_ appears in the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[transition
 graph node set].
 If so, then the
@@ -92,18 +78,29 @@ represents an illegal cycle.
 Throw a semantic error.
 Use the path to construct the cycle for the error message.
 
-..  Otherwise if _n_ is not in the
+.  Otherwise if _n_ is not in the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[visited
 symbol set], then
 
-... Add _n_ to the transition graph node set.
+.. Add _n_ to the transition graph node set.
 
-... For each arc _a = (n,n')_ such that _n'_ is a junction definition
+.. For each arc _a = (n, e, n')_ such that _n'_ is a junction definition
 
-.... Add _a_ to the transition graph path.
+... Add _a_ to the transition graph path.
 
-.... Visit _n'_.
+... Visit _n'_.
 
-... Add _n_ to the visited symbol set.
+.. Add _n_ to the visited symbol set.
 
-.. Otherwise we have already visited _n_; do nothing.
+. Otherwise we have already visited _n_; do nothing.
+
+=== Constructing the Reverse Transition Graph
+
+. Let _m_ be the
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
+transition graph] of _sma_.
+Initially it is an empty map.
+
+. Visit each node _n_ in the transition graph.
+For each arc _a = (n, e, n')_ out of _n_ in the graph,
+add _a_ to the set _m(n')_.

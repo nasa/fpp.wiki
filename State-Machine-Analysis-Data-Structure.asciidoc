@@ -51,10 +51,9 @@ https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state ma
 to their
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine scopes].
 
-* *Reverse transition graph:* A map from
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition graph nodes]
-to sets of transition graph arcs.
-For each node _n_, it records the arcs from nodes _n'_ to node
+* *Reverse transition graph:* A data structure like the
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition graph]
+that records, for each node _n_, the arcs from nodes _n'_ to node
 _n_ in the transition graph.
 
 * *Transition graph node set*: The set of transition graph nodes in the transition graph path.
