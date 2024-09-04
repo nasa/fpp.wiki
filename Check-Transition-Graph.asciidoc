@@ -31,13 +31,13 @@ updated if the check passes; otherwise an error.
 
 . Let _G_ be an empty transition graph.
 
-. For each enter expression _e_ in _smd_
+. For each transition expression _e_ in _smd_
 
 .. Let _n_ be the initial node corresponding to _e_.
 
 .. Let _n'_ be the initial node corresponding to _e_.
 
-.. Add _n'_ to the set _G(n)_.
+.. Add the arc _(n, e, n')_ to the set _G(n)_.
 
 . Set the transition graph of _sma_ to _G_.
 

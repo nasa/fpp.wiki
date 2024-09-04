@@ -232,17 +232,22 @@ Each transition expression appearing in the source syntax has a distinct
 identity.
 
 * *Transition graph arc:* An arc in the transition graph.
-It is a pair consisting of an initial node, a terminal node,
-and a transition expression.
+It is a pair consisting of an initial node, a transition expression,
+and a terminal node.
 
-* *Transition graph node:*
-A data structure that represents a node in the transition graph.
+* *Transition graph initial node:*
+A data structure that represents an initial node in the transition graph.
 It stores an initial transition specifier symbol, a state definition
 symbol, or a junction definition symbol.
 
-* *Transition graph:* A map from transition graph nodes to sets of
-transition graph arcs that represents the possible transitions
-in the state machine.
+* *Transition graph terminal node:* 
+A data structure that represents a terminal node in the transition graph.
+It stores a state or junction.
+
+* *Transition graph:* A data structure that represents the
+possible transitions in the state machine.
+It is a map from transition graph nodes to sets of
+transition graph arcs.
 
 * *Typed element:* A typed element is an element of a state
 machine definition that is assigned an optional type.
