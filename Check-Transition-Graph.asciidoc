@@ -30,15 +30,19 @@ updated if the check passes; otherwise an error.
 
 === Constructing the Transition Graph
 
-. Let _G_ be an empty transition graph.
+. Let _n_ be the destination of the initial transition
+specifier of the state machine.
+
+. Let _G_ be the transition graph whose initial node
+is _n_ and whose node map is empty.
 
 . For each transition expression _e_ in _smd_
 
-.. Let _n_ be the initial node corresponding to _e_.
+.. Let _n_ be the start node corresponding to _e_.
 
-.. Let _n'_ be the terminal node corresponding to _e_.
+.. Let _n'_ be the end node corresponding to _e_.
 
-.. Add the arc _(n, e, n')_ to the set _G(n)_.
+.. Add the arc _(n, e, n')_ to the set _G.map(n)_.
 
 . Set the transition graph of _sma_ to _G_.
 
@@ -48,7 +52,7 @@ updated if the check passes; otherwise an error.
 
 . Let _R_ be an empty set of transition graph nodes.
 
-. Visit the destination of the initial transition and update _R_.
+. Visit the initial node of the transition graph and update _R_.
 
 . Check that _R_ contains all the nodes of the transition graph.
 
@@ -99,8 +103,8 @@ symbol set], then
 . Let _m_ be the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
 transition graph] of _sma_.
-Initially it is an empty map.
+To begin it has the initial node and an empty map.
 
 . Visit each node _n_ in the transition graph.
 For each arc _a = (n, e, n')_ out of _n_ in the graph,
-add _a_ to the set _m(n')_.
+add _a_ to the set _m.map(n')_.
