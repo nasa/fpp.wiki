@@ -232,11 +232,13 @@ Each transition expression appearing in the source syntax has a distinct
 identity.
 
 * *Transition graph arc:* An arc in the transition graph.
-It is a pair consisting of a start node, a transition expression,
-transition info, and an end node.
-The start and end nodes are transition graph nodes.
-The transition info stores an initial transition specifier
-or a state transition specifier or a junction definition.
+It is one of the following three kinds of values:
+(1) an initial transition arc consisting of a start state,
+an initial transition specifier, and an end node; or (2)
+a state transition arc consisting of a start state,
+a state transition specifier, and and end node; or (3)
+a junction transition arc consisting of a junction
+definition, a transition expression, and an end node.
 
 * *Transition graph node:*
 A data structure that represents a node in the transition graph.
