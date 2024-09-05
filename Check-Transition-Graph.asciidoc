@@ -42,7 +42,7 @@ is _n_ and whose node map is empty.
 
 .. Let _n'_ be the end node corresponding to _e_.
 
-.. Add the arc _(n, e, n')_ to the set _G.map(n)_.
+.. Add the arc _(n, e, n')_ to the set _G.arcMap(n)_.
 
 . Set the transition graph of _sma_ to _G_.
 
@@ -107,4 +107,4 @@ To begin it has the initial node and an empty map.
 
 . Visit each node _n_ in the transition graph.
 For each arc _a = (n, e, n')_ out of _n_ in the graph,
-add _a_ to the set _m.map(n')_.
+add _a_ to the set _m.arcMap(n')_.
