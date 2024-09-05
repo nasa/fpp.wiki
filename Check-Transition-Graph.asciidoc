@@ -36,6 +36,9 @@ specifier of the state machine.
 . Let _G_ be the transition graph whose initial node
 is _n_ and whose node map is empty.
 
+. For each transition graph node _n_ in the state machine,
+set _G.arcMap(n)_ to the empty map.
+
 . For each transition expression _e_ in _smd_
 
 .. Let _n_ be the start node corresponding to _e_.
@@ -74,33 +77,41 @@ _n_ to _n'_ in _T_.
 
 === Checking for Illegal Cycles
 
-For each junction definition node _n_ in the transition graph
+*Algorithm:*
 
-. Check whether _n_ appears in the 
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[transition
-graph node set].
-If so, then the
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[transition
-graph path]
-represents an illegal cycle.
+. Let _visited_ be an empty set of junction definitions.
+
+. For each junction definition _j_ that is a node in the
+transition graph
+
+.. Let _L_ be an empty list of transition graph arcs.
+
+.. Let _S_ be an empty set of junction definitions.
+
+.. visit _j_ with _L_ and _S_.
+
+*Visiting junction definitions:*
+To visit a junction definition _j_ with list _L_ and set _S_,
+do the following:
+
+. Check whether _j_ appears in _S_.
+If so, then _L_ represents an illegal cycle.
 Throw a semantic error.
-Use the path to construct the cycle for the error message.
+Use _L_ to construct the error message.
 
-.  Otherwise if _n_ is not in the
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[visited
-symbol set], then
+. Otherwise if _j_ is not in _visited_, then
 
-.. Add _n_ to the transition graph node set.
+.. Add _j_ to _S_.
 
-.. For each arc _a = (n, e, n')_ such that _n'_ is a junction definition
+.. For each arc _a = (n, e, n')_ such that _n'_ is a junction definition _j'_
 
-... Add _a_ to the transition graph path.
+... Add _a_ to _L_.
 
-... Visit _n'_.
+... Visit _j'_.
 
-.. Add _n_ to the visited symbol set.
+.. Add _j_ to _visited_.
 
-. Otherwise we have already visited _n_; do nothing.
+. Otherwise we have already visited _j_; do nothing.
 
 === Constructing the Reverse Transition Graph
 

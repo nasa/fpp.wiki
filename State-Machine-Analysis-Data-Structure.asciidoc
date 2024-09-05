@@ -56,12 +56,6 @@ https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transiti
 that records, for each node _n_, the arcs from nodes _n'_ to node
 _n_ in the transition graph.
 
-* *Transition graph node set*: The set of transition graph nodes in the transition graph path.
-
-* *Transition graph path*: A list of
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition graph arcs]
-representing the current path being traversed in the transition graph.
-
 * *Transition graph:* The
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition
 graph] for the state machine.
