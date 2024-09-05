@@ -233,8 +233,10 @@ identity.
 
 * *Transition graph arc:* An arc in the transition graph.
 It is a pair consisting of a start node, a transition expression,
-and an end node.
+transition info, and an end node.
 The start and end nodes are transition graph nodes.
+The transition info stores an initial transition specifier
+or a state transition specifier or a junction definition.
 
 * *Transition graph node:*
 A data structure that represents a node in the transition graph.
