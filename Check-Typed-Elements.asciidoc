@@ -13,7 +13,7 @@ _sma_ representing the results of analysis so far.
 == Output
 
 . _sma_ with the
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[type map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[type option map]
 updated if the check passes; otherwise an error.
 
 == Procedure
@@ -25,7 +25,7 @@ updated if the check passes; otherwise an error.
 === Computing Type Options
 
 . Let _m_ be the 
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[type map]
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[type option map]
 of _sma_.
 
 . Set the
@@ -62,7 +62,7 @@ If there is no common type, then return an error.
 
 . Visit each typed element _e_ of _smd_.
 
-.. Let _o_ be the type option associated with _e_ in the type map.
+.. Let _o_ be the type option associated with _e_ in the type option map.
 
 .. If _e_ is a initial transition specifier, then check
 that _o_ is convertible to the type option of each of the

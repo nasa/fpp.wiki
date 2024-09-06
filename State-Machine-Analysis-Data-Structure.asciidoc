@@ -60,7 +60,7 @@ _n_ in the transition graph.
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition
 graph] for the state machine.
 
-* *Type map:*
+* *Type option map:*
 A map from node identifiers representing
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[typed elements]
 to optional
