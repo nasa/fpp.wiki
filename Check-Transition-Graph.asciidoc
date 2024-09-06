@@ -23,7 +23,7 @@ updated if the check passes; otherwise an error.
 
 . Check the transition graph for reachability.
 
-. Check for illegal cycles in the transition graph.
+. Check for junction cycles in the transition graph.
 
 . Construct the reverse transition graph.
 
@@ -75,7 +75,7 @@ To visit a node _n_ of the transition graph _T_, do the following:
 .. Visit all the nodes _n'_ such that there is an arc from
 _n_ to _n'_ in _T_.
 
-=== Checking for Illegal Cycles
+=== Checking for Junction Cycles
 
 *Algorithm:*
 
@@ -88,14 +88,14 @@ transition graph
 
 .. Let _S_ be an empty set of junction definitions.
 
-.. visit _j_ with _L_ and _S_.
+.. Visit _j_ with _L_ and _S_.
 
 *Visiting junction definitions:*
 To visit a junction definition _j_ with list _L_ and set _S_,
 do the following:
 
 . Check whether _j_ appears in _S_.
-If so, then _L_ represents an illegal cycle.
+If so, then _L_ represents a junction cycle.
 Throw a semantic error.
 Use _L_ to construct the error message.
 
@@ -103,7 +103,7 @@ Use _L_ to construct the error message.
 
 .. Add _j_ to _S_.
 
-.. For each arc _a = (n, e, n')_ such that _n'_ is a junction definition _j'_
+.. For each arc _a_ from _j_ to a junction definition _j'_
 
 ... Add _a_ to _L_.
 
@@ -121,5 +121,5 @@ transition graph] of _sma_.
 To begin it has the initial node and an empty map.
 
 . Visit each node _n_ in the transition graph.
-For each arc _a = (n, e, n')_ out of _n_ in the graph,
+For each arc _a_ from _n_ to _n'_,
 add _a_ to the set _m.arcMap(n')_.
