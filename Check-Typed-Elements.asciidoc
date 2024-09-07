@@ -28,16 +28,14 @@ updated if the check passes; otherwise an error.
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[type option map]
 of _sma_.
 
-. Set the
-https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[visited
-symbol set] of _sma_ to the empty set.
-
 . Visit each typed element _e_ of _smd_.
 
-.. If _e_ is an initial transition specifier, then set _m(e)_ to _None_.
+.. If the mapping _m(e)_ exists, then do nothing.
 
-.. Otherwise if _e_ is a state definition _sd_, then for each state
-transition specifier _sts_ in _sd_
+.. Otherwise if _e_ is an initial transition specifier,
+then set _m(e)_ to _None_.
+
+.. Otherwise if _e_ is a state transition specifier _sts_, then
 
 ... Let _o_ be the type option specified in the signal of _sts_.
 
@@ -45,11 +43,11 @@ transition specifier _sts_ in _sd_
 
 .. Otherwise _e_ is a junction _j_.
 
-... Let _m_ be the
+... Let _r_ be the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
 transition graph] of _sma_.
 
-... Let _E_ be the set of typed elements _m(e)_.
+... Let _E_ be the set of typed elements implied by the arc set _r(j)_.
 
 ... Visit each typed element in _E_.
 
@@ -57,6 +55,8 @@ transition graph] of _sma_.
 
 ... Let _o_ be the common type option of _O_.
 If there is no common type, then return an error.
+
+... Set _m(j)_ to _o_.
 
 === Checking the Types of Actions and Guards
 
