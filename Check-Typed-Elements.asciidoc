@@ -32,8 +32,8 @@ of _sma_.
 
 .. If the mapping _m(e)_ exists, then do nothing.
 
-.. Otherwise if _e_ is an initial transition specifier,
-then set _m(e)_ to _None_.
+.. Otherwise if _e_ is an initial transition specifier _its_,
+then set _m(its)_ to _None_.
 
 .. Otherwise if _e_ is a state transition specifier _sts_, then
 
