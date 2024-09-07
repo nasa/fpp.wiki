@@ -51,7 +51,8 @@ transition graph] of _sma_.
 
 ... Visit each typed element in _E_.
 
-... Let _O_ be the set of type options of elements of _E_.
+... Let _O_ be the set of type options _m(e)_ such that _e_ is an
+element of _E_.
 
 ... Let _o_ be the common type option of _O_.
 If there is no common type, then return an error.
