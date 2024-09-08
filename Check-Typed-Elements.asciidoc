@@ -47,17 +47,22 @@ then set _m(its)_ to _None_.
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
 transition graph] of _sma_.
 
-... Let _E_ be the set of typed elements implied by the arc set _r(j)_.
+... If _r.arcMap(j)_ is empty, then set _m(j)_ to _None_.
+This happens when _j_ is the initial node of the transition graph.
 
-... Visit each typed element in _E_.
+... Otherwise
 
-... Let _O_ be the set of type options _m(e)_ such that _e_ is an
+.... Let _E_ be the set of typed elements implied by the arc set _r.arcMap(j)_.
+
+.... Visit each typed element in _E_.
+
+.... Let _O_ be the set of type options _m(e)_ such that _e_ is an
 element of _E_.
 
-... Let _o_ be the common type option of _O_.
-If there is no common type, then return an error.
+.... Let _o_ be the common type option of _O_.
+If there is no common type option, then return an error.
 
-... Set _m(j)_ to _o_.
+.... Set _m(j)_ to _o_.
 
 === Checking the Types of Actions and Guards
 

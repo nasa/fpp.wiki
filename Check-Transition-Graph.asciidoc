@@ -39,11 +39,16 @@ is _n_ and whose node map is empty.
 . For each transition graph node _n_ in the state machine,
 set _G.arcMap(n)_ to the empty map.
 
-. For each transition expression _e_ in _smd_
+. For each transition expression _e_ in _smd_, except for the transition
+expression in the initial transition of the state machine, do
+the following:
 
 .. Let _n_ be the start node corresponding to _e_.
+This is the state where _e_ appears, if _e_ appears in an initial
+transition or state transition, or the junction where _e_ appears.
 
 .. Let _n'_ be the end node corresponding to _e_.
+This is the state or junction referred to by _e_.
 
 .. Construct the
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[arc]
@@ -118,7 +123,8 @@ Use _L_ to construct the error message.
 . Let _m_ be the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
 transition graph] of _sma_.
-To begin it has the initial node and an empty map.
+To begin it has the initial node _n_, and it maps _n_ to the empty
+set of arcs.
 
 . Visit each node _n_ in the transition graph.
 For each arc _a_ from _n_ to _n'_,
