@@ -18,11 +18,13 @@ updated if the check passes; otherwise an error.
 
 == Procedure
 
-. Compute the type options of the typed elements.
+. Compute the type option map.
 
 . Check the types of the actions and guards.
 
-=== Computing Type Options
+=== Computing the Type Option Map
+
+*Algorithm:*
 
 . Let _m_ be the 
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[type option map]
@@ -30,39 +32,42 @@ of _sma_.
 
 . Visit each typed element _e_ of _smd_.
 
-.. If the mapping _m(e)_ exists, then do nothing.
+*Visiting typed elements:*
+To visit a typed element _e_, do the following:
 
-.. Otherwise if _e_ is an initial transition specifier _its_,
+. If the mapping _m(e)_ exists, then do nothing.
+
+. Otherwise if _e_ is an initial transition specifier _its_,
 then set _m(its)_ to _None_.
 
-.. Otherwise if _e_ is a state transition specifier _sts_, then
+. Otherwise if _e_ is a state transition specifier _sts_, then
 
-... Let _o_ be the type option specified in the signal of _sts_.
+.. Let _o_ be the type option specified in the signal of _sts_.
 
-... Set _m(sts)_ to _o_.
+.. Set _m(sts)_ to _o_.
 
-.. Otherwise _e_ is a junction _j_.
+. Otherwise _e_ is a junction _j_.
 
-... Let _r_ be the
+.. Let _r_ be the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
 transition graph] of _sma_.
 
-... If _r.arcMap(j)_ is empty, then set _m(j)_ to _None_.
+.. If _r.arcMap(j)_ is empty, then set _m(j)_ to _None_.
 This happens when _j_ is the initial node of the transition graph.
 
-... Otherwise
+.. Otherwise
 
-.... Let _E_ be the set of typed elements implied by the arc set _r.arcMap(j)_.
+... Let _E_ be the set of typed elements implied by the arc set _r.arcMap(j)_.
 
-.... Visit each typed element in _E_.
+... Visit each typed element in _E_.
 
-.... Let _O_ be the set of type options _m(e)_ such that _e_ is an
+... Let _O_ be the set of type options _m(e)_ such that _e_ is an
 element of _E_.
 
-.... Let _o_ be the common type option of _O_.
+... Let _o_ be the common type option of _O_.
 If there is no common type option, then return an error.
 
-.... Set _m(j)_ to _o_.
+... Set _m(j)_ to _o_.
 
 === Checking the Types of Actions and Guards
 
