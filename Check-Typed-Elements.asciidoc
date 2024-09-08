@@ -37,8 +37,9 @@ To visit a typed element _e_, do the following:
 
 . If the mapping _m(e)_ exists, then do nothing.
 
-. Otherwise if _e_ is an initial transition specifier _its_,
-then set _m(its)_ to _None_.
+. Otherwise if _e_ is an initial transition specifier,
+a state entry specifier, or a state exit specifier, then
+then set _m(e)_ to _None_.
 
 . Otherwise if _e_ is a state transition specifier _sts_, then
 
@@ -75,7 +76,8 @@ If there is no common type option, then return an error.
 
 .. Let _o_ be the type option associated with _e_ in the type option map.
 
-.. If _e_ is a initial transition specifier, then check
+.. If _e_ is a initial transition specifier, a state entry specifier,
+or a state exit specifier, then check
 that _o_ is convertible to the type option of each of the
 actions specified in _e_.
 

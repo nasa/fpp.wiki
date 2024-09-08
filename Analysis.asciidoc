@@ -252,8 +252,9 @@ transition graph arcs.
 
 * *Typed element:* A typed element is an element of a state
 machine definition that is assigned an optional type.
-It is an initial transition specifier, a state transition
-specifier, or a junction definition.
+It is an initial transition specifier, a state entry specifier,
+a state transition specifier, a state exit specifier,
+or a junction definition.
 
 == Algorithms
 
