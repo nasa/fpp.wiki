@@ -24,7 +24,7 @@ maps].
 The keys in the map are leaf states in the hierarchical state machine.
 For each key _S_ in _m_, _m(S)_ is a signal-transition map.
 For each signal _s_ in _m(S)_,
-_m(S)(s)_ records the transition out of _S_ on signal _s_
+_m(S)(s)_ records the guarded transition out of _S_ on signal _s_
 in the flattened state machine.
 Each transition records all the entry and exit actions implied
 by the state hierarchy.

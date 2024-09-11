@@ -147,7 +147,8 @@ as its only element.)
 
 . For each state transition specifier _sts_ in _sd_
 
-.. Let _s_ be the signal of _sts_, and let _A_ be the actions of _sts_.
+.. Let _s_ be the signal of _sts_, let _g_ be the optional guard of _sts_,
+and let _A_ be the actions of _sts_.
 
 .. If _sts_ specifies an internal transition, then let _t_ be the
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[internal transition]
@@ -172,9 +173,9 @@ destination is the destination of _sts_.
 ... Let _m_ be the flattened state transition map of _sma_.
 
 ... If _m_ has no entry for _sd'_, then
-set _m(sd')_ to the map that takes _s_ to _t_.
+set _m(sd')_ to the map that takes _s_ to _(g,t)_.
 
-... Otherwise set _m(sd')(s)_ to _t_.
+... Otherwise set _m(sd')(s)_ to _(g,t)_.
 If there is
 any preexisting transition mapped to _s_, it is overridden.
 Because we walk the AST in depth-first order, a transition
@@ -190,7 +191,7 @@ Thus the algorithm respects behavioral polymorphism.
 . For each state definition _sd_ in _m_,
 for each signal _s_ in _m(sd)_,
 
-.. Let _t_ be _m(sd)(s)_.
+.. Let _(g,t)_ be _m(sd)(s)_.
 
 .. If _t_ is an external transition, then
 
@@ -201,4 +202,4 @@ for each signal _s_ in _m(sd)_,
 ... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
 the flattened transition _t'_ from _sd_ to _soj_ with actions _A_.
 
-... Set _m(sd)(s)_ to _t'_.
+... Set _m(sd)(s)_ to _(g,t')_.

@@ -185,8 +185,11 @@ that the use refers to).
 [[state-machine-data-structures]]
 == State Machine Data Structures
 
+* *Guarded transition:*
+A pair consisting of an optional guard and a transition.
+
 * *Signal-transition map:*
-A map from signals to transitions.
+A map from signals to guarded transitions.
 For each signal in the map, the corresponding transition is
 the state transition on that signal.
 
