@@ -177,16 +177,16 @@ Thus the algorithm respects behavioral polymorphism.
 
 . If _sd_ is a leaf state, then
 
-.. Set _fstm(sd) = stm_.
+.. For each signal _s_ in _stm_
 
-.. For each signal _s_ in _fstm(sd)_
-
-... Let _(g,t) = fstm(sd)(s)_.
+... Let _(g,t) = stm(s)_.
 
 ... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
 the flattened transition _t'_ with source _sd_ and transition _t_.
 
-... Set _fstm(sd)(s) = (g,t')_.
+... Set _stm(s) = (g,t')_.
+
+.. Set _fstm(sd) = stm_.
 
 . Otherwise for each child state definition _sd'_ of _sd_, visit _sd'_.
 
