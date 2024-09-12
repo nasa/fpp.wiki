@@ -144,6 +144,37 @@ depth-first order.
 
 . Let _sd_ be the state definition being visited.
 
+. Let _stm' = stm_.
+
+. For each state transition specifier _sts_ in _sd_
+
+.. Let _s_ be the signal of _sts_, let _g_ be the optional guard of _sts_,
+and let _A_ be the actions of _sts_.
+
+.. If _sts_ specifies an internal transition, then let _t_ be the
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[internal transition]
+with actions _A_.
+
+.. Otherwise if _sts_ specifies a self transition (i.e., the destination of _sts_ is _sd_), then
+
+... Let _A'_ be the concatenation of the exit actions of _sd_ and _A_.
+
+... Let _soj_ be the state or junction that is the destination of _sts_.
+
+... Let _t_ be the 
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[external transition]
+with actions _A'_ and destination _soj_.
+
+.. Otherwise let _t_ be the external transition whose actions are _A_ and whose
+destination is the destination of _sts_.
+
+.. Update _stm_ so that it maps _s_ to _(g,t)_.
+If any preexisting transition is mapped to _s_, it is overridden.
+Because we walk the AST in depth-first order, a transition
+specified lower in the tree overrides any transition on the
+same signal specified higher in the tree.
+Thus the algorithm respects behavioral polymorphism.
+
 . If _sd_ is a leaf state, then
 
 .. Set _fstm(sd) = stm_.
@@ -157,39 +188,6 @@ the flattened transition _t'_ with source _sd_ and transition _t_.
 
 ... Set _fstm(sd)(s) = (g,t')_.
 
-. Otherwise
+. Otherwise for each child state definition _sd'_ of _sd_, visit _sd'_.
 
-.. Let _stm' = stm_.
-
-.. For each state transition specifier _sts_ in _sd_
-
-... Let _s_ be the signal of _sts_, let _g_ be the optional guard of _sts_,
-and let _A_ be the actions of _sts_.
-
-... If _sts_ specifies an internal transition, then let _t_ be the
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[internal transition]
-with actions _A_.
-
-... Otherwise if _sts_ specifies a self transition (i.e., the destination of _sts_ is _sd_), then
-
-.... Let _A'_ be the concatenation of the exit actions of _sd_ and _A_.
-
-.... Let _soj_ be the state or junction that is the destination of _sts_.
-
-.... Let _t_ be the 
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[external transition]
-with actions _A'_ and destination _soj_.
-
-... Otherwise let _t_ be the external transition whose actions are _A_ and whose
-destination is the destination of _sts_.
-
-... Update _stm_ so that it maps _s_ to _(g,t)_.
-If any preexisting transition is mapped to _s_, it is overridden.
-Because we walk the AST in depth-first order, a transition
-specified lower in the tree overrides any transition on the
-same signal specified higher in the tree.
-Thus the algorithm respects behavioral polymorphism.
-
-.. For each child state definition _sd'_ of _sd_, visit _sd'_.
-
-.. Set _stm = stm'_.
+. Set _stm = stm'_.
