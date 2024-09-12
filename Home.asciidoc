@@ -28,3 +28,4 @@ you get a FSW application.
 * https://nasa.github.io/fpp/fpp-spec.html[Language Specification]
 * https://github.com/nasa/fpp/wiki/Analysis[Analysis]
 * https://github.com/nasa/fpp/wiki/Pure-Functional-Programming-in-Scala[Pure Functional Programming in Scala]
+* https://github.com/nasa/fpp/wiki/How-To-Add-New-FPP-Features[How To Add New FPP Features]
