@@ -9,12 +9,8 @@ _soj1_ representing the source of the transition in the hierarchical state
 machine.
 
 . A
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state 
-or junction]
-_soj2_ representing the destination of the transition in the hierarchical state 
-machine.
-
-. A list _A_ of actions specified in the source model.
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition] _t_
+with actions _A_ and destination _soj2_.
 
 == Output
 

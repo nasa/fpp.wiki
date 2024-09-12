@@ -46,6 +46,12 @@ The scope name list operates in the same way as the scope name list
 for the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis data structure].
 
+* *Signal-transition map:*
+The current 
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[signal-transition 
+map]
+in the computation of the flattened state transition map.
+
 * *Symbol-scope map:* A map from
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state machine symbols]
 to their
