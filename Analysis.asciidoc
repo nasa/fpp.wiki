@@ -224,12 +224,12 @@ A data structure representing a transition in a state machine.
 It is either an *external transition* or an *internal transition*.
 An external transition stores a list of actions and a state or junction.
 The actions are performed when making the transition.
-The state or junction is the destination of the transition.
+The state or junction is the target of the transition.
 An internal transition stores a list of actions to perform
 without leaving the current state.
 
 * *Transition expression:*
-An expression that provides the destination for an external transition,
+An expression that provides the target for an external transition,
 together with an optional list of actions to perform.
 Each transition expression appearing in the source syntax has a distinct
 identity.

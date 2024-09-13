@@ -151,22 +151,12 @@ of _sma_.
 and let _A_ be the actions of _sts_.
 
 .. If _sts_ specifies an internal transition (i.e., _sts_ has actions but
-no destination), then let _t_ be the
+no target), then let _t_ be the
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[internal transition]
 with actions _A_.
 
-.. Otherwise if _sts_ specifies a self transition (i.e., the destination of _sts_ is _sd_), then
-
-... Let _A'_ be the concatenation of the exit actions of _sd_ and _A_.
-
-... Let _soj_ be the state or junction that is the destination of _sts_.
-
-... Let _t_ be the 
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[external transition]
-with actions _A'_ and destination _soj_.
-
 .. Otherwise let _t_ be the external transition whose actions are _A_ and whose
-destination is the destination of _sts_.
+target is the target of _sts_.
 
 .. Update _stm_ so that it maps _s_ to _(g,t)_.
 If any preexisting transition is mapped to _s_, it is overridden.

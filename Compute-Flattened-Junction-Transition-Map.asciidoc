@@ -29,7 +29,7 @@ The following diagrams illustrate how junction transitions are flattened.
 S1 is a state with a junction J.
 S2 is a state with a substate S3.
 It has an initial transition specifier with actions _A'_ and
-destination S3.
+target S3.
 
 The solid left-to-right arrow represents a transition _T_ in the hierarchical
 state machine from J to S2 with actions _A_.
@@ -78,7 +78,7 @@ Visit each of the junctions in _smd_.
 
 ... Let _A_ be the actions of _e_.
 
-... Let _soj_ be the state or junction that is the destination of _e_.
+... Let _soj_ be the state or junction that is the target of _e_.
 
 ... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
 the transition _t_ from _jd_ to _soj_ with actions _A_

@@ -5,12 +5,8 @@ This algorithm constructs a flattened transition to a state or junction.
 . A
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state 
 or junction]
-_soj1_ representing the source of the transition in the hierarchical state 
+_soj~1~_ representing the source of the transition in the hierarchical state 
 machine.
-
-. The optional state definition _sdo1_ where _soj1_ is defined.
-If _soj1_ is defined at the top level of the state machine, then _sdo1_
-is _None_.
 
 . A
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition] _t_.
@@ -28,25 +24,36 @@ entry and exit actions implied by the state machine hierarchy.
 
 . Otherwise
 
-.. Let _sdo2_ be the optional state definition where _soj2_ is 
-defined.
-If _soj2_ is defined at the top level of the state machine, then _sdo2_
-is _None_.
+.. Let _A_ be the actions of _t_, and let _soj~2~_ be the target of _t_.
 
-.. Compute the optional state definition _sdo_ which is the lowest common ancestor
-of _sdo1_ and _sdo2_ in the AST.
-If the lowest common ancestor is the top level of the state machine,
-then _sdo_ is _None_.
+.. For each _i_ in _[1,2]_
 
-.. Let _L'_ be the list of state definitions in the state hierarchy connecting
-_sdo1_ to _sdo_, not including _sdo_, lowest first.
-Let _A'_ be the concatenation of the exit action lists of the elements of _L'_.
+... If _soj~i~_ is a state definition _sd_ or is a junction defined in a state
+definition _sd_, then
 
-.. Let _L''_ be the list of state definitions in the state hierarchy connecting
-_sdo_ to _sdo2_, not including _sdo_, highest first.
-Let _A''_ be the concatenation of the entry action lists of the elements of 
-_L''_.
+.... Let _sdo~i~_ be _Some(sd)_.
+
+.... Let _L~i~_ be the list of state
+definitions in the state hierarchy from the top level to _sd_, including _sd_,
+highest first.
+
+... Otherwise let _sdo~i~_ be _None_, and let _L~i~_ be the empty list.
+
+.. Let _P_ be the common prefix of _L~1~_ and _L~2~_.
+
+.. If _P_ is nonempty with last element _sd_ and either _sd~1~_ or _sd~2~_
+equals _Some(sd)_, then _t_ represents
+a self transition, and _sd_ is the outer state definition.
+Remove _sd_ from _P_ so that we exit and reenter _sd_.
+
+.. For each _i_ in _[1,2]_, let _L'~i~_ be _L~i~_ with the prefix _P_ removed.
+
+.. Let _L''~1~_ be the reverse of _L'~1~_.
+Let _A~1~_ be the concatenation of the exit action lists of the elements of _L''~1~_.
+
+.. Let _A~2~_ be the concatenation of the entry action lists of the elements of 
+_L'~2~_.
 
 .. Return the external transition whose actions are the concatenation
-of _A'_, _A_, and _A''_, and whose destination is _soj2_.
+of _A~1~_, _A_, and _A~2~_, and whose target is _soj~2~_.
 

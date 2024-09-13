@@ -30,7 +30,7 @@ updated if the check passes; otherwise an error.
 
 === Constructing the Transition Graph
 
-. Let _n_ be the destination of the initial transition
+. Let _n_ be the target of the initial transition
 specifier of the state machine.
 
 . Let _G_ be the transition graph whose initial node
