@@ -137,8 +137,7 @@ of _sma_.
 
 . Set each of _stm_ and _fstm_ to the empty map.
 
-. Visit each state definition in _smd_, walking the AST in
-depth-first order.
+. Visit each state definition that is a direct member of _smd_.
 
 === Visiting State Definitions
 
@@ -151,7 +150,8 @@ depth-first order.
 .. Let _s_ be the signal of _sts_, let _g_ be the optional guard of _sts_,
 and let _A_ be the actions of _sts_.
 
-.. If _sts_ specifies an internal transition, then let _t_ be the
+.. If _sts_ specifies an internal transition (i.e., _sts_ has actions but
+no destination), then let _t_ be the
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[internal transition]
 with actions _A_.
 
