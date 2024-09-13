@@ -9,37 +9,39 @@ _soj1_ representing the source of the transition in the hierarchical state
 machine.
 
 . A
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition] _t_
-with actions _A_ and destination _soj2_.
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition] _t_.
 
 == Output
 
-. An
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[external
-transition]
+. A
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition]
 that records all actions specified in the source model together with all
 entry and exit actions implied by the hierarchical structure.
 
 == Procedure
 
-. If _soj1_ is a state definition, then let _sd1_ be that state definition.
+. If _t_ is an internal transition, then return _t_.
+
+. Otherwise
+
+.. If _soj1_ is a state definition, then let _sd1_ be that state definition.
 Otherwise let _sd1_ be the state definition where _soj1_ is defined.
 
-. Let _sd2_ be the state definition where _soj2_ is defined.
+.. Let _sd2_ be the state definition where _soj2_ is defined.
 
-. Compute the definition _d_ which is the lowest common ancestor
+.. Compute the definition _d_ which is the lowest common ancestor
 of _sd1_ and _sd2_ in the AST.
 This is either a state definition or a state machine definition.
 
-. Let _L'_ be the list of state definitions in the state hierarchy connecting
+.. Let _L'_ be the list of state definitions in the state hierarchy connecting
 _sd1_ to _d_, not including _d_, lowest first.
 Let _A'_ be the concatenation of the exit action lists of the elements of _L'_.
 
-. Let _L''_ be the list of state definitions in the state hierarchy connecting
+.. Let _L''_ be the list of state definitions in the state hierarchy connecting
 _d_ to _sd2_, not including _d_, highest first.
 Let _A''_ be the concatenation of the entry action lists of the elements of 
 _L''_.
 
-. Return the transition whose actions are the concatenation
+.. Return the external transition whose actions are the concatenation
 of _A'_, _A_, and _A''_, and whose destination is _soj2_.
 
