@@ -8,6 +8,10 @@ or junction]
 _soj1_ representing the source of the transition in the hierarchical state 
 machine.
 
+. The optional state definition _sdo1_ where _soj1_ is defined.
+If _soj1_ is defined at the top level of the state machine, then _sdo1_
+is _None_.
+
 . A
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition] _t_.
 
@@ -16,7 +20,7 @@ https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transiti
 . A
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition]
 that records all actions specified in the source model together with all
-entry and exit actions implied by the hierarchical structure.
+entry and exit actions implied by the state machine hierarchy.
 
 == Procedure
 
@@ -24,21 +28,22 @@ entry and exit actions implied by the hierarchical structure.
 
 . Otherwise
 
-.. If _soj1_ is a state definition, then let _sd1_ be that state definition.
-Otherwise let _sd1_ be the state definition where _soj1_ is defined.
+.. Let _sdo2_ be the optional state definition where _soj2_ is 
+defined.
+If _soj2_ is defined at the top level of the state machine, then _sdo2_
+is _None_.
 
-.. Let _sd2_ be the state definition where _soj2_ is defined.
-
-.. Compute the definition _d_ which is the lowest common ancestor
-of _sd1_ and _sd2_ in the AST.
-This is either a state definition or a state machine definition.
+.. Compute the optional state definition _sdo_ which is the lowest common ancestor
+of _sdo1_ and _sdo2_ in the AST.
+If the lowest common ancestor is the top level of the state machine,
+then _sdo_ is _None_.
 
 .. Let _L'_ be the list of state definitions in the state hierarchy connecting
-_sd1_ to _d_, not including _d_, lowest first.
+_sdo1_ to _sdo_, not including _sdo_, lowest first.
 Let _A'_ be the concatenation of the exit action lists of the elements of _L'_.
 
 .. Let _L''_ be the list of state definitions in the state hierarchy connecting
-_d_ to _sd2_, not including _d_, highest first.
+_sdo_ to _sdo2_, not including _sdo_, highest first.
 Let _A''_ be the concatenation of the entry action lists of the elements of 
 _L''_.
 
