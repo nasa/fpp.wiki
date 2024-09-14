@@ -2,6 +2,10 @@ This algorithm constructs a flattened transition to a state or junction.
 
 == Input
 
+. The current
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[state 
+machine analysis data structure] _sma_.
+
 . A
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state 
 or junction]
@@ -30,8 +34,8 @@ entry and exit actions implied by the state machine hierarchy.
 
 ... If _soj~i~_ is a state definition _sd_ or is a junction defined in a state
 definition _sd_, then let _L~i~_ be the list of state
-definitions in the state hierarchy from the top level to _sd_, including _sd_,
-highest first.
+definitions in the state hierarchy in _sma_ from the top level to
+_sd_, including _sd_, highest first.
 
 ... Otherwise let _L~i~_ be the empty list.
 
