@@ -41,7 +41,8 @@ _sd_, including _sd_, highest first.
 
 .. Let _P_ be the common prefix of _L~1~_ and _L~2~_.
 
-.. If (i) _P_ is nonempty and (ii) _L~1~ = P_ or _L~2~ = P_ (or both),
+.. If (i) _soj~1~_ and _soj~2~_ are states and (ii) _P_ is nonempty and
+(iii) _L~1~ = P_ or _L~2~ = P_ (or both),
 then _t_ represents
 a self transition, and the last element _sd_ of _P_ is the outer
 state definition.
