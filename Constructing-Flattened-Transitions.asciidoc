@@ -29,21 +29,18 @@ entry and exit actions implied by the state machine hierarchy.
 .. For each _i_ in _[1,2]_
 
 ... If _soj~i~_ is a state definition _sd_ or is a junction defined in a state
-definition _sd_, then
-
-.... Let _sdo~i~_ be _Some(sd)_.
-
-.... Let _L~i~_ be the list of state
+definition _sd_, then let _L~i~_ be the list of state
 definitions in the state hierarchy from the top level to _sd_, including _sd_,
 highest first.
 
-... Otherwise let _sdo~i~_ be _None_, and let _L~i~_ be the empty list.
+... Otherwise let _L~i~_ be the empty list.
 
 .. Let _P_ be the common prefix of _L~1~_ and _L~2~_.
 
-.. If _P_ is nonempty with last element _sd_ and either _sd~1~_ or _sd~2~_
-equals _Some(sd)_, then _t_ represents
-a self transition, and _sd_ is the outer state definition.
+.. If each of _soj~1~_ and _soj~2~_ is a state definition
+that is contained in _P_, then _t_ represents
+a self transition, and the last element _sd_ of _P_ is the outer
+state definition.
 Remove _sd_ from _P_ so that we exit and reenter _sd_.
 
 .. For each _i_ in _[1,2]_, let _L'~i~_ be _L~i~_ with the prefix _P_ removed.
