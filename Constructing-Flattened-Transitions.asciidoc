@@ -51,8 +51,9 @@ Remove _sd_ from _P_ so that we exit and reenter _sd_.
 .. Let _L''~1~_ be the reverse of _L'~1~_.
 Let _A~1~_ be the concatenation of the exit action lists of the elements of _L''~1~_.
 
-.. Let _A~2~_ be the concatenation of the entry action lists of the elements of 
-_L'~2~_.
+.. Let _L''~2~_ be _L'~2~_ with the last element, if any, removed.
+Let _A~2~_ be the concatenation of the entry action lists of the elements of 
+_L''~2~_.
 
 .. Return the external transition whose actions are the concatenation
 of _A~1~_, _A_, and _A~2~_, and whose target is _soj~2~_.
