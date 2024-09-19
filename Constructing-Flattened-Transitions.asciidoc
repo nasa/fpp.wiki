@@ -42,9 +42,8 @@ _sd_, including _sd_, highest first.
 .. Let _P_ be the common prefix of _L~1~_ and _L~2~_.
 
 .. If (i) _soj~1~_ and _soj~2~_ are states and (ii) _P_ is nonempty and
-(iii) _L~2~ = P_, then _t_ represents
-a self transition, and the last element _sd_ of _P_ is the outer
-state definition.
+(iii) _L~2~ = P_, then _t_ represents a self transition, and the last element
+_sd_ of _P_ is the target state definition.
 Remove _sd_ from _P_ so that we exit and reenter _sd_.
 
 .. For each _i_ in _[1,2]_, let _L'~i~_ be _L~i~_ with the prefix _P_ removed.
