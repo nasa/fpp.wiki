@@ -174,9 +174,9 @@ Thus the algorithm respects behavioral polymorphism.
 ... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
 the flattened transition _t'_ with source _sd_ and transition _t_.
 
-... Set _stm(s) = (g,t')_.
+... If _fstm(s)_ does not exist, then set _fstm(s)_ to the empty map.
 
-.. Set _fstm(sd) = stm_.
+... Add the mapping from _sd_ to _(g,t')_ to _fstm(s)_.
 
 . Otherwise for each child state definition _sd'_ of _sd_, visit _sd'_.
 

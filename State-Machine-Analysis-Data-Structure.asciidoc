@@ -17,14 +17,14 @@ by the state hierarchy.
 
 * *Flattened state transition map:*
 A map _m_ from 
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state definition symbols]
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[signal symbols]
 to
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[signal-transition
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state-transition
 maps].
-The keys in the map are leaf states in the hierarchical state machine.
-For each key _S_ in _m_, _m(S)_ is a signal-transition map.
-For each signal _s_ in _m(S)_,
-_m(S)(s)_ records the guarded transition out of _S_ on signal _s_
+For each signal _s_ in _m_, _m(s)_ is a state transition map.
+Each key in _m(s)_ is a leaf state.
+For each leaf state _S_ in _m(s)_,
+_m(s)(S)_ records the guarded transition out of _S_ on signal _s_
 in the flattened state machine.
 Each transition records all the entry and exit actions implied
 by the state hierarchy.

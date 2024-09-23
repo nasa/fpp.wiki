@@ -184,7 +184,6 @@ that the use refers to).
 
 [[state-machine-data-structures]]
 == State Machine Data Structures
-
 * *Guarded transition:*
 A pair consisting of an optional guard and a transition.
 
@@ -218,6 +217,10 @@ representing the results of analysis on the state machine.
 
 * *State or junction:* A data structure that represents either a
 state definition symbol or a junction definition symbol.
+
+* *State-transition map:*
+A map from states to guarded transitions.
+One of these maps exists for each signal in the state machine.
 
 * *Transition:*
 A data structure representing a transition in a state machine.
