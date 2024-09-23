@@ -1,4 +1,4 @@
-The *State machine analysis data structure* represents the results of source analysis
+the *state machine analysis data structure* represents the results of source analysis
 on an FPP state machine.
 It contains the following members.
 
@@ -6,8 +6,7 @@ It contains the following members.
 A map from
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition expressions]
 to
-https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state or junction
-transitions].
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transitions].
 The keys in the map are transition expressions
 appearing in junctions in the hierarchical state machine.
 For each key _e_, the map records the transition represented
