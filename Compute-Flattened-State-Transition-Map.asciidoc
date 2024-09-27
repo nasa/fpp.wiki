@@ -75,8 +75,9 @@ image::diagrams/state-machine/self.png[State transitions to self,400]
 
 Note the following:
 
-. When flattening a transition from _S_ to itself, we exit
-and re-enter _S_.
+. When a flattened transition goes from a state _S_ to a transitive parent
+_P_ of _S_, we exit and re-enter _P_.
+For purposes of this rule, _S_ is a transitive parent of itself.
 
 . Again the transition out of S2 will be be overridden if there is a transition
 specified in S2 on the same signal, and similarly for S3.
