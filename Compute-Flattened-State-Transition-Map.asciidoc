@@ -23,17 +23,20 @@ updated.
 
 The following diagrams illustrate how state transitions are flattened.
 
-=== State Transitions to States Other Than Self
+=== State Transitions to States Other Than Parents of Self
 
-<<state-to-state,Figure 1>> shows how transitions from a state _S_
-to a state _S'_ are flattened in the case when _S_ and _S'_ are different states.
-S1 is a state with substates S2 and S3.
+<<state-to-state,Figure 1>> shows how transitions are flattened where,
+after the flattening, the target state _T_ is not a transitive parent of
+the source state _S_ (i.e., _S_, a parent of _S_, a parent of a
+parent of _S_, etc.).
+In this example, S1 is a state with substates S2 and S3.
 S4 is a state with substate S5.
 
 The solid left-to-right arrow represents a transition _T_ in the hierarchical
 state machine from S1 to S5 with actions _A_.
-In the flattened state machine, _T_ generates each of the transitions
+_T_ generates each of the flattened transitions
 represented by the dashed arrows.
+Neither of the arrows goes from a state _S_ to a transitive parent of _S_.
 For each dashed arrow, the action list is the concatenation
 of the action lists shown.
 In these lists,
@@ -56,16 +59,18 @@ and _T'_ is triggered by the same signal as _T_, then _T'_ overrides _T_;
 and similarly for a transition _T''_ out of S3.
 This rule is called *behavioral polymorphism*.
 
-=== State Transitions to Self
+=== State Transitions to Parents of Self
 
-<<state-to-state,Figure 2>> shows how transitions from a state _S_
-to itself are flattened.
+<<state-to-state,Figure 2>> shows how transitions are flattened where,
+after the flattening, the transition goes from a state _S_ to
+a transitive parent of _S_.
 Again S1 is a state with substates S2 and S3.
 
 The solid clockwise arrow represents a transition _T_ in the hierarchical
 state machine from S1 to itself with actions _A_.
-In the flattened state machine, _T_ generates each of the transitions
+_T_ generates each of the flattened transitions
 represented by the dashed arrows.
+Each arrow goes from a state _S_ to a transitive parent of _S_.
 For each dashed arrow, the action list is the concatenation
 of the action lists shown.
 
