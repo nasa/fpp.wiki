@@ -1,5 +1,4 @@
-This algorithm computes the state transitions for the flattened state machine
-corresponding to a state machine definition.
+This algorithm flattens the state transitions in a state machine definition.
 By flattening transitions, we simplify the code generation
 and runtime logic.
 
@@ -27,8 +26,8 @@ The following diagrams illustrate how state transitions are flattened.
 
 <<state-to-state,Figure 1>> shows how transitions are flattened where,
 after the flattening, the target state _T_ is not a transitive parent of
-the source state _S_ (i.e., _S_, a parent of _S_, a parent of a
-parent of _S_, etc.).
+the source state _S_ (i.e., _T_ is not _S_, or a parent of _S_, or a parent
+of a parent of _S_, etc.).
 In this example, S1 is a state with substates S2 and S3.
 S4 is a state with substate S5.
 
@@ -44,12 +43,12 @@ exit(_S_) represents the list of exit functions specified by _S_,
 and similarly for entry(_S_).
 
 [#state-to-state]
-.State transitions to states.
+.State transitions to states other than parents of self.
 image::diagrams/state-machine/state-to-state.png[State transitions to states,700]
 
 Note the following:
 
-. Each transition in the flattened state machine goes from a leaf
+. Each flattened transition goes from a leaf
 state but not necessarily to a leaf state.
 
 . In general, _T_ generates the transitions out of S2 and S3 as shown.
@@ -75,7 +74,7 @@ For each dashed arrow, the action list is the concatenation
 of the action lists shown.
 
 [#self]
-.State transitions to self.
+.State transitions to parents of self.
 image::diagrams/state-machine/self.png[State transitions to self,400]
 
 Note the following:
@@ -92,10 +91,9 @@ specified in S2 on the same signal, and similarly for S3.
 <<state-to-junction,Figure 3>> shows how state transitions to junctions are flattened.
 Again S1 is a state with substates S2 and S3.
 S4 is a state with a junction definition J.
-The solid left-to-right arrow represents a transition in the hierarchical
+The solid left-to-right arrow represents a transition _T_ in the hierarchical
 state machine from S1 to J with actions _A_.
-In the flattened state machine, it generates each of the transitions
-represented by the dashed arrows.
+_T_ generates each of the flattened transitions represented by the dashed arrows.
 
 [#state-to-junction]
 .State transitions to junctions.
@@ -103,8 +101,7 @@ image::diagrams/state-machine/state-to-junction.png[State transitions to junctio
 
 Note the following:
 
-. Each transition in the flattened state machine goes from a leaf
-state to a junction.
+. Each flattened transition goes from a leaf state to a junction.
 
 . Junctions do not have entry actions or substates.
 
@@ -118,8 +115,8 @@ Again S1 is a state with substates S2 and S3.
 
 The solid arrow represents an internal transition _T_ in the hierarchical
 state machine from S1 to itself with actions _A_.
-In the flattened state machine, _T_ generates each of the internal transitions
-represented by the dashed arrows.
+_T_ generates each of the flattened internal transitions represented
+by the dashed arrows.
 
 [#internal]
 .Internal transitions.

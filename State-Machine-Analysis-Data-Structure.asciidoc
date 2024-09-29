@@ -9,9 +9,9 @@ to
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transitions].
 The keys in the map are transition expressions
 appearing in junctions in the hierarchical state machine.
-For each key _e_, the map records the transition represented
-by _e_ in the flattened state machine.
-Each transition records all the entry and exit actions implied
+For each key _e_, the map records the flattened transition represented
+by _e_ .
+Each flattened transition records the entry and exit actions implied
 by the state hierarchy.
 
 * *Flattened state transition map:*
@@ -23,9 +23,8 @@ maps].
 For each signal _s_ in _m_, _m(s)_ is a state transition map.
 Each key in _m(s)_ is a leaf state.
 For each leaf state _S_ in _m(s)_,
-_m(s)(S)_ records the guarded transition out of _S_ on signal _s_
-in the flattened state machine.
-Each transition records all the entry and exit actions implied
+_m(s)(S)_ records the flattened guarded transition out of _S_ on signal _s_.
+Each flattened transition records the entry and exit actions implied
 by the state hierarchy.
 
 * *Nested scope:* A
