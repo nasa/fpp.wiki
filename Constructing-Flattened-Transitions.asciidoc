@@ -30,32 +30,26 @@ entry and exit actions implied by the state machine hierarchy.
 
 .. Let _A_ be the actions of _t_, and let _soj~2~_ be the target of _t_.
 
-.. For each _i_ in _[1,2]_
-
-... If _soj~i~_ is a state definition _sd_ or is a junction defined in a state
-definition _sd_, then let _L~i~_ be the list of state
+.. If _soj~1~_ is a state definition _sd_ or is a junction defined in a state
+definition _sd_, then let _L~2~_ be the list of state
 definitions in the state hierarchy in _sma_ from the top level to
 _sd_, including _sd_, highest first.
+Otherwise let _L~1~_ be the empty list.
 
-... Otherwise let _L~i~_ be the empty list.
+.. If _soj~2~_ is a state definition or a junction defined in a state
+definition _sd_, then let _L~2~_ be the list of state
+definitions in the state hierarchy in _sma_ from the top level to
+_sd_, including _sd_, highest first.
+Otherwise let _L~2~_ be the empty list.
 
-.. Let _P_ be the common prefix of _L~1~_ and _L~2~_.
-
-.. If (i) _soj~1~_ and _soj~2~_ are states and (ii) _P_ is nonempty and
-(iii) _L~2~ = P_, then _t_ represents a self transition, and the last element
-_sd_ of _P_ is the target state definition.
-Remove _sd_ from _P_ so that we exit and reenter _sd_.
-
-.. For each _i_ in _[1,2]_, let _L'~i~_ be _L~i~_ with the prefix _P_ removed.
+.. For each _i_ in _[1,2]_, let _L'~i~_ be _L~i~_ with the longest common
+prefix of _L~1~_ and _L~2~_ deleted.
 
 .. Let _L''~1~_ be the reverse of _L'~1~_.
 Let _A~1~_ be the concatenation of the exit action lists of the elements of _L''~1~_.
 
-.. If _soj~2~_ is a state and _L'~2~_ is nonempty, then let _L''~2~_ be _L'~2~_ with
-the last element removed.
-Otherwise let _L''~2~_ be _L'~2~_.
-Let _A~2~_ be the concatenation of the entry action lists of the elements of 
-_L''~2~_.
+.. Let _A~2~_ be the concatenation of the entry action lists of the elements of 
+_L'~2~_.
 
 .. Return the external transition whose actions are the concatenation
 of _A~1~_, _A_, and _A~2~_, and whose target is _soj~2~_.
