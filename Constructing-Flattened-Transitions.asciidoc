@@ -51,7 +51,8 @@ Remove _sd_ from _P_ so that we exit and reenter _sd_.
 .. Let _L''~1~_ be the reverse of _L'~1~_.
 Let _A~1~_ be the concatenation of the exit action lists of the elements of _L''~1~_.
 
-.. If _soj~2~_ is a state, then let _L''~2~_ be _L'~2~_ with the last element, if any, removed.
+.. If _soj~2~_ is a state and _L'~2~_ is nonempty, then let _L''~2~_ be _L'~2~_ with
+the last element removed.
 Otherwise let _L''~2~_ be _L'~2~_.
 Let _A~2~_ be the concatenation of the entry action lists of the elements of 
 _L''~2~_.
