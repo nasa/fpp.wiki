@@ -1,6 +1,6 @@
 This algorithm traverses a hierarchical state machine model and creates the equivalent flattened state machine model
 
-*TreeType* is a tree in which hierarchical states are nodes in the tree.  Under each state node there are transition nodes and initial nodes.  Each state node has an entry and exit action.  Each transition node and initial node has an action and a target.  The target may be another state node or a junction node.
+*TreeType* is a tree in which hierarchical states are nodes in the tree.  Under each state node there are transition nodes and initial nodes.  Each state node has an entry and exit action.  Each transition node and initial node has an action and a target.  The target may be another state node or a choice node.
 
 == Input
 
@@ -34,7 +34,7 @@ This algorithm traverses a hierarchical state machine model and creates the equi
 
 *processTransition(_transition_)*
 
-. If _transition_ target is a junction, then collect the actions from _transition_, create a new junction node and add it to _flatchart_ and invoke *processTransition()* again for both targets of the junction
+. If _transition_ target is a choice, then collect the actions from _transition_, create a new choice node and add it to _flatchart_ and invoke *processTransition()* again for both targets of the choice
 
 . Find the Lowest Common Ancestor (LCA) between the current state (parent of _transition_) and the target of the _transition_.  Collect all the exit actions from current state to the LCA and all the entry actions from LCA to the target state
 

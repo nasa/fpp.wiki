@@ -1,4 +1,4 @@
-This algorithm flattens the junction transitions in a state machine
+This algorithm flattens the choice transitions in a state machine
 definition.
 By flattening transitions, we simplify the code generation
 and runtime logic.
@@ -16,23 +16,23 @@ _sma_ representing the results of analysis so far.
 
 . _sma_ with the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[flattened 
-junction transition map]
+choice transition map]
 updated.
 
 == Diagrams
 
-The following diagrams illustrate how junction transitions are flattened.
+The following diagrams illustrate how choice transitions are flattened.
 
-=== Junction Transitions to States
+=== Choice Transitions to States
 
-<<junction-to-state,Figure 1>> shows how junction transitions to states are flattened.
-S1 is a state with a junction J.
+<<choice-to-state,Figure 1>> shows how choice transitions to states are flattened.
+S1 is a state with a choice C.
 S2 is a state with a substate S3.
 It has an initial transition specifier with actions _A'_ and
 target S3.
 
 The solid left-to-right arrow represents a transition _T_ in the hierarchical
-state machine from J to S2 with actions _A_.
+state machine from C to S2 with actions _A_.
 _T_ generates the flattened transition represented by the dashed arrow.
 The action list for this transition is the concatenation
 of the action lists shown.
@@ -40,46 +40,46 @@ In these lists,
 exit(_S_) represents the list of exit functions specified by _S_,
 and similarly for entry(_S_).
 
-[#junction-to-state]
-.Junction transitions to states.
-image::diagrams/state-machine/junction-to-state.png[Junction transitions to states,500]
+[#choice-to-state]
+.Choice transitions to states.
+image::diagrams/state-machine/choice-to-state.png[Choice transitions to states,500]
 
-Note that each flattened transition goes from a junction
+Note that each flattened transition goes from a choice
 to a leaf state.
 
-=== Junction Transitions to Junctions
+=== Choice Transitions to Choices
 
-<<junction-to-junction,Figure 2>> shows how junction transitions to junctions are flattened.
-S1 is a state with a junction J1.
-S2 is a state with a junction J2.
+<<choice-to-choice,Figure 2>> shows how choice transitions to choices are flattened.
+S1 is a state with a choice C1.
+S2 is a state with a choice C2.
 The solid left-to-right arrow represents a transition _T_ in the hierarchical
-state machine from J1 to J2.
+state machine from C1 to C2.
 _T_ generates the flattened transition represented by the dashed arrow.
 The action list for this transition is the concatenation
 of the action lists shown.
 
-[#junction-to-junction]
-.Junction transitions to junctions.
-image::diagrams/state-machine/junction-to-junction.png[Junction transitions to junctions,500]
+[#choice-to-choice]
+.Choice transitions to choices.
+image::diagrams/state-machine/choice-to-choice.png[Choice transitions to choices,500]
 
 == Procedure
 
-Visit each of the junctions in _smd_.
+Visit each of the choices in _smd_.
 
-=== Visiting Junctions
+=== Visiting Choices
 
 . Let _sd_ be the state definition being visited.
 
-. For each junction definition _jd_ in _sd_
+. For each choice definition _cd_ in _sd_
 
-.. For each transition expression _e_ in _jd_
+.. For each transition expression _e_ in _cd_
 
 ... Let _A_ be the actions of _e_.
 
-... Let _soj_ be the state or junction that is the target of _e_.
+... Let _soc_ be the state or choice that is the target of _e_.
 
 ... https://github.com/nasa/fpp/wiki/Constructing-Flattened-Transitions[Construct]
-the transition _t_ from _jd_ to _soj_ with actions _A_
+the transition _t_ from _cd_ to _soc_ with actions _A_
 
-... Map _e_ to _t_ in the flattened junction transition map of _sma_.
+... Map _e_ to _t_ in the flattened choice transition map of _sma_.
 

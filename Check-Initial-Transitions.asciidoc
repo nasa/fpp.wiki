@@ -28,7 +28,7 @@ in its members.
 Visit a state machine member _smm_ as follows:
 
 . If _smm_ is an initial transition specifier _s_, then
-check that the state definition or junction definition referred to in the enter 
+check that the state definition or choice definition referred to in the enter 
 expression of _s_ leads to a member of the enclosing state machine.
 
 . Otherwise if _smm_ is a state definition _d_ with state
@@ -46,7 +46,7 @@ state definition, then
 Visit a state definition member _sdm_ as follows:
 
 . If _smm_ is an initial transition specifier _s_, then
-check that the state definition or junction definition referred to in the enter 
+check that the state definition or choice definition referred to in the enter 
 expression of _s_ leads to a member of the enclosing state definition.
 
 . Otherwise if _sdm_ is a state definition,

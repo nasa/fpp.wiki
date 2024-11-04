@@ -2,13 +2,13 @@ the *state machine analysis data structure* represents the results of source ana
 on an FPP state machine.
 It contains the following members.
 
-* *Flattened junction transition map:*
+* *Flattened choice transition map:*
 A map from
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transition expressions]
 to
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[transitions].
 The keys in the map are transition expressions
-appearing in junctions in the hierarchical state machine.
+appearing in choices in the hierarchical state machine.
 For each key _e_, the map records the flattened transition represented
 by _e_ .
 Each flattened transition records the entry and exit actions implied

@@ -23,7 +23,7 @@ updated if the check passes; otherwise an error.
 
 . Check the transition graph for reachability.
 
-. Check for junction cycles in the transition graph.
+. Check for choice cycles in the transition graph.
 
 . Construct the reverse transition graph.
 
@@ -45,10 +45,10 @@ the following:
 
 .. Let _n_ be the start node corresponding to _e_.
 This is the state where _e_ appears, if _e_ appears in an initial
-transition or state transition, or the junction where _e_ appears.
+transition or state transition, or the choice where _e_ appears.
 
 .. Let _n'_ be the end node corresponding to _e_.
-This is the state or junction referred to by _e_.
+This is the state or choice referred to by _e_.
 
 .. Construct the
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[arc]
@@ -80,43 +80,43 @@ To visit a node _n_ of the transition graph _T_, do the following:
 .. Visit all the nodes _n'_ such that there is an arc from
 _n_ to _n'_ in _T_.
 
-=== Checking for Junction Cycles
+=== Checking for Choice Cycles
 
 *Algorithm:*
 
-. Let _visited_ be an empty set of junction definitions.
+. Let _visited_ be an empty set of choice definitions.
 
-. For each junction definition _j_ that is a node in the
+. For each choice definition _c_ that is a node in the
 transition graph
 
 .. Let _L_ be an empty list of transition graph arcs.
 
-.. Let _S_ be an empty set of junction definitions.
+.. Let _S_ be an empty set of choice definitions.
 
-.. Visit _j_ with _L_ and _S_.
+.. Visit _c_ with _L_ and _S_.
 
-*Visiting junction definitions:*
-To visit a junction definition _j_ with list _L_ and set _S_,
+*Visiting choice definitions:*
+To visit a choice definition _c_ with list _L_ and set _S_,
 do the following:
 
-. Check whether _j_ appears in _S_.
-If so, then _L_ represents a junction cycle.
+. Check whether _c_ appears in _S_.
+If so, then _L_ represents a choice cycle.
 Throw a semantic error.
 Use _L_ to construct the error message.
 
-. Otherwise if _j_ is not in _visited_, then
+. Otherwise if _c_ is not in _visited_, then
 
-.. Add _j_ to _S_.
+.. Add _c_ to _S_.
 
-.. For each arc _a_ from _j_ to a junction definition _j'_
+.. For each arc _a_ from _c_ to a choice definition _c'_
 
 ... Add _a_ to _L_.
 
-... Visit _j'_.
+... Visit _c'_.
 
-.. Add _j_ to _visited_.
+.. Add _c_ to _visited_.
 
-. Otherwise we have already visited _j_; do nothing.
+. Otherwise we have already visited _c_; do nothing.
 
 === Constructing the Reverse Transition Graph
 

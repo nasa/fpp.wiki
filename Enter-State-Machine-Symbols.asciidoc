@@ -22,8 +22,8 @@ Visit each of the state machine members _smm_ of _smd_ as specified below.
 
 Visit a state machine member _smm_ as follows:
 
-. *Action, guard, junction, and signal definitions:*
-If _smm_ is an action, guard, junction, or signal definition  _d_
+. *Action, guard, choice, and signal definitions:*
+If _smm_ is an action, guard, choice, or signal definition  _d_
 with name _n_, then
 
 .. Construct the unique
@@ -35,7 +35,7 @@ https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[nested
 scope] of _sma_ in the correct name group for the definition kind.
 There is a separate name group for each of actions, guards, and signal
 definitions.
-Junction definitions reside in the state name group.
+Choice definitions reside in the state name group.
 
 .. Add _s_ to the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[parent
@@ -83,8 +83,8 @@ map] of _sma_.
 
 Visit a state definition member _sdm_ as follows:
 
-. *Junction definitions and state definitions:*
-If _sdm_ is a junction definition _d_ or a state definition _d_, then
+. *Choice definitions and state definitions:*
+If _sdm_ is a choice definition _d_ or a state definition _d_, then
 
 .. Visit _d_ as specified for the corresponding state machine member.
 

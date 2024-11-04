@@ -1,4 +1,4 @@
-This algorithm constructs a flattened transition to a state or junction.
+This algorithm constructs a flattened transition to a state or choice.
 
 == Input
 
@@ -8,8 +8,8 @@ machine analysis data structure] _sma_.
 
 . A
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state 
-or junction]
-_soj~1~_ representing the source of the transition in the hierarchical state 
+or choice]
+_soc~1~_ representing the source of the transition in the hierarchical state 
 machine.
 
 . A
@@ -28,15 +28,15 @@ entry and exit actions implied by the state machine hierarchy.
 
 . Otherwise
 
-.. Let _A_ be the actions of _t_, and let _soj~2~_ be the target of _t_.
+.. Let _A_ be the actions of _t_, and let _soc~2~_ be the target of _t_.
 
-.. If _soj~1~_ is a state definition _sd_ or is a junction defined in a state
+.. If _soc~1~_ is a state definition _sd_ or is a choice defined in a state
 definition _sd_, then let _L~2~_ be the list of state
 definitions in the state hierarchy in _sma_ from the top level to
 _sd_, including _sd_, highest first.
 Otherwise let _L~1~_ be the empty list.
 
-.. If _soj~2~_ is a state definition or a junction defined in a state
+.. If _soc~2~_ is a state definition or a choice defined in a state
 definition _sd_, then let _L~2~_ be the list of state
 definitions in the state hierarchy in _sma_ from the top level to
 _sd_, including _sd_, highest first.
@@ -52,5 +52,5 @@ Let _A~1~_ be the concatenation of the exit action lists of the elements of _L''
 _L'~2~_.
 
 .. Return the external transition whose actions are the concatenation
-of _A~1~_, _A_, and _A~2~_, and whose target is _soj~2~_.
+of _A~1~_, _A_, and _A~2~_, and whose target is _soc~2~_.
 

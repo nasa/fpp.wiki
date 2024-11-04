@@ -1,11 +1,11 @@
 targets="
-initial-to-junction.pdf
+initial-to-choice.pdf
 initial-to-state.pdf
 internal.pdf
-junction-to-junction.pdf
-junction-to-state.pdf
+choice-to-choice.pdf
+choice-to-state.pdf
 self.pdf
-state-to-junction.pdf
+state-to-choice.pdf
 state-to-state.pdf
 "
 redo-ifchange $targets

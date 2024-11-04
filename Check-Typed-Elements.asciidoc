@@ -47,14 +47,14 @@ then set _m(e)_ to _None_.
 
 .. Set _m(sts)_ to _o_.
 
-. Otherwise _e_ is a junction _j_.
+. Otherwise _e_ is a choice _c_.
 
 .. Let _r_ be the
 https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[reverse
 transition graph] of _sma_.
 
 .. If _r.arcMap(j)_ is empty, then set _m(j)_ to _None_.
-This happens when _j_ is the initial node of the transition graph.
+This happens when _c_ is the initial node of the transition graph.
 
 .. Otherwise
 
@@ -82,7 +82,7 @@ that _o_ is convertible to the type option of each of the
 actions specified in _e_.
 
 .. Otherwise if _e_ is a state transition specifier
-or junction definition, then
+or choice definition, then
 check that all guards and actions specified in _e_ have
 type options _o'_ such that _o_ is convertible to _o'_.
 

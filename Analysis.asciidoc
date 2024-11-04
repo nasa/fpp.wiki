@@ -215,8 +215,8 @@ There is one kind of state machine symbol for each kind of definition.
 It stores a state machine analysis data structure
 representing the results of analysis on the state machine.
 
-* *State or junction:* A data structure that represents either a
-state definition symbol or a junction definition symbol.
+* *State or choice:* A data structure that represents either a
+state definition symbol or a choice definition symbol.
 
 * *State-transition map:*
 A map from states to guarded transitions.
@@ -225,9 +225,9 @@ One of these maps exists for each signal in the state machine.
 * *Transition:*
 A data structure representing a transition in a state machine.
 It is either an *external transition* or an *internal transition*.
-An external transition stores a list of actions and a state or junction.
+An external transition stores a list of actions and a state or choice.
 The actions are performed when making the transition.
-The state or junction is the target of the transition.
+The state or choice is the target of the transition.
 An internal transition stores a list of actions to perform
 without leaving the current state.
 
@@ -243,12 +243,12 @@ It is one of the following three kinds of values:
 an initial transition specifier, and an end node; or (2)
 a state transition arc consisting of a start state,
 a state transition specifier, and and end node; or (3)
-a junction transition arc consisting of a junction
+a choice transition arc consisting of a choice
 definition, a transition expression, and an end node.
 
 * *Transition graph node:*
 A data structure that represents a node in the transition graph.
-It stores a state or junction.
+It stores a state or choice.
 
 * *Transition graph:* A data structure that represents the
 possible transitions in the state machine.
@@ -260,7 +260,7 @@ transition graph arcs.
 machine definition that is assigned an optional type.
 It is an initial transition specifier, a state entry specifier,
 a state transition specifier, a state exit specifier,
-or a junction definition.
+or a choice definition.
 
 == Algorithms
 
