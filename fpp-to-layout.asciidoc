@@ -20,7 +20,7 @@ files specified on the command line.
 
 *Output:*
 
-. A set of `.txt` files, written to a topology layout directory (ex: <TopologyName>Layout) at the directory specified with the `-d` option (if present).
+. A set of `.txt` files, written to a topology layout directory (name format: <TopologyName>Layout) at the directory specified with the `-d` option (if present).
 
 
 *Procedure:*
