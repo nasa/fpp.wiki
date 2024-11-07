@@ -22,6 +22,8 @@ This page describes the tools for analyzing and translating FPP models.
 
 * https://github.com/nasa/fpp/wiki/fpp-to-json[fpp-to-json]
 
+* https://github.com/nasa/fpp/wiki/fpp-to-layout[fpp-to-layout]
+
 * https://github.com/nasa/fpp/wiki/fpp-to-xml[fpp-to-xml]
 
 == General Notes
