@@ -9,7 +9,7 @@ machine analysis data structure] _sma_.
 . A
 https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state 
 or choice]
-_soc~1~_ representing the source of the transition in the hierarchical state 
+_soc_~1~ representing the source of the transition in the hierarchical state 
 machine.
 
 . A
@@ -28,29 +28,29 @@ entry and exit actions implied by the state machine hierarchy.
 
 . Otherwise
 
-.. Let _A_ be the actions of _t_, and let _soc~2~_ be the target of _t_.
+.. Let _A_ be the actions of _t_, and let _soc_~2~ be the target of _t_.
 
-.. If _soc~1~_ is a state definition _sd_ or is a choice defined in a state
-definition _sd_, then let _L~2~_ be the list of state
+.. If _soc_~1~ is a state definition _sd_ or is a choice defined in a state
+definition _sd_, then let _L_~2~ be the list of state
 definitions in the state hierarchy in _sma_ from the top level to
 _sd_, including _sd_, highest first.
-Otherwise let _L~1~_ be the empty list.
+Otherwise let _L_~1~ be the empty list.
 
-.. If _soc~2~_ is a state definition or a choice defined in a state
-definition _sd_, then let _L~2~_ be the list of state
+.. If _soc_~2~ is a state definition or a choice defined in a state
+definition _sd_, then let _L_~2~ be the list of state
 definitions in the state hierarchy in _sma_ from the top level to
 _sd_, including _sd_, highest first.
-Otherwise let _L~2~_ be the empty list.
+Otherwise let _L_~2~ be the empty list.
 
-.. For each _i_ in _[1,2]_, let _L'~i~_ be _L~i~_ with the longest common
-prefix of _L~1~_ and _L~2~_ deleted.
+.. For each _i_ in [1,2], let _L'~i~_ be _L~i~_ with the longest common
+prefix of _L_~1~ and _L_~2~ deleted.
 
-.. Let _L''~1~_ be the reverse of _L'~1~_.
-Let _A~1~_ be the concatenation of the exit action lists of the elements of _L''~1~_.
+.. Let _L''_~1~ be the reverse of _L'_~1~.
+Let _A_~1~ be the concatenation of the exit action lists of the elements of _L''_~1~.
 
-.. Let _A~2~_ be the concatenation of the entry action lists of the elements of 
-_L'~2~_.
+.. Let _A_~2~ be the concatenation of the entry action lists of the elements of 
+_L'_~2~.
 
 .. Return the external transition whose actions are the concatenation
-of _A~1~_, _A_, and _A~2~_, and whose target is _soc~2~_.
+of _A_~1~, _A_, and _A_~2~, and whose target is _soc_~2~.
 
