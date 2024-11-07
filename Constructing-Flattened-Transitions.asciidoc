@@ -42,7 +42,7 @@ definitions in the state hierarchy in _sma_ from the top level to
 _sd_, including _sd_, highest first.
 Otherwise let _L_~2~ be the empty list.
 
-.. For each _i_ in [1,2], let _L'~i~_ be _L~i~_ with the longest common
+.. For each _i_ in _[1,2]_, let _L'~i~_ be _L~i~_ with the longest common
 prefix of _L_~1~ and _L_~2~ deleted.
 
 .. Let _L''_~1~ be the reverse of _L'_~1~.
