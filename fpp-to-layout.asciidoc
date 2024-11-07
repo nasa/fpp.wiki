@@ -33,6 +33,6 @@ When parsing, recursively resolve include specifiers.
 . Check that no two definitions in _tul_tr_ will generate a `.txt` file with the same name.
 If so, halt with an error message.
 
-. For each topology definition _T_ in _tul_tr_, generate the layout text output (according to https://github.com/fprime-community/fprime-layout/wiki/Topology-Input[FPL Input Format]) of each connection in the topology. 
+. For each topology definition _T_ in _tul_tr_, generate the layout text output (according to https://github.com/fprime-community/fprime-layout/wiki/Topology-Input[FPL Input Format]) of each group of connections in the topology. 
 
 
