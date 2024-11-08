@@ -36,8 +36,8 @@ definitions in the state hierarchy in _sma_ from the top level to
 _sd_, including _sd_, highest first.
 Otherwise let _L_~1~ be the empty list.
 
-.. If _soc_~2~ is a state definition or a choice defined in a state
-definition _sd_, then let _L_~2~ be the list of state
+.. If _soc_~2~ is defined in a state definition _sd_, then let
+_L_~2~ be the list of state
 definitions in the state hierarchy in _sma_ from the top level to
 _sd_, including _sd_, highest first.
 Otherwise let _L_~2~ be the empty list.
