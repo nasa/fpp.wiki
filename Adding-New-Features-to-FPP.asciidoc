@@ -90,10 +90,13 @@ a hyperlink to that element for easy cross reference.
 
 . Review the rest of the spec, section by section, and identify
 all the places where the change you have made has an effect.
-For example, if you add a new kind of definition in a certain
+For example:
+
+.. If you add a new kind of definition in a certain
 class of definitions, then any listing of the elements of that class
-needs to be updated.
-If the new element causes the behavior of other
+must be updated.
+
+.. If the new element causes the behavior of other
 elements to change, then any specification that relies on the old behavior
 must be revised.
 For example, when we added the `unmatched` keyword for
