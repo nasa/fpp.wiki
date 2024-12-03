@@ -28,8 +28,8 @@ Here is how to add a new keyword (also called a reserved word) to FPP:
 https://github.com/nasa/fpp/blob/main/docs/spec/Lexical-Elements.adoc[Lexical Elements]
 section of the FPP specification.
 
-. Add the keyword to
-https://github.com/nasa/fpp/blob/main/docs/code-prettify/run_prettify.js[`docs/code-prettify/run_prettify.js`].
+. Add the keyword to the variable `FPP_KEYWORDS` in
+https://github.com/nasa/fpp/blob/d4de3c2583865f5d33fcc6e90c01d44e6e618e48/docs/code-prettify/run_prettify.js#L406[`docs/code-prettify/run_prettify.js`].
 This step will update the syntax highlighting in the FPP specification
 and User's Guide.
 
