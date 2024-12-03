@@ -9,7 +9,7 @@ procedure:
 
 . Implement and test any new syntax
 
-. If necessary, update the algorithm and tool descriptions on the wiki
+. If necessary, update the Analysis and Tools sections on the wiki
 
 . Implement and test any new semantics
 
@@ -176,9 +176,47 @@ If everything looks good, commit the new test output to the repository.
 https://github.com/nasa/fpp/tree/main/compiler/tools/fpp-format/test[`compiler/tools/fpp-format/test`].
 Proceed as described above for `fpp-syntax`.
 
-== Updating the Algorithm and Tool Descriptions
+== Updating the Wiki
 
-TODO
+To update the wiki, you can clone it to your local machine, commit changes,
+and push the changes back.
+To clone it locally, run the command `git clone https://github.com/nasa/fpp.wiki.git`.
+This operation should create a directory `fpp.wiki` containing the AsciiDoc source
+files for the wiki.
+Running `redo` in that directory will generate one HTML file for each of the
+source files; you can then load the HTML files into your browser and view
+them without pushing content back to the wiki.
+
+=== Analysis
+
+As necessary, update the
+https://github.com/nasa/fpp/wiki/Analysis[Analysis] page of the wiki.
+
+. Revise or add any necessary
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[data structures]
+or 
+https://github.com/nasa/fpp/wiki/Analysis#state-machine-data-structures[state 
+machine data structures].
+
+. Revise or add any necessary
+https://github.com/nasa/fpp/wiki/Analysis#algorithms[algorithms].
+Note that the algorithm pages are hierarchical:
+you have to click through links in the more general pages
+to see the more specific algorithms.
+When adding new algorithms, try to follow the existing structure.
+
+=== Tools
+
+As necessary, update the
+https://github.com/nasa/fpp/wiki/Tools[Tools] page of the wiki.
+
+. If you are revising a tool, then update the description
+of its behavior.
+
+. If you are adding a new tool, then add a description for it.
+Follow the style of the existing descriptions.
+Remember also to update the list of tools in the
+https://github.com/nasa/fpp/tree/main/compiler#installing[README file for `fpp/compiler`].
 
 == Updating the Semantics
 
