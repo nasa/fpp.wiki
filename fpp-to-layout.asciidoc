@@ -33,7 +33,7 @@ When parsing, recursively resolve include specifiers.
 . Perform https://github.com/nasa/fpp/wiki/Checking-Semantics[semantic checking] on 
 the concatenation of _tul_fl_ and _tul_i_.
 
-. Check that no two definitions in _tul_tr_ will generate a `.txt` file with the same name.
+. Check that no two definitions in _tul_tr_ will generate a directory with the same name.
 If so, halt with an error message.
 
 . For each topology definition _T_ in _tul_tr_, generate the layout text output (according to https://github.com/fprime-community/fprime-layout/wiki/Topology-Input[FPL Input Format]) of each connection graph in the topology. 
