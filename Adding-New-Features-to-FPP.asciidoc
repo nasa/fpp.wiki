@@ -152,7 +152,7 @@ their features are automatically extended by updating the generic one.
 .. Update the AST writer, located at https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/AstWriter.scala[`compiler/lib/src/main/scala/codegen/AstWriter.scala`].
 This utility dumps the AST to a tree of text, for diagnostic and testing purposes.
 
-.. Update the FPP writer, located at https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/FppWriter.scala[`compiler/lib/src/main/scala/codegen/FppWRiter.scala`].
+.. Update the FPP writer, located at https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/FppWriter.scala[`compiler/lib/src/main/scala/codegen/FppWriter.scala`].
 This utility writes the AST back out as FPP source.
 
 === Unit Tests
