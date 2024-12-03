@@ -44,7 +44,7 @@ After the tools are installed, you can run `redo` in the `docs` directory
 to regenerate the HTML for the FPP specification and
 User's Guide.
 
-=== Adding Keywords
+=== Adding Lexical Elements
 
 Here is how to add a new keyword (also called a reserved word) to FPP:
 
@@ -63,6 +63,9 @@ and
 https://github.com/nasa/fpp/blob/main/editors/vim/fpp.vim[`editors/vim/fpp.vim`].
 This step will update the syntax highlighting for the Emacs and vim
 editors.
+
+To add or revise other lexical elements, make the appropriate changes
+in the files listed above.
 
 === Adding Syntax and Semantics
 
@@ -90,9 +93,9 @@ all the places where the change you have made has an effect.
 For example, if you add a new kind of definition in a certain
 class of definitions, then any listing of the elements of that class
 needs to be updated.
-If the new element causes the behavior of existing
-elements to change, then any specification that relies on the old behavior has 
-to be revised.
+If the new element causes the behavior of other
+elements to change, then any specification that relies on the old behavior
+must be revised.
 For example, when we added the `unmatched` keyword for
 connection specifiers, we had to revise the description of the
 port matching algorithm to correctly handle unmatched ports.
