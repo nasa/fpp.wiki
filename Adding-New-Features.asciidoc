@@ -62,15 +62,16 @@ and commit the new version.
 
 === Adding Lexical Elements
 
-Here is how to add a new keyword (also called a reserved word) to FPP:
+Here is how to add a new keyword (also called a reserved word) to
+the FPP specification:
 
 . Add the keyword to the
 https://github.com/nasa/fpp/blob/main/docs/spec/Lexical-Elements.adoc[Lexical Elements]
-section of the FPP specification.
+section of the specification.
 
 . Add the keyword to the variable `FPP_KEYWORDS` in
 https://github.com/nasa/fpp/blob/d4de3c2583865f5d33fcc6e90c01d44e6e618e48/docs/code-prettify/run_prettify.js#L406[`docs/code-prettify/run_prettify.js`].
-This step will update the syntax highlighting in the FPP specification
+This step will update the syntax highlighting in the specification
 and User's Guide.
 
 . Add the keyword to
@@ -85,7 +86,8 @@ in the files listed above.
 
 === Adding Syntax and Semantics
 
-To add a new element of syntax and semantics to FPP, do the following:
+To add a new element of syntax and semantics to the FPP
+specification, do the following:
 
 . Decide where in the document the new element should go.
 If an element is a new member of an existing class of elements,
