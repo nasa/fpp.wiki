@@ -124,15 +124,57 @@ port matching algorithm to correctly handle unmatched ports.
 . Make all the changes required by step 3, so the entire
 specification is complete and self-consistent.
 
-== Updating the Syntax
+== Implementing and Testing New Syntax
 
 === Implementation
 
-TODO
+To add to or revise the syntax in the FPP implementation, do the following:
+
+. Revise the abstract syntax tree (AST), located at
+https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/ast/Ast.scala[`compiler/lib/src/main/scala/ast/Ast.scala`].
+Depending on how you change the AST, you may need to revise other
+parts of the code to get the code to compile.
+In this case, the error messages from the Scala compiler will show you what to do.
+Fix the errors one at a time, always working from the first error in the output.
+
+. Revise the lexer and parser, located at
+https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/syntax[`compiler/lib/src/main/scala/syntax`].
+
+. If appropriate, update the AST visitor, located at
+https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/ast/AstVisitor.scala[`compiler/lib/src/main/scala/ast/AstVisitor.scala`].
+The AST visitor is a generic visitor for the AST elements.
+Several more specific visitors are derived from this one, but you usually don't have to 
+edit those;
+their features are automatically extended by updating the generic one.
+
+. Update the syntax-specific code generators.
+
+.. Update the AST writer, located at https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/AstWriter.scala[`compiler/lib/src/main/scala/codegen/AstWriter.scala`].
+This utility dumps the AST to a tree of text, for diagnostic and testing purposes.
+
+.. Update the FPP writer, located at https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/FppWriter.scala[`compiler/lib/src/main/scala/codegen/FppWRiter.scala`].
+This utility writes the AST back out as FPP source.
 
 === Unit Tests
 
-TODO
+To update the unit tests for new syntax, do the following:
+
+. If appropriate, update the ScalaTest syntax tests, located
+at
+https://github.com/nasa/fpp/tree/main/compiler/lib/src/test/scala/syntax[`compiler/lib/src/test/scala/syntax`].
+
+. Update the `fpp-syntax` tests, located at
+https://github.com/nasa/fpp/tree/main/compiler/tools/fpp-syntax/test[`compiler/tools/fpp-syntax/test`].
+
+.. Run `./update-ref` in that directory to regenerate the test output.
+Run `git diff .` to check the differences.
+If everything looks good, commit the new test output to the repository.
+
+.. Add new tests or modify existing tests as necessary to test the new features.
+
+. Update the `fpp-format` tests, located at
+https://github.com/nasa/fpp/tree/main/compiler/tools/fpp-format/test[`compiler/tools/fpp-format/test`].
+Proceed as described above for `fpp-syntax`.
 
 == Updating the Algorithm and Tool Descriptions
 
