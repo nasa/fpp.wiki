@@ -2,7 +2,31 @@ This document is a work in progress.
 Eventually it will be a how-to guide for adding new
 features to FPP.
 
-== Updating the Specification
+In general, when adding a new feature to FPP, we use the following
+procedure:
+
+. Revise the specification
+
+. Implement and test any new syntax
+
+. If necessary, update the algorithm descriptions on the wiki
+
+. Implement and test any new semantics
+
+. Implement and test any new code generation
+
+. Update the User's Guide
+
+. Integrate and test with F Prime
+
+Not all steps are needed in all cases.
+For example, if there are no algorithm changes,
+then step 3 is not necessary; if there is new no code
+generation, then step 5 is not necessary; etc.
+
+In the subsections below, we provide more detail on each step.
+
+== Revising the Specification
 
 The specification is written in
 https://asciidoc.org[AsciiDoc] and rendered to HTML
@@ -40,6 +64,35 @@ https://github.com/nasa/fpp/blob/main/editors/vim/fpp.vim[`editors/vim/fpp.vim`]
 This step will update the syntax highlighting for the Emacs and vim
 editors.
 
+=== Adding Syntax and Semantics
+
+To add a new syntax and semantics element to FPP, do the following:
+
+. Decide where the new element should go.
+If an element is in the same class as existing elements, then it
+should probably go in a new subsection alongside those elements.
+For example, a new kind of definition should go in a subsection
+of the Definitions section.
+A completely new element may require one or more new sections
+at the top level.
+
+. Add the element to the AsciiDoc source, following the style
+of the existing specification.
+Whenever you refer to an element described elsewhere, add
+a hyperlink to that element for easy cross reference.
+
+. Review the rest of the spec and find all the places where
+the change you have made has an effect.
+For example, if you add a new kind of definition in a certain
+class, then any listing of the elements of that class
+needs to be updated.
+If the new definition adds a new kind of property that weakens
+or removes an invariant of the class, then any part of the
+specification that relies on the invariant has to be revised.
+For example, when we added the `unmatched` keyword for
+connection specifiers, we had to revise the description of the
+port matching algorithm to correctly handle unmatched ports.
+
 == Updating the Syntax
 
 === Implementation
@@ -47,6 +100,10 @@ editors.
 TODO
 
 === Unit Tests
+
+TODO
+
+== Updating the Algorithm Descriptions
 
 TODO
 
@@ -60,7 +117,7 @@ TODO
 
 TODO
 
-== Updating the Code Generators
+== Updating the Code Generation
 
 === Implementation
 
