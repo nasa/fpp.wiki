@@ -5,3 +5,4 @@
 * [Analysis](https://github.com/nasa/fpp/wiki/Analysis)
 * [Code Generation](https://github.com/nasa/fpp/wiki/Code-Generation)
 * [Pure Functional Programming in Scala](https://github.com/nasa/fpp/wiki/Pure-Functional-Programming-in-Scala)
+* [Adding New Features to FPP](https://github.com/nasa/fpp/wiki/Adding-New-Features-to-FPP)

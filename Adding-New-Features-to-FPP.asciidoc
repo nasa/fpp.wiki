@@ -1,0 +1,79 @@
+This document is a work in progress.
+Eventually it will be a how-to guide for adding new
+features to FPP.
+
+== Updating the Specification
+
+The specification is written in
+https://asciidoc.org[AsciiDoc] and rendered to HTML
+The AsciiDoc source lives in `docs/spec`.
+The rendered HTML lives at `docs/fpp-spec.html`.
+
+=== Regenerating the HTML
+
+As you develop the FPP specification, you will need to regenerate
+the HTML from the AsciiDoc.
+To do this you need some tools installed on your system.
+See https://github.com/nasa/fpp/tree/main/docs#readme[the README in the docs 
+directory] for details.
+After the tools are installed, you can run `redo` in the `docs` directory
+to regenerate the HTML for the FPP specification and
+user's guide.
+
+=== Adding Keywords
+
+Here is how to add a new keyword (also called a reserved word) to FPP:
+
+. Add the keyword to the
+https://github.com/nasa/fpp/blob/main/docs/spec/Lexical-Elements.adoc[Lexical Elements]
+section of the FPP specification.
+
+. Add the keyword to
+https://github.com/nasa/fpp/blob/main/docs/code-prettify/run_prettify.js[`docs/code-prettify/run_prettify.js`].
+This step will update the syntax highlighting in the FPP specification
+and User's Guide.
+
+. Add the keyword to
+https://github.com/nasa/fpp/blob/main/editors/emacs/fpp-mode.el[`editors/emacs/fpp-mode.el`]
+and
+https://github.com/nasa/fpp/blob/main/editors/vim/fpp.vim[`editors/vim/fpp.vim`].
+This step will update the syntax highlighting for the Emacs and vim
+editors.
+
+== Updating the Syntax
+
+=== Implementation
+
+TODO
+
+=== Unit Tests
+
+TODO
+
+== Updating the Semantics
+
+=== Implementation
+
+TODO
+
+=== Unit Tests
+
+TODO
+
+== Updating the Code Generators
+
+=== Implementation
+
+TODO
+
+=== Unit Tests
+
+TODO
+
+== Updating the User's Guide
+
+TODO
+
+== Integration with F Prime
+
+TODO
