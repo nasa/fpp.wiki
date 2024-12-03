@@ -9,7 +9,7 @@ procedure:
 
 . Implement and test any new syntax
 
-. If necessary, update the algorithm descriptions on the wiki
+. If necessary, update the algorithm and tool descriptions on the wiki
 
 . Implement and test any new semantics
 
@@ -20,7 +20,7 @@ procedure:
 . Integrate and test with F Prime
 
 Not all steps are needed in all cases.
-For example, if there are no algorithm changes,
+For example, if there are no algorithm or tool changes,
 then step 3 is not necessary; if there is new no code
 generation, then step 5 is not necessary; etc.
 
@@ -33,16 +33,32 @@ https://asciidoc.org[AsciiDoc] and rendered to HTML.
 The AsciiDoc source lives in `docs/spec`.
 The rendered HTML lives at `docs/fpp-spec.html`.
 
-=== Regenerating the HTML
+=== Regenerating and Viewing the HTML
 
 As you develop the FPP specification, you will need to regenerate
 the HTML from the AsciiDoc.
 To do this you need some tools installed on your system.
 See https://github.com/nasa/fpp/tree/main/docs#readme[the README in the `docs`
 directory] for details.
-After the tools are installed, you can run `redo` in the `docs` directory
-to regenerate the HTML for the FPP specification and
-User's Guide.
+After the tools are installed, you can run `redo` in the `docs` directory.
+This action regenerates the HTML for the specification and User's Guide and
+copies the generated files into the `docs` directory, where they
+are checked in to the git repository.
+
+The version of `docs/fpp-spec.html` that exists
+in the branch `fpp/main` is displayed at
+https://nasa.github.io/fpp/fpp-spec.html.
+This is the version that is linked in the sidebar of this wiki.
+Thus, any changes you make to the spec won't be visible
+on the wiki until those changes are merged into `fpp/main`.
+However, as you are developing the document you can load
+the HTML file into your browser and view it.
+This is the recommended way to develop the specification.
+
+Because the HTML files are checked in to git, you may see conflicts
+when merging other branches that revise the spec.
+To resolve any conflicts in the HTML files, just regenerate them
+and commit the new version.
 
 === Adding Lexical Elements
 
@@ -103,7 +119,7 @@ For example, when we added the `unmatched` keyword for
 connection specifiers, we had to revise the description of the
 port matching algorithm to correctly handle unmatched ports.
 
-. Make all the changes required by step 3, so that the entire
+. Make all the changes required by step 3, so the entire
 specification is complete and self-consistent.
 
 == Updating the Syntax
@@ -116,7 +132,7 @@ TODO
 
 TODO
 
-== Updating the Algorithm Descriptions
+== Updating the Algorithm and Tool Descriptions
 
 TODO
 
