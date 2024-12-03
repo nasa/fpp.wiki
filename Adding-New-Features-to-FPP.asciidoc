@@ -29,7 +29,7 @@ In the subsections below, we provide more detail on each step.
 == Revising the Specification
 
 The specification is written in
-https://asciidoc.org[AsciiDoc] and rendered to HTML
+https://asciidoc.org[AsciiDoc] and rendered to HTML.
 The AsciiDoc source lives in `docs/spec`.
 The rendered HTML lives at `docs/fpp-spec.html`.
 
