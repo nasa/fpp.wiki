@@ -38,11 +38,11 @@ The rendered HTML lives at `docs/fpp-spec.html`.
 As you develop the FPP specification, you will need to regenerate
 the HTML from the AsciiDoc.
 To do this you need some tools installed on your system.
-See https://github.com/nasa/fpp/tree/main/docs#readme[the README in the docs 
+See https://github.com/nasa/fpp/tree/main/docs#readme[the README in the `docs`
 directory] for details.
 After the tools are installed, you can run `redo` in the `docs` directory
 to regenerate the HTML for the FPP specification and
-user's guide.
+User's Guide.
 
 === Adding Keywords
 
@@ -68,8 +68,9 @@ editors.
 
 To add a new element of syntax and semantics to FPP, do the following:
 
-. Decide where the new element should go.
-If an element is in the same class as existing elements, then it
+. Decide where in the document the new element should go.
+If an element is a new member of an existing class of elements,
+then it
 should probably go in a new subsection alongside those elements.
 For example, a new kind of definition should go in a subsection
 of the Definitions section.
@@ -78,20 +79,26 @@ at the top level.
 
 . Add the element to the AsciiDoc source, following the style
 of the existing specification.
+If possible, find an existing element that is as close as possible
+to the element you are adding, and follow the style of the
+specification for that element.
 Whenever you refer to an element described elsewhere, add
 a hyperlink to that element for easy cross reference.
 
-. Review the rest of the spec and find all the places where
-the change you have made has an effect.
+. Review the rest of the spec, section by section, and identify
+all the places where the change you have made has an effect.
 For example, if you add a new kind of definition in a certain
-class, then any listing of the elements of that class
+class of definitions, then any listing of the elements of that class
 needs to be updated.
-If the new definition adds a new kind of property that changes
-or removes an invariant of the class, then any part of the
-specification that relies on the invariant has to be revised.
+If the new element causes the behavior of existing
+elements to change, then any specification that relies on the old behavior has 
+to be revised.
 For example, when we added the `unmatched` keyword for
 connection specifiers, we had to revise the description of the
 port matching algorithm to correctly handle unmatched ports.
+
+. Make all the changes required by step 3, so that the entire
+specification is complete and self-consistent.
 
 == Updating the Syntax
 
