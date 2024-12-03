@@ -66,7 +66,7 @@ editors.
 
 === Adding Syntax and Semantics
 
-To add a new syntax and semantics element to FPP, do the following:
+To add a new element of syntax and semantics to FPP, do the following:
 
 . Decide where the new element should go.
 If an element is in the same class as existing elements, then it
@@ -86,7 +86,7 @@ the change you have made has an effect.
 For example, if you add a new kind of definition in a certain
 class, then any listing of the elements of that class
 needs to be updated.
-If the new definition adds a new kind of property that weakens
+If the new definition adds a new kind of property that changes
 or removes an invariant of the class, then any part of the
 specification that relies on the invariant has to be revised.
 For example, when we added the `unmatched` keyword for
