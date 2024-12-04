@@ -225,7 +225,45 @@ https://github.com/nasa/fpp/tree/main/compiler#installing[README file for `fpp/c
 
 === Implementation
 
-TODO
+The FPP semantics implementation resides in
+https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/analysis[`compiler/lib/src/main/scala/analysis`].
+To add to or revise the semantics implementation, do the following:
+
+. Ensure that the 
+https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Analysis.scala[analysis
+data structure in the Scala implementation] conforms to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis data structure in the wiki].
+Do the same for the state machine analysis data structure
+https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Semantics/StateMachine/StateMachineAnalysis.scala[in Scala] and
+https://github.com/nasa/fpp/wiki/State-Machine-Analysis-Data-Structure[on the wiki].
+
+. As necessary, revise or update the semantics concepts defined in
+https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/analysis/Semantics[`compiler/lib/src/main/scala/analysis/Semantics`].
+Ensure that they correspond to the FPP specification.
+
+. Revise the
+https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/analysis/Analyzers[analyzers],
+or add new analyzers, as appropriate.
+The analyzers provide patterns for visiting the AST and doing analysis.
+They are based on the AST visitor that you updated in a previous step.
+For example, if you have added new types or expressions, then you will need to update
+the
+https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Analyzers/TypeExpressionAnalyzer.scala[TypeExpressionAnalyzer].
+
+. As necessary, revise the algorithms for dependency checking located in
+https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/analysis/ComputeDependencies[`compiler/lib/src/main/scala/analysis/ComputeDepencencies`].
+Ensure that these correspond to the algorithm descriptions
+https://github.com/nasa/fpp/wiki/Computing-Dependencies[on the wiki].
+
+. As necessary, revise the algorithms for semantic checking located in
+https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/analysis/CheckSemantics[`compiler/lib/src/main/scala/analysis/CheckSemantics`].
+Ensure that these correspond to the algorithm descriptions
+https://github.com/nasa/fpp/wiki/Checking-Semantics[on the wiki].
+
+. As necessary, make changes to the
+https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Dictionary.scala[dictionary implementation].
+Ensure that it corresponds to the description
+https://github.com/nasa/fpp/wiki/Dictionary-Construction[on the wiki].
 
 === Unit Tests
 
