@@ -20,7 +20,7 @@ procedure:
 . Integrate and test with F Prime
 
 Not all steps are needed in all cases.
-For example, if there are no algorithm or tool changes,
+For example, if there are no data structure, algorithm, or tool changes,
 then step 3 is not necessary; if there is new no code
 generation, then step 5 is not necessary; etc.
 
@@ -56,7 +56,7 @@ the HTML file into your browser and view it.
 This is the recommended way to develop the specification.
 
 Because the HTML files are checked in to git, you may see conflicts
-when merging other branches that revise the spec.
+when merging with other branches that revise the spec.
 To resolve any conflicts in the HTML files, just regenerate them
 and commit the new version.
 
