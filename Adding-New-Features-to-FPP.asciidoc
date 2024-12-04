@@ -159,6 +159,7 @@ This utility dumps the AST to a tree of text, for diagnostic and testing purpose
 .. Update the FPP writer, located at https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/FppWriter.scala[`compiler/lib/src/main/scala/codegen/FppWriter.scala`].
 This utility writes the AST back out as FPP source.
 
+[[syntax-tests]]
 === Unit Tests
 
 To update the unit tests for new syntax, do the following:
@@ -175,6 +176,7 @@ Run `git diff .` to check the differences.
 If everything looks good, commit the new test output to the repository.
 
 .. Add new tests or modify existing tests as necessary to test the new features.
+Run `./run` to run all the tests.
 
 . Update the `fpp-format` tests, located at
 https://github.com/nasa/fpp/tree/main/compiler/tools/fpp-format/test[`compiler/tools/fpp-format/test`].
@@ -269,7 +271,41 @@ https://github.com/nasa/fpp/wiki/Dictionary-Construction[on the wiki].
 
 === Unit Tests
 
-TODO
+Each FPP tool has a directory in
+https://github.com/nasa/fpp/tree/main/compiler/tools[`compiler/tools`]
+that contains its top-level implementation.
+Each implementation handles command-line arguments, input, and
+output and calls into the library at `compiler/lib/src/main/scala` to do the 
+work.
+
+Each tool directory contains unit tests.
+When you make changes to the FPP semantics, you generally have
+to update the following sets of tests:
+
+* `fpp-depend`: These tests validate the dependency checking.
+Update these tests if you are adding new definitions or new
+uses that create new kinds of dependencies.
+
+* `fpp-check`: These tests validate the FPP semantics checking.
+You will need to add or revise tests to cover the new
+semantics features.
+
+* `fpp-locate-defs`: These tests validate the tool that finds
+definitions in the model and reports their locations.
+Update these tests if you are adding new kinds of definitions.
+
+* `fpp-locate-uses`: These tests validate the tool that
+reports the locations of definitions used in the model.
+Update these tests if you are adding new kinds of uses.
+
+The procedure for updating tests is like what we described
+for <<syntax-tests,updating syntax tests>>.
+When a test suite has multiple subdirectories with `./run`
+scripts, there is a `./test` script at the top level
+that you can use to run all the tests.
+For example, `fpp-check/test` has a `./test` script.
+There is also an `./update-ref` script at the top level
+that updates all the reference files in the subdirectories.
 
 == Implementing and Testing New Code Generation
 
@@ -278,6 +314,10 @@ TODO
 TODO
 
 === Unit Tests
+
+TODO
+
+=== Checking {cpp} Compilation
 
 TODO
 
