@@ -98,8 +98,8 @@ of the Definitions section.
 A completely new element may require one or more new sections
 at the top level.
 For example, when we added state machine definitions to FPP,
-we added a new top-level section to the specification called _State Machine 
-Behavior Elements_.
+we added a new top-level section to the specification called State Machine 
+Behavior Elements.
 
 . Add the element to the AsciiDoc source, following the style
 of the existing specification.
