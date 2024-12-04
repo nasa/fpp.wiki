@@ -38,8 +38,8 @@ The rendered HTML lives at `docs/fpp-spec.html`.
 As you develop the FPP specification, you will need to regenerate
 the HTML from the AsciiDoc.
 To do this you need some tools installed on your system.
-See https://github.com/nasa/fpp/tree/main/docs#readme[the README in the `docs`
-directory] for details.
+See https://github.com/nasa/fpp/tree/main/docs#readme[the README file in the 
+`docs` directory] for details.
 After the tools are installed, you can run `redo` in the `docs` directory.
 This action regenerates the HTML for the specification and User's Guide and
 copies the generated files into the `docs` directory, where they
@@ -97,6 +97,9 @@ For example, a new kind of definition should go in a subsection
 of the Definitions section.
 A completely new element may require one or more new sections
 at the top level.
+For example, when we added state machine definitions to FPP,
+we added a new top-level section to the specification called _State Machine 
+Behavior Elements_.
 
 . Add the element to the AsciiDoc source, following the style
 of the existing specification.
@@ -218,7 +221,7 @@ Follow the style of the existing descriptions.
 Remember also to update the list of tools in the
 https://github.com/nasa/fpp/tree/main/compiler#installing[README file for `fpp/compiler`].
 
-== Updating the Semantics
+== Implementing and Testing New Semantics
 
 === Implementation
 
@@ -228,7 +231,7 @@ TODO
 
 TODO
 
-== Updating the Code Generation
+== Implementing and Testing New Code Generation
 
 === Implementation
 
