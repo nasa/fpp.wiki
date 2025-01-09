@@ -5,19 +5,19 @@ features to FPP.
 In general, when adding a new feature to FPP, we use the following
 procedure:
 
-. Revise the specification
+. <<revise-spec,Revise the specification>>
 
-. Implement and test any new syntax
+. <<implement-test-syntax,Implement and test any new syntax>>
 
-. If necessary, update the Analysis and Tools sections on the wiki
+. <<update-wiki,If necessary, update the Analysis and Tools sections on the wiki>>
 
-. Implement and test any new semantics
+. <<implement-test-semantics,Implement and test any new semantics>>
 
-. Implement and test any new code generation
+. <<implement-test-code-gen,Implement and test any new code generation>>
 
-. Update the User's Guide
+. <<update-users-guide,Update the User's Guide>>
 
-. Integrate and test with F Prime
+. <<f-prime-integration,Integrate and test with F Prime>>
 
 Not all steps are needed in all cases.
 For example, if there are no data structure, algorithm, or tool changes,
@@ -26,6 +26,7 @@ generation, then step 5 is not necessary; etc.
 
 In the subsections below, we provide more detail on each step.
 
+[[revise-spec]]
 == Revising the Specification
 
 The specification is written in
@@ -127,6 +128,7 @@ port matching algorithm to correctly handle unmatched ports.
 . Make all the changes required by step 3, so the entire
 specification is complete and self-consistent.
 
+[[implement-test-syntax]]
 == Implementing and Testing New Syntax
 
 [[syntax-implementation]]
@@ -182,6 +184,7 @@ Run `./run` to run all the tests.
 https://github.com/nasa/fpp/tree/main/compiler/tools/fpp-format/test[`compiler/tools/fpp-format/test`].
 Proceed as described above for `fpp-syntax`.
 
+[[update-wiki]]
 == Updating the Wiki
 
 To update the wiki, you can clone it to your local machine, commit changes,
@@ -224,6 +227,7 @@ Follow the style of the existing descriptions.
 Remember also to update the list of tools in the
 https://github.com/nasa/fpp/tree/main/compiler#installing[README file for `fpp/compiler`].
 
+[[implement-test-semantics]]
 == Implementing and Testing New Semantics
 
 === Implementation
@@ -315,6 +319,7 @@ For example, `fpp-check/test` has a `./test` script.
 There is also an `./update-ref` script at the top level
 that updates all the reference files in the subdirectories.
 
+[[implement-test-code-gen]]
 == Implementing and Testing New Code Generation
 
 The following are the main code generators used by the FPP implementation:
@@ -372,7 +377,7 @@ this approach simplifies the code generator.
 
 To add or extend a code generator, follow the existing patterns:
 
-* If you are adding code generation to an existing code generator,
+* If you are extending an existing code generator,
 look for something that it is already doing that is similar to
 what you need to do.
 Use that behavior as a guide for coding the new behavior.
@@ -436,10 +441,12 @@ scripts in subdirectories.
 You can also run those scripts directly to check {cpp} compilation
 for particular parts of the code generation that you are working on.
 
+[[update-users-guide]]
 == Updating the User's Guide
 
 TODO
 
+[[f-prime-integration]]
 == Integration with F Prime
 
 TODO
