@@ -543,12 +543,13 @@ works with F Prime:
 . Run `fprime-util generate` and `fprime-util build --jobs 4` in `Ref`.
 
 Adjust the argument to the `--jobs` flag as appropriate for your system.
+If any of these tests fails, then identify and correct the problem.
 
 Another test that is good to run from time to time (and before making an FPP release
 as described below) is to run the `Ref` integration tests.
 In the `Ref` directory, do the following:
 
-. In a shell, rung `fprime-util build`
+. In a shell, run `fprime-util build`.
 
 . In another shell, run `fprime-gds` and wait until the GDS comes up.
 
