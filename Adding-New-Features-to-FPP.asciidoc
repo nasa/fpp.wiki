@@ -444,7 +444,21 @@ for particular parts of the code generation that you are working on.
 [[update-users-guide]]
 == Updating the User's Guide
 
-TODO
+The procedure for updating the User's Guide is similar to the procedure
+for <<revise-spec,revising the spec>>:
+
+* The AsciiDoc source lives at `docs/users-guide`. Running `redo` in
+the `docs` directory generates `docs/fpp-users-guide.html`.
+The version of this document in `fpp/main` is displayed on the wiki.
+
+* When updating a section that already exists, follow the same style.
+
+* When adding a new section, look for similar elements in other
+sections, and do something similar.
+
+* Make sure you review the entire User's Guide for consistency.
+Make any changes elsewhere in the User's Guide that are implied
+by the change you want to make.
 
 [[f-prime-integration]]
 == Integration with F Prime
