@@ -413,7 +413,7 @@ Whenever you are submitting changes to `fpp-to-cpp`, you should
 run this script to make sure that {cpp} compilation works cleanly.
 If there are any compilation warnings or errors, you should fix them.
 
-To run `check-cpp`, you must set the environment variable `FPRIME`
+To run `./check-cpp`, you must set the environment variable `FPRIME`
 in your shell to point to a working copy of the F Prime repository
 `nasa/fprime`, or a fork of `nasa/fprime`.
 The working copy must be set to a branch of `nasa/fprime` that is
@@ -425,10 +425,16 @@ The {cpp} compilation uses the header files in the F Prime repository
 at `$FPRIME` as much as possible.
 However, to avoid dependencies on the F Prime CMake build system,
 it maintains its own copies of FPP model files from the F Prime framework,
-and it runs `fpp-to-cpp` on the FPP files to generate header files.
+and it runs `fpp-to-cpp` on the FPP files to generate local copies
+of header files.
 The FPP files are located at `tools/fpp-to-cpp/test/fprime`
 If you have revised or extended the {cpp} code generator, then you
 may have to revise or update these model files to match.
+
+`check-cpp` at the top level is recursive: it runs `check-cpp`
+scripts in subdirectories.
+You can also run those scripts directly to check {cpp} compilation
+for particular parts of the code generation that you are working on.
 
 == Updating the User's Guide
 
