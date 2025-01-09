@@ -36,7 +36,7 @@ The rendered HTML lives at `docs/fpp-spec.html`.
 === Regenerating and Viewing the HTML
 
 As you develop the FPP specification, you will need to regenerate
-the HTML from the AsciiDoc.
+the HTML from the AsciiDoc source.
 To do this you need some tools installed on your system.
 See https://github.com/nasa/fpp/tree/main/docs#readme[the README file in the 
 `docs` directory] for details.
@@ -269,14 +269,15 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Dicti
 Ensure that it corresponds to the description
 https://github.com/nasa/fpp/wiki/Dictionary-Construction[on the wiki].
 
+[[semantics-tests]]
 === Unit Tests
 
 Each FPP tool has a directory in
 https://github.com/nasa/fpp/tree/main/compiler/tools[`compiler/tools`]
 that contains its top-level implementation.
 Each implementation handles command-line arguments, input, and
-output and calls into the library at `compiler/lib/src/main/scala` to do the 
-work.
+output; then it calls into the library at `compiler/lib/src/main/scala` to do 
+the work.
 
 Each tool directory contains unit tests.
 When you make changes to the FPP semantics, you generally have
@@ -316,17 +317,118 @@ that updates all the reference files in the subdirectories.
 
 == Implementing and Testing New Code Generation
 
+The following are the main code generators used by the FPP implementation:
+
+|===
+|Name|Purpose|Location|Used by
+
+|`AstWriter`
+|Writing the AST for diagnostic and testing purposes
+|https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/AstWriter.scala[`compiler/lib/src/main/scala/codegen/AstWriter.scala`]
+|`fpp-syntax`
+
+|`FppWriter`
+|Writing FPP source
+|https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/FppWriter.scala[`compiler/lib/src/main/scala/codegen/FppWriter.scala`]
+|`fpp-format`, `fpp-locate-defs`, `fpp-locate-uses`
+
+|`CppWriter`
+|Writing {cpp} files
+|https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/CppWriter[`compiler/lib/src/main/scala/codegen/CppWriter`]
+|`fpp-to-cpp`
+
+|`DictionaryJsonWriter`
+|Writing FPP dictionaries as JSON files
+|https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/DictionaryJsonWriter[`compiler/lib/src/main/scala/codegen/DictionaryJsonWriter`]
+|`fpp-to-dict`
+
+|`JsonEncoder`
+|Writing Scala data structures as JSON objects
+|https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/JsonEncoder[`compiler/lib/src/main/scala/codegen/JsonEncoder`]
+|`fpp-to-json`
+
+|`LayoutWriter`
+|Writing layout input files from FPP topologies
+|https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/LayoutWriter[`compiler/lib/src/main/scala/codegen/LayoutWriter`]
+|`fpp-to-layout`
+
+|===
+
+Each code generator extends `AstStateVisitor`, which is an 
+<<syntax-implementation,`AstVisitor`>> with state.
+The JSON code generators use a library called 
+https://circe.github.io/circe/[`circe`] to
+perform the JSON encoding mostly automatically, with some help from
+manually written code.
+Each of the other code generators generates a list of lines.
+A line is a simple data structure representing a line with indentation.
+`CppWriter` generates its lines by first building an object called `CppDoc`.
+This stores all the information needed to write out `.hpp` files and `.cpp`
+files as lines.
+Because generating `CppDoc` is easier than generating raw {cpp},
+this approach simplifies the code generator.
+
 === Implementation
 
-TODO
+To add or extend a code generator, follow the existing patterns:
+
+* If you are adding code generation to an existing code generator,
+look for something that it is already doing that is similar to
+what you need to do.
+Use that behavior as a guide for coding the new behavior.
+
+* If you are adding a new code generator, look for an existing
+code generator that is similar.
+Then structure your code generator in a similar way.
+Remember to add an entry for the new code generator to the
+table shown above.
 
 === Unit Tests
 
-TODO
+To update the unit tests for code generation, do the following:
+
+* If you are revising an existing code generator, then revise
+or add unit tests for that code generator.
+The procedure is similar to the one described for
+<<semantics-tests,semantics unit tests>>.
+
+* If you are testing a new code generator, look at the existing
+tests for a similar code generator.
+Write your tests and supporting scripts in a similar way.
+
+Some code generators, e.g., `fpp-to-cpp`, report information about
+what files are generated, so this information can be communicated
+to the F Prime build system.
+For these code generators, you may need to update the information
+that is reported.
+You also may need to add or update the tests for the `fpp-filenames`
+tool, which reports this information.
 
 === Checking {cpp} Compilation
 
-TODO
+The tests for `fpp-to-cpp` contain a script called `check-cpp`.
+Running this script will verify that {cpp} compilation is working for the
+generated {cpp} code.
+Whenever you are submitting changes to `fpp-to-cpp`, you should
+run this script to make sure that {cpp} compilation works cleanly.
+If there are any compilation warnings or errors, you should fix them.
+
+To run `check-cpp`, you must set the environment variable `FPRIME`
+in your shell to point to a working copy of the F Prime repository
+`nasa/fprime`, or a fork of `nasa/fprime`.
+The working copy must be set to a branch of `nasa/fprime` that is
+compatible with the version of `fpp` that exists in the directory
+`fpp/compiler/bin`.
+This is the directory that is updated when you run `fpp/compiler/install`.
+
+The {cpp} compilation uses the header files in the F Prime repository
+at `$FPRIME` as much as possible.
+However, to avoid dependencies on the F Prime CMake build system,
+it maintains its own copies of FPP model files from the F Prime framework,
+and it runs `fpp-to-cpp` on the FPP files to generate header files.
+The FPP files are located at `tools/fpp-to-cpp/test/fprime`
+If you have revised or extended the {cpp} code generator, then you
+may have to revise or update these model files to match.
 
 == Updating the User's Guide
 
