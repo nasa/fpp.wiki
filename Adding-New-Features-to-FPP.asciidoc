@@ -529,9 +529,11 @@ version of FPP, because a released version is a native binary program,
 whereas an unreleased version is a Java Archive (JAR) file executed by the Java 
 Virtual Machine (JVM).
 
+[[testing-with-f-prime]]
 === Testing with F Prime
 
-Here is a minimal test to make sure that your development version of FPP
+*Minimal tests:*
+Here is a minimal test to ensure that your development version of FPP
 works with F Prime:
 
 . Run `fprime-util generate --ut` and `fprime-util check --jobs 4` in `FppTest`.
@@ -544,9 +546,15 @@ works with F Prime:
 
 Adjust the argument to the `--jobs` flag as appropriate for your system.
 If any of these tests fails, then identify and correct the problem.
+If updates to `nasa/fprime` are required, then
+typically you would make them on a branch of a fork of `nasa/fprime` that 
+corresponds
+to the branch of `nasa/fpp` (or a fork of `nasa/fpp`) on which your are
+developing your FPP changes.
 
-Another test that is good to run from time to time (and before making an FPP release
-as described below) is to run the `Ref` integration tests.
+*Ref integration tests:*
+Another test that is good to run from time to time (and before making an FPP 
+pre-release as discussed below) is to run the `Ref` integration tests.
 In the `Ref` directory, do the following:
 
 . In a shell, run `fprime-util build`.
@@ -554,6 +562,9 @@ In the `Ref` directory, do the following:
 . In another shell, run `fprime-gds` and wait until the GDS comes up.
 
 . In the first shell, run `fprime-pytest`.
+
+You should see green output, and the tests should pass.
+Otherwise, there is a problem to fix.
 
 === Adding or Revising FPP Tests
 
@@ -567,6 +578,51 @@ add or revise tests in this directory.
 
 * To add a new test suite, look at the existing test suites for guidance.
 
-=== Making a PR to F Prime
+=== Making a Pull Request to F Prime
 
-TODO
+The final steps of F Prime and FPP integration are (1) making a pre-release
+of FPP that includes the latest development and (2)
+making a pull request to update F Prime to point to the pre-release.
+This step generally occurs after completing a major feature development
+in FPP, or after completing several smaller feature developments,
+or when preparing an official FPP release.
+
+Here is the procedure:
+
+. Make sure that all the FPP features you intend to integrate into F Prime
+  have been merged into `fpp/main`.
+  If this is not the case, then create, review, and merge appropriate pull
+  requests to `fpp/main`.
+
+. Create a branch of a fork of `nasa/fprime` that is in sync with the head of
+  `nasa/fprime/devel`.
+  Hereafter we will call this branch the *F Prime branch*.
+  If the FPP version in `fpp/main` requires any changes to `nasa/fprime/devel`,
+  then those changes should be present on the F Prime branch.
+
+. On the F Prime branch, make sure that the FPP version in the
+  head of `fpp/main` works properly, as discussed <<testing-with-f-prime,here>>.
+
+. [Optional] Make a draft pull request to merge the F Prime branch
+  into `nasa/fprime/devel`. At this point F Prime CI may fail, but it may still
+  be useful to start the PR process by making a draft.
+
+. Create an alpha release of FPP against `fpp/main`.
+  See the `Releases` page in the FPP repo for examples.
+
+. On your local copy of the F Prime branch, update `requirements.txt` on the F 
+  Prime branch to point to the alpha release of FPP.
+  Spot check that F Prime works properly with the alpha release version.
+  E.g., run the top-level unit tests and the unit tests in `FppTest`.
+
+. If you created a draft pull request in step 4, then push the change to
+  `requirements.txt` identified in step 6 to the F Prime branch. This step will 
+  re-trigger CI.
+  Otherwise, create a new pull request to merge the F Prime branch
+  into `nasa/fprime/devel`.
+  This step will trigger CI for the first time.
+  In either case, CI should pass or mostly pass, because `requirements.txt`
+  points to a valid FPP version.
+
+. If there are any CI failures, fix them. For example, sometimes changes in FPP
+  require changes in other repositories, such as tutorial repositories.
