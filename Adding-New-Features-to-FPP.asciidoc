@@ -553,8 +553,8 @@ to the branch of `nasa/fpp` (or a fork of `nasa/fpp`) on which your are
 developing your FPP changes.
 
 *Ref integration tests:*
-Another test that is good to run from time to time (and before making an FPP 
-pre-release as discussed below) is to run the `Ref` integration tests.
+Another step that is good to take from time to time (and before making an 
+FPP pre-release as discussed below) is to run the `Ref` integration tests.
 In the `Ref` directory, do the following:
 
 . In a shell, run `fprime-util build`.
