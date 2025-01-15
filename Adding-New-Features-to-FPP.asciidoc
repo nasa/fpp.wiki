@@ -17,6 +17,8 @@ procedure:
 
 . <<f-prime-integration,Integrate and test with F Prime>>
 
+. <<updating-this-page,If necessary, update this page>>
+
 Not all steps are needed in all cases.
 For example, if there are no data structure, algorithm, or tool changes,
 then step 3 is not necessary; if there is new no code
@@ -384,9 +386,10 @@ perform the JSON encoding mostly automatically, with some help from
 manually written code.
 Each of the other code generators generates a list of lines.
 A line is a simple data structure representing a line with indentation.
-`CppWriter` generates its lines by first building an object called `CppDoc`.
-This stores all the information needed to write out `.hpp` files and `.cpp`
-files as lines.
+`CppWriter` generates its lines by first building an object from a
+class called `CppDoc`.
+The `CppDoc` object stores all the information needed to write out
+`.hpp` files and `.cpp` files as lines.
 Because generating `CppDoc` is easier than generating raw {cpp},
 this approach simplifies the code generator.
 
@@ -626,3 +629,14 @@ Here is the procedure:
 
 . If there are any CI failures, fix them. For example, sometimes changes in FPP
   require changes in other repositories, such as tutorial repositories.
+
+[[updating-this-page]]
+=== Updating This Page
+
+It is possible that, after adding a feature to FPP, you will need to update 
+this page to keep it consistent.
+For example, if you add a new kind of code generator, then you will need
+to update the table of code generators in the
+<<implement-test-code-gen,section on code generation>>.
+If this is the case, then remember to update this page so that it
+accurately describes the current state of FPP development.
