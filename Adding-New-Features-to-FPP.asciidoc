@@ -80,8 +80,8 @@ https://github.com/nasa/fpp/blob/main/editors/vim/fpp.vim[`editors/vim/fpp.vim`]
 This step will update the syntax highlighting for the Emacs and vim
 editors.
 
-To add or revise other lexical elements, make the appropriate changes
-in the files listed above.
+To add or revise other lexical elements (e.g., to add a new kind of symbol),
+make the appropriate changes in the files listed above.
 
 === Adding Syntax and Semantics
 
