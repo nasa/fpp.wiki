@@ -17,7 +17,7 @@ procedure:
 
 . <<f-prime-integration,Integrate and test with F Prime>>
 
-. <<updating-this-page,If necessary, update this page>>
+. <<update-this-page,If necessary, update this page>>
 
 Not all steps are needed in all cases.
 For example, if there are no data structure, algorithm, or tool changes,
@@ -405,8 +405,6 @@ Use that behavior as a guide for coding the new behavior.
 * If you are adding a new code generator, look for an existing
 code generator that is similar.
 Then structure your code generator in a similar way.
-Remember to add an entry for the new code generator to the
-table shown above.
 
 [[code-gen-tests]]
 === Unit Tests
@@ -630,7 +628,7 @@ Here is the procedure:
 . If there are any CI failures, fix them. For example, sometimes changes in FPP
   require changes in other repositories, such as tutorial repositories.
 
-[[updating-this-page]]
+[[update-this-page]]
 === Updating This Page
 
 It is possible that, after adding a feature to FPP, you will need to update 
@@ -640,3 +638,5 @@ to update the table of code generators in the
 <<implement-test-code-gen,section on code generation>>.
 If this is the case, then remember to update this page so that it
 accurately describes the current state of FPP development.
+For information on how to make the updates,
+see the section on <<update-wiki,updating the wiki>>.
