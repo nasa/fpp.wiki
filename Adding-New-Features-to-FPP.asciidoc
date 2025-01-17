@@ -143,15 +143,15 @@ parts of the code to get the code to compile.
 In this case, the error messages from the Scala compiler will show you what to do.
 Fix the errors one at a time, always working from the first error in the output.
 
-. Revise the lexer and parser, located at
-https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/syntax[`compiler/lib/src/main/scala/syntax`].
-
 . If appropriate, update the AST visitor, located at
 https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/ast/AstVisitor.scala[`compiler/lib/src/main/scala/ast/AstVisitor.scala`].
 The AST visitor is a generic visitor for the AST elements.
-Several more specific visitors are derived from this one, but you usually don't have to 
-edit those;
+Several more specific visitors are derived from this one, but you usually don't 
+have to edit those;
 their features are automatically extended by updating the generic one.
+
+. Revise the lexer and parser, located at
+https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/syntax[`compiler/lib/src/main/scala/syntax`].
 
 . Update the syntax-specific code generators.
 
