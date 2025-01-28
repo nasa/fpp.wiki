@@ -11,8 +11,8 @@ representing the results of analysis so far.
 
 == Output
 
-An updated analysis _a'_ with the dictionary map filled in if the check 
-passes; otherwise an error.
+An updated analysis _a'_ with the dictionary map filled in if the
+dictionaries in _tul_ are valid; otherwise an error.
 
 == Procedure
 
