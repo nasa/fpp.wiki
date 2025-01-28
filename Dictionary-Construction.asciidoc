@@ -3,43 +3,44 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Dicti
 
 == Input
 
-. An analysis data structure
+. A topology _t_.
 
-. The topology on which the analysis is to be performed
+. An 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis 
+data structure] _a_
+representing the results of analysis so far.
 
 == Output
 
-. Dictionary data structure consisting of dictionary contents
-
-. If dictionary construction fails, an error and no output
+. A https://github.com/nasa/fpp/wiki/Analysis[dictionary] _d_.
 
 == Procedure
 
-. *Populate used symbols*: Traverse component instance map and for each component
+. Let the *dictionary element kinds* be
+commands, events, telemetry channels, parameters, records, and containers.
 
-.. For all command, event, telemetry channel, parameter, record, and container maps:
+. Compute the used symbol set _S_ for _d_.
 
-... Get all used symbols for all entries in the map
+.. For each component instance _ci_ of _t_:
 
-... Return the analysis' used symbol set
+... Compute the set _S'_ of symbols directly used in each dictionary element 
+kind of _ci_.
 
-.. Flatten list of sets into a single set consisting of used symbols
+... Let _S''_ be the set of symbols transitively used in the symbols of _S'_
+(i.e., the symbols of _S'_, the symbols used in those symbols, and so forth).
 
-. *Resolve identifiers and construct maps of resolved identifiers to commands, 
-telemetry channels, events, parameters, records, and collections*: Traverse 
-component instance map and for each dictionary element in the component (i.e., 
-command map, telemetry channel map, event map, parameter map, record map, 
-collection map):
+.. Let _S_ be the union of the sets _S''_ computed in the previous step.
 
-.. *Build the resolved identifier to dictionary element map:*
+. For each dictionary element kind _k_, and for each component instance _ci_
+of _t_, do the following:
 
-... Fold over all keys (component instances) in the component instance map and 
-do the below:
+.. Look up the component _C_ of _ci_.
 
-.... For each dictionary element type (command, telemetry, event, parameter, 
-record, collection), resolve identifiers by adding the element's identifier to 
-the component instance base ID
+.. For each mapping _(i, s)_ from a component-local identifier _i_ to a 
+specifier _s_ of kind _k_ in _C_, do the following:
 
-.... Add new entry to map from base ID to dictionary element (i.e., command, 
-telemetry, event, parameter, record, collection)
+... Add the base ID of _ci_ to _i_ to compute the global identifier _i'_.
 
+... Construct a dictionary entry _e = (ci, s)_.
+
+... Add _(i', e)_ to the map for _k_ in _d_.

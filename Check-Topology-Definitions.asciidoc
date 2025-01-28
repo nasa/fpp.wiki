@@ -93,7 +93,10 @@ Use the algorithm described in the language spec.
 .. Apply general numbering.
 Use the algorithm described in the language spec.
 
-. Compute the set of unconnected ports.
+. Compute the set of unconnected ports for _t_.
+
+. https://github.com/nasa/fpp/wiki/Dictionary-Construction[Construct the dictionary]
+for _t_.
 
 . Construct the unique topology symbol _s_ for _d_.
 

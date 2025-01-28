@@ -48,9 +48,10 @@ source instance, and a list of target instances.
 
 * *Container:* An FPP specifier for a data product container.
 
-* *Dictionary data structure:* Structure representing the dictionary produced for an FPP topology, consisting of:
+* *Dictionary:* An FPP ground dictionary for a topology,
+consisting of the following:
 
-. The set of type symbols used in the topology
+. The set of symbols used in the dictionary
 
 . A map from resolved identifiers to commands
 
@@ -162,6 +163,8 @@ of locally defined (i.e., not imported) connections.
 
 . The set of unconnected port instances.
 
+. The dictionary for the topology.
+
 * *Type name:* A syntactic type name. A type name is associated with a node
 in the AST, so two different type names can refer to
 the same type. For example, if the keyword `U32` appears at multiple nodes
@@ -266,5 +269,4 @@ or a choice definition.
 
 * https://github.com/nasa/fpp/wiki/Computing-Dependencies[Computing Dependencies]
 * https://github.com/nasa/fpp/wiki/Checking-Semantics[Checking Semantics]
-* https://github.com/nasa/fpp/wiki/Dictionary-Construction[Dictionary Construction]
 
