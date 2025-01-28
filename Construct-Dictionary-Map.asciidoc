@@ -79,7 +79,7 @@ For each telemetry packet group _g_ with name _n_:
 
 ... Check that each telemetry packet _p_ of _g_ is semantically valid.
 
-... Use the telemetry channel map computed in step 4 to check that _g_ is 
+... Use the telemetry channel map computed in step 3 to check that _g_ is 
 semantically valid.
 
 ... Add the mapping _(n, g)_ to _m_.
