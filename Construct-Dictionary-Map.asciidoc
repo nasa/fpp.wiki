@@ -34,8 +34,6 @@ definition appearing in _tu_.
 
 For each topology definition _d_:
 
-. Let _D_ be an empty dictionary.
-
 . Look up the topology _t_ corresponding to _d_ in the topology map of _a_.
 
 . Compute the used symbol set _S_ as follows:
