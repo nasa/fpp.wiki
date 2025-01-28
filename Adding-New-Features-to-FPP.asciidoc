@@ -283,11 +283,6 @@ https://github.com/nasa/fpp/tree/main/compiler/lib/src/main/scala/analysis/Check
 Ensure that these correspond to the algorithm descriptions
 https://github.com/nasa/fpp/wiki/Checking-Semantics[on the wiki].
 
-. As necessary, make changes to the
-https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Dictionary.scala[dictionary implementation].
-Ensure that it corresponds to the description
-https://github.com/nasa/fpp/wiki/Dictionary-Construction[on the wiki].
-
 [[semantics-tests]]
 === Unit Tests
 
