@@ -34,7 +34,9 @@ definition appearing in _tu_.
 
 For each topology definition _d_:
 
-. Look up the topology _t_ corresponding to _d_ in the topology map of _a_.
+. Construct the unique topology symbol _s_ for _d_.
+
+. Look up the topology _t_ corresponding to _s_ in the topology map of _a_.
 
 . Compute the used symbol set _S_ as follows:
 
@@ -86,8 +88,6 @@ semantically valid.
 
 . Use the set _S_, the maps _m~k~_, and the map _m_ to construct a dictionary 
 _D_.
-
-. Construct the unique topology symbol _s_ for _d_.
 
 . Map _s_ to _D_ in the dictionary map of _a_.
 
