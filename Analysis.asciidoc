@@ -53,7 +53,7 @@ consisting of the following:
 
 . The set of symbols used in the dictionary
 
-. A map from resolved identifiers to commands
+. A map from resolved opcodes to commands
 
 . A map from resolved identifiers to telemetry channels
 
@@ -64,6 +64,8 @@ consisting of the following:
 . A map from resolved identifiers to records
 
 . A map from resolved identifiers to containers
+
+. A map from telemetry packet group names to telemetry packet groups
 
 * *Event:* An FPP specifier for an event report.
 
@@ -133,6 +135,11 @@ unique AST node where the definition occurs.
 
 * *Telemetry channel:* An FPP telemetry channel specifier.
 
+* *Telemetry packet:* An FPP telemetry packet specifier.
+
+* *Telemetry packet group:* An FPP telemetry group specifier.
+It contains a map from names to telemetry packets.
+
 * *Topology:* An FPP topology, consisting of the following:
 
 . A set of topology symbols representing the directly imported topology
@@ -162,8 +169,6 @@ of locally defined (i.e., not imported) connections.
 . A map from connections to their to port numbers.
 
 . The set of unconnected port instances.
-
-. The dictionary for the topology.
 
 * *Type name:* A syntactic type name. A type name is associated with a node
 in the AST, so two different type names can refer to

@@ -18,6 +18,11 @@ on which the analysis transitively depends.
 Used to calculate the inputs to FPP analysis tools.
 Included files do not appear in this set.
 
+* *Dictionary map:* A map from
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[topology symbols]
+to the corresponding
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[dictionaries].
+
 * *Direct dependency file set* The set of
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[files] 
 on which the analysis directly depends.

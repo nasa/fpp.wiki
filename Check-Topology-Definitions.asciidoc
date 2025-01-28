@@ -45,6 +45,7 @@ no two connections at the same output port have the same number.
 If not, throw an error.
 Don't check pattern validity yet, except to resolve
 uses.
+Don't check telemetry packet groups yet.
 
 . Visit all topologies directly imported into _t_, ensuring
 that they are resolved.
@@ -97,6 +98,10 @@ Use the algorithm described in the language spec.
 
 . https://github.com/nasa/fpp/wiki/Dictionary-Construction[Construct the dictionary]
 for _t_.
+
+. Construct the telemetry packet group map for _t_.
+Use the dictionary to check that each telemetry packet group _g_ of _t_ and
+each telemetry packet _p_ of _g_ is semantically valid.
 
 . Construct the unique topology symbol _s_ for _d_.
 
