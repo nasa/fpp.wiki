@@ -34,6 +34,9 @@ definition appearing in _tu_.
 
 For each topology definition _d_:
 
+. Let the *dictionary element kinds* be
+commands, events, telemetry channels, parameters, records, and containers.
+
 . Construct the unique topology symbol _s_ for _d_.
 
 . Look up the topology _t_ corresponding to _s_ in the topology map of _a_.
@@ -50,9 +53,7 @@ kind of _ci_.
 
 .. Let _S_ be the union of the sets _S''_ computed in the previous step.
 
-. Let the *dictionary element kinds* _K_ be
-commands, events, telemetry channels, parameters, records, and containers.
-For each _k_ in _K_, compute the mapping _m~k~_ as follows:
+. For each dictionary element kind _k_, compute the mapping _m~k~_ as follows:
 
 .. Let _m~k~_ be an empty mapping.
 
