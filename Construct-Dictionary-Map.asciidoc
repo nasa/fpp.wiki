@@ -41,54 +41,64 @@ commands, events, telemetry channels, parameters, records, and containers.
 
 . Look up the topology _t_ corresponding to _s_ in the topology map of _a_.
 
-. Compute the used symbol set _S_ as follows:
+. Create a new dictionary _D_.
 
-.. For each component instance _ci_ of _t_:
+. For each component instance _ci_ of _t_:
 
-... Compute the set _S'_ of symbols directly used in each dictionary element 
+.. Compute the set _S'_ of symbols directly used in each dictionary element 
 kind of _ci_.
 
-... Let _S''_ be the set of symbols transitively used in the symbols of _S'_
+.. Let _S''_ be the set of symbols transitively used in the symbols of _S'_
 (i.e., the symbols of _S'_, the symbols used in those symbols, and so forth).
 
-.. Let _S_ be the union of the sets _S''_ computed in the previous step.
+.. Add _S''_ to the used symbol set of _D_.
 
-. For each dictionary element kind _k_, compute the mapping _m~k~_ as follows:
+. For each dictionary element kind _k_, for each component instance _ci_ of 
+_t_
 
-.. Let _m~k~_ be an empty mapping.
+.. Look up the component _C_ of _ci_.
 
-.. For each component instance _ci_ of _t_:
-
-... Look up the component _C_ of _ci_.
-
-... For each mapping _(i, s)_ from a component-local identifier _i_ to a 
+.. For each mapping _(i, s)_ from a component-local identifier _i_ to a 
 specifier _s_ of kind _k_ in _C_, do the following:
 
-.... Let _b_ be the base ID of _ci_.
+... Let _b_ be the base ID of _ci_.
 
-.... Let _i' = b + i_.
+... Let _i' = b + i_.
 
-.... Construct a dictionary entry _e = (ci, s)_.
+... Construct a dictionary entry _e = (ci, s)_.
 
-.... Add _(i', e)_ to _m~k~_.
+... Add _(i', e)_ to the mapping for kind _k_ in _D_.
 
-. Compute the mapping _m_ from telemetry packet group names
-to telemetry packet groups as follows:
+. For each telemetry packet group specifier _s~g~_ in _d_
 
-.. Let _m_ be an empty mapping.
+.. Create a new telemetry packet group _g_.
 
-.. Visit the telemetry packet groups of _d_.
-For each telemetry packet group _g_ with name _n_:
+.. For each telemetry packet specifier _s~p~_ of _s~g~_
 
-... Check that each telemetry packet _p_ of _g_ is semantically valid.
+... Create a new telemetry packet _p_.
 
-... Use the telemetry channel map computed in step 3 to check that _g_ is 
-semantically valid.
+... For each telemetry channel identifier _tci_ in _s~p~_
 
-... Add the mapping _(n, g)_ to _m_.
+.... Check that _tci_ refers to a telemetry channel _c_ in _D_.
 
-. Use the set _S_, the maps _m~k~_, and the map _m_ to construct a dictionary 
-_D_.
+.... Add _c_ to the telemetry channels of _p_.
+
+... Add _p_ to _g_. Check for duplicate packet identifiers.
+
+.. Check for duplicate packet names in _g_.
+
+.. For each telemetry channel identifier _tci_ in
+the omitted list of _s~g~_
+
+... Check that _tci_ refers to a telemetry channel _c_ in _D_.
+
+... Add _c_ to the omitted channels of _g_.
+
+.. Check that the union of the channels named in the packets (as
+a set) and the set of omitted channels is equal to the set
+of channels in the dictionary.
+
+.. Add the mapping _(n, g)_ to _m_. Check for duplicate names.
 
 . Map _s_ to _D_ in the dictionary map of _a_.
 

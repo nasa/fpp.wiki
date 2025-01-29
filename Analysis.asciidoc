@@ -136,9 +136,14 @@ unique AST node where the definition occurs.
 * *Telemetry channel:* An FPP telemetry channel specifier.
 
 * *Telemetry packet:* An FPP telemetry packet specifier.
+It contains a level and a set of telemetry channels.
 
 * *Telemetry packet group:* An FPP telemetry group specifier.
-It contains a map from names to telemetry packets.
+It contains the following:
+
+. A map from telemetry packet identifiers to telemetry packets.
+
+. A set of omitted telemetry channels.
 
 * *Topology:* An FPP topology, consisting of the following:
 
