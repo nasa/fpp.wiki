@@ -81,7 +81,8 @@ specifier _s_ of kind _k_ in _C_, do the following:
 
 .... Check that _tci_ refers to a telemetry channel _c_ in _D_.
 
-.... Add _c_ to the telemetry channels of _p_.
+.... Add the global numerical identifier for _c_ to the telemetry channels
+identifiers of _p_.
 
 ... Resolve the packet identifier _i_ of _p_.
 
@@ -94,7 +95,8 @@ the omitted list of _s~g~_
 
 ... Check that _tci_ refers to a telemetry channel _c_ in _D_.
 
-... Add _c_ to the omitted channels of _g_.
+... Add the global numerical identifier for _c_ to the omitted channel
+identifiers of _g_.
 
 .. Check that the union of the channels named in the packets (as
 a set) and the set of omitted channels is equal to the set
