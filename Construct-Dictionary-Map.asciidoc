@@ -83,7 +83,8 @@ specifier _s_ of kind _k_ in _C_, do the following:
 
 .... Add _c_ to the telemetry channels of _p_.
 
-... Add _p_ to _g_. Check for duplicate packet identifiers.
+... Add _p_ to _g_. If necessary, resolve the packet identifier.
+Check for duplicate identifiers.
 
 .. Check for duplicate packet names in _g_.
 
