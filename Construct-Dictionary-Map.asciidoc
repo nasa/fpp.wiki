@@ -81,7 +81,7 @@ specifier _s_ of kind _k_ in _C_, do the following:
 
 .... Check that _tci_ refers to a telemetry channel _c_ in _D_.
 
-.... Add the global numerical identifier for _c_ to the telemetry channels
+.... Add the global numerical identifier for _c_ to the telemetry channel
 identifiers of _p_.
 
 ... Resolve the packet identifier _i_ of _p_.
