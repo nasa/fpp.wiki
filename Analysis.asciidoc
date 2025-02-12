@@ -65,7 +65,7 @@ consisting of the following:
 
 . A map from resolved identifiers to containers
 
-. A map from telemetry packet group names to telemetry packet groups
+. A map from telemetry packet set names to telemetry packet sets
 
 * *Event:* An FPP specifier for an event report.
 
@@ -138,7 +138,7 @@ unique AST node where the definition occurs.
 * *Telemetry packet:* An FPP telemetry packet specifier.
 It contains a level and a list of telemetry channel identifiers.
 
-* *Telemetry packet group:* An FPP telemetry group specifier.
+* *Telemetry packet set:* An FPP telemetry packet set specifier.
 It contains the following:
 
 . A map from telemetry packet identifiers to telemetry packets.
