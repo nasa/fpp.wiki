@@ -29,6 +29,10 @@ As FPP becomes more mature, we will phase out the use of XML.
 
 . Convert each array definition to an `ArrayAc.{hpp,cpp}` files.
 
+. Convert each type alias definition to a `TypeAc.hpp` file.
+If the aliased type is a primitive type, then also generate a C-compatible
+header `TypeAc.h`.
+
 *Ports:* Convert each port definition to `PortAc.{hpp,cpp}` files.
 
 *Components:*
@@ -43,4 +47,7 @@ As FPP becomes more mature, we will phase out the use of XML.
 
 == JSON
 
-. Convert the FPP model to a JSON representation.
+*Ground dictionary:* Convert the ground dictionary to a JSON representation.
+
+*Model:* Convert the FPP model (not including the ground dictionary)
+to a JSON representation.
