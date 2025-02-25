@@ -848,6 +848,9 @@ https://docs.scala-lang.org/tour/tour-of-scala.html
 
 https://en.wikipedia.org/wiki/Functional_programming
 
+pass:[R. Bocchino], _Monads, Categories, and Computation_.
+https://rob-bocchino.net/Professional/monads-categories.pdf
+
 pass:[P. Chiusano] and R. Bjarnason, _Functional Programming in Scala_. 1st ed. Manning Publications. 2014.
 
 pass:[M. Odersky], L. Spoon, and B. Venners, _Programming in Scala: A 
