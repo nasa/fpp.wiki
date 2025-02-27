@@ -184,8 +184,8 @@ type `U32`.
 * *Type:* An FPP type. Types include internal types such as _Integer_. Types
 are not associated with nodes in the AST. For example, there is only one
 type `U32`. Multiple type names can refer to the same type. Array types have
-resolved constants for their size expressions. Types can also alias other type
-to match their behavior but still maintain a distinct definition.
+resolved constants for their size expressions. Types can also alias other types
+which create another Type Name referring to the same underlying type.
 
 * *Use-def matching:* A data structure that matches the use of a symbol
 with the symbol it uses.
