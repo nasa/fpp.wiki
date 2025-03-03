@@ -30,8 +30,9 @@ As FPP becomes more mature, we will phase out the use of XML.
 . Convert each array definition to an `ArrayAc.{hpp,cpp}` files.
 
 . Convert each type alias definition to a `TypeAc.hpp` file.
-If the aliased type is a primitive type, then also generate a C-compatible
-header `TypeAc.h`.
+If the type supports a C definition, generate a corresponding `TypeAc.h` header.
+Types support being aliases in C if their referenced type is numeric (float or int)
+and it does not reside in a `module` (namespace) 
 
 *Ports:* Convert each port definition to `PortAc.{hpp,cpp}` files.
 
