@@ -33,6 +33,12 @@ an error as output.
 For each translation unit _tu_, visit each
 definition appearing in _tu_.
 
+==== Type Alias Definition
+
+For each type alias definition _d_ that has not yet been visited,
+visit the type referenced in the alias and replace the update
+the reference in the definition.
+
 ==== Enum Definitions
 
 For each enum definition _d_ that has not yet been visited, use the
@@ -93,11 +99,9 @@ For each type _t_:
 
 . If _t_ is a string type, then check that the size is greater than or equal to zero.
 
-. If _t_ refers to a struct, array, or enum definition _d_, then
+. If _t_ refers to a struct, array, type alias, or enum definition _d_, then
 
 .. Visit _d_
 
 .. Use the updated type of _d_ to update the array sizes, default values, and
 format specifiers appearing in _t_.  
-
-. If _t_ is an alias type, replace _t_ with the type aliased by _t_ and repeat these rules
