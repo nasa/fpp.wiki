@@ -61,7 +61,7 @@ If the name is already in the map, then throw an error.
 If the interface does not exist, throw an error. Visit each port
 instance member _p_ of _i_.
 
-.... Apply the same rules to _p_ as are applied to component definition
+.... Apply the same rules to _p_ as are applied to interface definition
 port instance specifiers.
 
 . Construct the unique component symbol _s_ for _d_.
