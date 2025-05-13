@@ -78,6 +78,12 @@ or (b) a special system file such as stdin or stdout.
 
 * *Init specifier:* An FPP init specifier.
 
+* *Interface:* An FPP Interface consisting of the following:
+
+. A map from port names to port instances.
+
+. A map from special port kinds to special port instances.
+
 * *Internal port:* An internal port used in a component definition.
 
 * *Location map:* A map from AST nodes to their locations.
