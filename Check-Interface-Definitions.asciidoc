@@ -64,8 +64,8 @@ instance member _p_ of _i_.
 .... Apply the same rules to _p_ as are applied to interface definition
 port instance specifiers.
 
-. Construct the unique component symbol _s_ for _d_.
+. Construct the unique interface symbol _s_ for _d_.
 
-. Map _s_ to _c_ in the component map of _a_.
+. Map _s_ to _c_ in the interface map of _a_.
 
 . Return _a_ as the result.
