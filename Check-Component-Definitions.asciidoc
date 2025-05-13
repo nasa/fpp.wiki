@@ -55,6 +55,15 @@ If the name is already in the map, then throw an error.
 
 .... If the kind is already in the map, then throw an error.
 
+.. If _m_ is an interface import specifier, then
+
+... Look up the interface definition _i_ associated with _m_.
+If the interface does not exist, throw an error. Visit each port
+instance member _p_ of _i_.
+
+.... Apply the same rules to _p_ as are applied to component definition
+port instance specifiers.
+
 .. If _m_ is an internal port specifier, then create a new internal port 
 instance _pi_ and _pi_ to the port instance map of _c_.
 If the name is already in the map, then throw an error.
