@@ -90,6 +90,11 @@ scope] of _a_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
+.. *Interface definitions:*
+If _tum_ is a component instance definition, then
+visit all the expressions, and port uses
+uses appearing in _tum_.
+
 .. *Component instance definitions:*
 If _tum_ is a component instance definition, then
 visit all the type names, expressions, and component
