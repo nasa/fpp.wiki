@@ -33,6 +33,8 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 
 . https://github.com/nasa/fpp/wiki/Check-Port-Definitions[Check port definitions] for _a_ and _tul_.
 
+. https://github.com/nasa/fpp/wiki/Check-Interface-Definitions[Check interface definitions] for _a_ and _tul_.
+
 . https://github.com/nasa/fpp/wiki/Check-Component-Definitions[Check component definitions] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Check-Component-Instance-Definitions[Check component instance definitions] for _a_ and _tul_.
