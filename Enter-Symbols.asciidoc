@@ -155,6 +155,21 @@ scope] of _a_ in the port name group.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
 of _a_.
 
+.. *Interface definitions*: 
+If _tum_ is an interface definition _d_ with name _n_, then
+
+... Construct the unique
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[interface definition symbol] 
+_s_ of the correct kind for _d_.
+
+... Add the mapping from _n_ to _s_ in the innermost 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+scope] of _a_ in the interface name group.
+
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
+
 .. *Component definitions:* If _tum_ is a component definition _d_
 with name _n_, then
 
