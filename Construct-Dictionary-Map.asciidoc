@@ -69,6 +69,8 @@ specifier _s_ of kind _k_ in _C_, do the following:
 
 ... Add _(i', e)_ to the mapping for kind _k_ in _D_.
 
+. Check that all symbols in the dictionary type symbol set are integers.
+
 . For each telemetry packet set specifier _s~s~_ in _d_
 
 .. Create a new telemetry packet set _S_.
