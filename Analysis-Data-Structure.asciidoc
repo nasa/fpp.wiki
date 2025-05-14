@@ -23,6 +23,8 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[topology symbols]
 to the corresponding
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[dictionaries].
 
+* *Dictionary symbol set:* The set of symbols used in the dictionary.
+
 * *Direct dependency file set* The set of
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[files] 
 on which the analysis directly depends.
