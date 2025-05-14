@@ -100,9 +100,8 @@ If _tum_ is a component instance definition, then
 visit all the type names, expressions, and component
 uses appearing in _tum_.
 
-.. *Topology definitions:*
-... If _tum_ is a topology definition, then
-visit all the type names, expressions, and component instance
+.. *Topology definitions:* If _tum_ is a topology definition, then
+... Visit all the type names, expressions, and component instance
 uses appearing in _tum_.
 ... Check for implied Fw type uses (`FwChanIdType`, `FwEventIdType`, `FwOpcodeType`, `FwPacketDescriptorType`, and `FwTlmPacketizeIdType`).
 
