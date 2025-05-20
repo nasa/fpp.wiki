@@ -25,6 +25,8 @@ Here is the procedure we will use going forward for F Prime and FPP tandem
 development:
 
 . In `nasa/fpp`, create a branch _B_ off of `fpp/main`.
+For example, _B_ can be a branch keyed to a specific FPP feature or
+a specific alpha release number.
 
 . Review and approve pull requests to _B_ with the FPP changes.
 
@@ -39,20 +41,14 @@ development:
 
 . Review and merge the pull request to F Prime
 
-. Merge _R_ into `fpp/main`.
+. Merge _B_ into `fpp/main`.
 
-. Delete _R_.
+. Delete _B_.
 
-If we follow this procedure, then every FPP developer will have a guarantee
+If we follow this procedure, then all FPP developers will have a guarantee
 that merging `fpp/main` into a development branch will not break any
 testing they do against `fprime/devel`, except perhaps during a brief
 period between steps 5 and 6 above.
-
-**Note:** This is the same procedure that we have been using for
-integrating FPP features developed on feature branches,
-e.g., FPP state machines and external parameters.
-The new part is to use this procedure for all FPP and F Prime
-tandem development.
 
 == Initiating Pull Requests to FPP
 
