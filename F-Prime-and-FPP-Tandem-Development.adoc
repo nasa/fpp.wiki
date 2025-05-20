@@ -9,7 +9,8 @@ For example:
 
 Hereafter we will call this situation *F Prime and FPP tandem development*.
 
-**Procedure:**
+== Procedure
+
 In the past, we have sometimes handled F Prime and FPP tandem development by 
 allowing `fpp/main`
 to get out of sync with `fprime/devel` and using a different branch
@@ -47,7 +48,8 @@ that merging `fpp/main` into a development branch will not break any
 testing they do against `fprime/devel`, except perhaps during a brief
 period between steps 5 and 6 above.
 
-**Initiating Pull Requests to FPP:**
+== Initiating Pull Requests to FPP
+
 Under this procedure, if you are starting on F Prime and FPP
 tandem development, you should not make a pulls requests to `fpp/main`.
 Instead, you should work with the FPP maintainers to create
