@@ -39,9 +39,9 @@ development:
 
 . Review and merge the pull request to F Prime
 
-. Merge _R_ into `fpp/main`.
+. Merge _B_ into `fpp/main`.
 
-. Delete _R_.
+. Delete _B_.
 
 If we follow this procedure, then every FPP developer will have a guarantee
 that merging `fpp/main` into a development branch will not break any
