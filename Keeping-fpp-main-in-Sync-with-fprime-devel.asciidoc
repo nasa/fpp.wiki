@@ -1,0 +1,21 @@
+In some cases a change to FPP requires a change to F Prime, or vice versa.
+For example:
+
+1. Some code generation may be added to FPP, and it may rely on a new
+header file in F Prime.
+
+2. Some framework interface may change in F Prime, and this may require
+changes to the FPP code generation.
+
+In the past, we have handled this situation by allowing `fpp/main`
+to get out of sync with `fprime/devel` and using a different branch
+(usually a development branch on some developer's fork of `nasa/fprime`)
+to run the unit tests in FPP.
+As more developers work on FPP, we should avoid this situation.
+We should try to keep
+`fpp/main` in sync with `fprime/devel` at all times
+except during brief periods where we are merging pull requests.
+
+Here is the process we will use going forward:
+
+TODO
