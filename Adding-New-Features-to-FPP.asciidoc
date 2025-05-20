@@ -585,34 +585,34 @@ or when preparing an official FPP release.
 
 Here is the procedure:
 
-. Develop your new feature on a branch _R_.
-  _R_ is usually either `fpp/main` or a feature branch.
+. Develop your new feature on a branch _B_.
+  _B_ is usually either `fpp/main` or a feature branch.
   If you are developing a significant feature and/or you are
   https://github.com/nasa/fpp/wiki/F-Prime-and-FPP-Tandem-Development[developing
-  F Prime and FPP in tandem], then _R_ should be a feature branch.
+  F Prime and FPP in tandem], then _B_ should be a feature branch.
 
 . Make sure that all the FPP features you intend to integrate into F Prime
-  have been merged into _R_.
+  have been merged into _B_.
   If this is not the case, then create, review, and merge appropriate pull
-  requests to _R_.
+  requests to _B_.
 
-. Make sure that the head of `fpp/main` is merged into _R_.
-  (If _R_ is `fpp/main`, then you can skip this step.)
+. Make sure that the head of `fpp/main` is merged into _B_.
+  (If _B_ is `fpp/main`, then you can skip this step.)
 
 . Create a branch of a fork of `nasa/fprime` that is in sync with the head of
   `nasa/fprime/devel`.
   Hereafter we will call this branch the *F Prime branch*.
-  If the FPP version in _R_ requires any changes to `nasa/fprime/devel`,
+  If the FPP version in _B_ requires any changes to `nasa/fprime/devel`,
   then those changes should be present on the F Prime branch.
 
 . On the F Prime branch, make sure that the FPP version in the
-  head of _R_ works properly, as discussed <<testing-with-f-prime,here>>.
+  head of _B_ works properly, as discussed <<testing-with-f-prime,here>>.
 
 . [Optional] Make a draft pull request to merge the F Prime branch
   into `nasa/fprime/devel`. At this point F Prime CI may fail, but it may still
   be useful to start the PR process by making a draft.
 
-. Create an alpha release of FPP against _R_.
+. Create an alpha release of FPP against _B_.
   See the `Releases` page in the FPP repo for examples.
 
 . On your local copy of the F Prime branch, update `requirements.txt` on the F 
@@ -633,11 +633,11 @@ Here is the procedure:
   require changes in other repositories, such as tutorial repositories.
 
 . Once the pull request to `nasa/fprime/devel` is approved and merged, if
-  _R_ is different from `fpp/main` then
+  _B_ is different from `fpp/main` then
 
-.. Make a pull request to merge _R_ into `fpp/main`.
+.. Make a pull request to merge _B_ into `fpp/main`.
 
-.. Once the pull request is approved and merged, delete _R_.
+.. Once the pull request is approved and merged, delete _B_.
 
 [[update-this-page]]
 === Updating This Page
