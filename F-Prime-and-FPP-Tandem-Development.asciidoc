@@ -19,7 +19,7 @@ to run the code generation tests in FPP.
 As more developers work on FPP, we should avoid this situation.
 We should try to keep
 `fpp/main` in sync with `fprime/devel` at all times
-except during brief periods where we are merging approved pull requests.
+except during brief periods in which we are merging approved pull requests.
 
 Here is the procedure we will use going forward for F Prime and FPP tandem 
 development:
