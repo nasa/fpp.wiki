@@ -25,6 +25,8 @@ Here is the procedure we will use going forward for F Prime and FPP tandem
 development:
 
 . In `nasa/fpp`, create a branch _B_ off of `fpp/main`.
+For example, _B_ can be a branch keyed to a specific FPP feature or
+a specific alpha release number.
 
 . Review and approve pull requests to _B_ with the FPP changes.
 
