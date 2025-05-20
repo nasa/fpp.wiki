@@ -45,7 +45,7 @@ a specific alpha release number.
 
 . Delete _B_.
 
-If we follow this procedure, then every FPP developer will have a guarantee
+If we follow this procedure, then all FPP developers will have a guarantee
 that merging `fpp/main` into a development branch will not break any
 testing they do against `fprime/devel`, except perhaps during a brief
 period between steps 5 and 6 above.
