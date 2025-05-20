@@ -57,7 +57,7 @@ tandem development.
 == Initiating Pull Requests to FPP
 
 Under this procedure, if you are starting on F Prime and FPP
-tandem development, you should not make a pull requests to `fpp/main`.
+tandem development, you should not make a pull request to `fpp/main`.
 Instead, you should work with the FPP maintainers to create
 the branch _B_ before you start development, and you should
 make pull requests to _B_.
