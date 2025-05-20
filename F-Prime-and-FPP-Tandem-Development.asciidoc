@@ -48,10 +48,16 @@ that merging `fpp/main` into a development branch will not break any
 testing they do against `fprime/devel`, except perhaps during a brief
 period between steps 5 and 6 above.
 
+**Note:** This is the same procedure that we have been using for
+integrating FPP features developed on feature branches,
+e.g., FPP state machines and external parameters.
+The new part is to use this procedure for all FPP and F Prime
+tandem development.
+
 == Initiating Pull Requests to FPP
 
 Under this procedure, if you are starting on F Prime and FPP
-tandem development, you should not make a pulls requests to `fpp/main`.
+tandem development, you should not make a pull requests to `fpp/main`.
 Instead, you should work with the FPP maintainers to create
 the branch _B_ before you start development, and you should
 make pull requests to _B_.
