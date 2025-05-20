@@ -1,21 +1,58 @@
 In some cases a change to FPP requires a change to F Prime, or vice versa.
 For example:
 
-1. Some code generation may be added to FPP, and it may rely on a new
-header file in F Prime.
+* Some code generation may be added to FPP, and it may rely on a new
+  header file in F Prime.
 
-2. Some framework interface may change in F Prime, and this may require
-changes to the FPP code generation.
+* Some framework interface may change in F Prime, and this may require
+  changes to the FPP code generation.
 
-In the past, we have handled this situation by allowing `fpp/main`
+Hereafter we will call this situation *F Prime and FPP tandem development*.
+
+**Procedure:**
+In the past, we have sometimes handled F Prime and FPP tandem development by 
+allowing `fpp/main`
 to get out of sync with `fprime/devel` and using a different branch
 (usually a development branch on some developer's fork of `nasa/fprime`)
-to run the unit tests in FPP.
+to run the code generation tests in FPP.
 As more developers work on FPP, we should avoid this situation.
 We should try to keep
 `fpp/main` in sync with `fprime/devel` at all times
-except during brief periods where we are merging pull requests.
+except during brief periods where we are merging approved pull requests.
 
-Here is the process we will use going forward:
+Here is the procedure we will use going forward for F Prime and FPP tandem 
+development:
 
-TODO
+. In `nasa/fpp`, create a branch _B_ off of `fpp/main`.
+
+. Review and approve pull requests to _B_ with the FPP changes.
+
+. Merge the head of `fpp/main` into _B_, but do not merge _B_ into `fpp/main`.
+
+. When the changes to _B_ are ready for delivery
+
+.. Create an alpha release _R_ against _B_
+
+.. Make a pull request to `nasa/fprime/devel` that updates `requirements.txt`
+   to point to _R_ and that makes the corresponding changes to F Prime.
+
+. Review and merge the pull request to F Prime
+
+. Merge _R_ into `fpp/main`.
+
+. Delete _R_.
+
+If we follow this procedure, then every FPP developer will have a guarantee
+that merging `fpp/main` into a development branch will not break any
+testing they do against `fprime/devel`, except perhaps during a brief
+period between steps 5 and 6 above.
+
+**Initiating Pull Requests to FPP:**
+Under this procedure, if you are starting on F Prime and FPP
+tandem development, you should not make a pulls requests to `fpp/main`.
+Instead, you should work with the FPP maintainers to create
+the branch _B_ before you start development, and you should
+make pull requests to _B_.
+In some cases, you can use an existing branch _B_;
+for example, you may want to contribute changes to
+an existing feature branch.
