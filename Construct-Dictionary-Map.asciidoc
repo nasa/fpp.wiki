@@ -71,7 +71,7 @@ specifier _s_ of kind _k_ in _C_, do the following:
 
 . Check that the type and constant uses implied by the topology obey the
 semantic rules.
-*TODO:* Move this checking to a separate pass.
+*TODO: Move this checking to a separate pass.*
 
 . For each telemetry packet set specifier _s~s~_ in _d_
 
