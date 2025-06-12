@@ -17,6 +17,8 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 
 . https://github.com/nasa/fpp/wiki/Enter-Symbols[Enter symbols] for _a_ and _tul_.
 
+. https://github.com/nasa/fpp/wiki/Construct-Implied-Use-Map[Construct the implied use map] for _a_ and _tul_.
+
 . https://github.com/nasa/fpp/wiki/Check-Uses[Check uses] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Check-Use-Def-Cycles[Check use def cycles] for _a_ and _tul_.

@@ -23,13 +23,21 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[topology symbols]
 to the corresponding
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[dictionaries].
 
-* *Dictionary type symbol set:* The set of type symbols used by the dictionary.
+* *Dictionary generation flag:*
+A Boolean flag indicating whether dictionary generation is required.
+This flag is set when computing dependencies and when generating
+dictionary output.
 
 * *Direct dependency file set* The set of
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[files] 
 on which the analysis directly depends.
 Used to calculate the inputs to external build environments.
 Included files do appear in this set.
+
+* *Implied use map:* A map from
+AST nodes to implied use info.
+The implied use info is a map from implied use
+kinds to sets of implied uses.
 
 * *Included file set:* The set of 
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[files] 

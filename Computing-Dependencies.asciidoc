@@ -56,10 +56,15 @@ in the file `/home/foo/bar/baz.fpp`, then _p_ is `/home/foo/bar/c.fpp`.
 
 ... If _p_ does not equal _p'_, then throw an error.
 
+. *Construct the implied use map:*
+Run the algorithm for 
+https://github.com/nasa/fpp/wiki/Construct-Implied-Use-Map[constructing the implied use map]
+
 . *Map uses to locations:* Traverse each translation unit _tu_ in _tul_, updating the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[scope name list]
 as modules are entered and exited.
-For each use of a symbol _u_ encountered, do the following:
+For each use of a symbol _u_ encountered, including all the implied uses,
+do the following:
 
 .. Resolve _u_ to a list _l_ of possible qualified names. For example, if 
 _u_ is `c.d` and it appears inside module `B` which appears inside module `A`, 

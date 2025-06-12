@@ -76,7 +76,14 @@ nodes in the AST count as distinct expressions.
 * *File:* One of (a) an absolute path on the system where the analysis occurs;
 or (b) a special system file such as stdin or stdout.
 
-* *Init specifier:* An FPP init specifier.
+* *Implied use:* A use of a symbol that is implied by the semantics
+of FPP but is not explicit in the source model.
+An implied use consists of (a) a qualified name and (b) 
+an AST node identifier.
+Each implied use has a *kind*.
+Currently the kinds are Type and Constant.
+
+* *Init specifier:* An FPP init phase specifier.
 
 * *Interface:* An FPP Interface consisting of the following:
 
