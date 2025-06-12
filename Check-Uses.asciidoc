@@ -101,9 +101,16 @@ visit all the type names, expressions, and component
 uses appearing in _tum_.
 
 .. *Topology definitions:* If _tum_ is a topology definition, then
+
+... Get the implied type and constant uses for the
+topology definition from the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[implied
+use map].
+
+... Check the implied uses.
+
 ... Visit all the type names, expressions, and component instance
 uses appearing in _tum_.
-... Check for implied Fw type uses (`FwChanIdType`, `FwEventIdType`, `FwOpcodeType`, `FwPacketDescriptorType`, and `FwTlmPacketizeIdType`).
 
 .. *Other definitions:*
 If _tum_ is an abstract type, array,
