@@ -584,13 +584,13 @@ def compute(x: Int): Unit =
 
 Now consider how to write the code in a pure functional style.
 First, we revise the operations A, B, and C so that instead
-of returning `Int` they return an `Either` value (described above)
-that can be either a `Right[T]` or a `Left[Error]`.
+of returning a data type `T` they return an `Either` value
+(described above) that can be either a `Right[T]` or a `Left[Error]`.
 
 [source,scala]
 ----
 type Result[T] = Either[Error,T]
-
+ 
 def opA(x: Int): Result[String]
 def opB(x: String): Result[Float]
 def opC(x: Float): Result[Int]
