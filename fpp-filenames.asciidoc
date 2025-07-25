@@ -1,4 +1,4 @@
-This tool writes out the names of XML and C++ files generated
+This tool writes out the names of C++ files generated
 from FPP source files.
 
 *Options:*
