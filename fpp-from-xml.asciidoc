@@ -1,4 +1,4 @@
-This tool parses F Prime XML files and converts them to FPP files.
+This tool parses older F Prime XML files and converts them to FPP files.
 
 *Input:*  
 

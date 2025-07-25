@@ -1,21 +1,4 @@
 Below we set forth the plan for the current version of code generation.
-As FPP becomes more mature, we will phase out the use of XML.
-
-== XML
-
-*Types:*
-
-. Convert each struct definition to a `SerializableAi.xml` file.
-
-. Convert each enum definition to an `EnumAi.xml` file.
-
-. Convert each array definition to an `ArrayAi.xml` file.
-
-*Ports:* Convert each port definition to a `PortAi.xml` file.
-
-*Components:* Convert each component definition to a `ComponentAi.xml` file.
-
-*Topologies:* Convert each topology definition to a `TopologyAppAi.xml` file.
 
 == {cpp}
 

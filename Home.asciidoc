@@ -2,7 +2,7 @@ Welcome to the wiki for F Prime Prime (FPP). FPP is a domain-specific modeling l
 https://fprime.jpl.nasa.gov[F Prime flight software framework].
 
 To use FPP, you write a model in the source language;
-then you use the FPP tools to generate C++, JSON, and XML.
+then you use the FPP tools to generate C++ and JSON.
 FPP provides a clean and succinct syntax, a well-defined semantics, robust error checking and reporting,
 and tight integration between the model and the generated code.
 

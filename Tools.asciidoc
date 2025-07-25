@@ -24,8 +24,6 @@ This page describes the tools for analyzing and translating FPP models.
 
 * https://github.com/nasa/fpp/wiki/fpp-to-layout[fpp-to-layout]
 
-* https://github.com/nasa/fpp/wiki/fpp-to-xml[fpp-to-xml]
-
 == General Notes
 
 * Arguments that take lists have their elements separated by commas. For example, `-i` _files_ means `-i file1,file2,...`.
