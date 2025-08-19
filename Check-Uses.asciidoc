@@ -147,20 +147,19 @@ of _a_.
 
 ... Visit _e'_.
 
-... Look up the mapping from _e'_ to _sym'_ in the
+... Look up the mapping of _e'_ to _sym'_ in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
-of _a_.
+
+.... If _sym'_ does not exist or _sym'_ exists and is a constant symbol, this dot expression selects
+a member of the constant and therefore does not introduce an additional use. Exit this visitor.
+
+.... Otherwise if _sym'_ exists, get the mapping from sym' to s in the symbol-scope map of a.
 If no such mapping exists, then throw an internal error.
 
-... Look up the mapping from _sym'_ to _s_ in the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope
-map] of _a_.
+.... Look up the mapping from _n_ to _sym_ in _s_.
 If no such mapping exists, then throw a semantic error.
 
-... Look up the mapping from _n_ to _sym_ in _s_.
-If no such mapping exists, then throw a semantic error.
-
-... Record the mapping from _e_ to _sym_ in the
+.... Record the mapping from _e_ to _sym_ in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
 of _a_.
 
