@@ -89,7 +89,9 @@ Throw an internal error if it is not there.
 
 ... Visit the child expressions of _v_.
 
-... Use the child values to compute the value _v_ of _n_.
+... If possible, use the child values to compute the value _v_ of _n_.
+If this is not possible (for example, because an array index is out of bounds), 
+then report an error.
 
 . Update the value map with the mapping of _n_ to _v_.
 
