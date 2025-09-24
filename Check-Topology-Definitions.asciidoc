@@ -93,6 +93,8 @@ Use the algorithm described in the language spec.
 .. Apply general numbering.
 Use the algorithm described in the language spec.
 
+. Check the topology interface.
+
 . Compute the set of unconnected ports for _t_.
 
 . Construct the unique topology symbol _s_ for _d_.
