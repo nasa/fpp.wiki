@@ -38,6 +38,18 @@ For each interface definition _d_
 
 . Visit each member _m_ of _d_ with input _a_.
 
+.. If _m_ is a interface import specifier
+
+... Look up the interface definition _i_ associated with _m_.
+If the interface does not exist, throw an error.
+
+... Check Interface definitions for _i_ and update _a_.
+
+... Visit each port instance member _p_ of _i_.
+
+.... Apply the same rules to _p_ as are applied to interface definition
+port instance specifiers.
+
 .. If _m_ is a port instance specifier, then
 
 ... Check that the specifier follows the rules.
@@ -54,15 +66,6 @@ If the name is already in the map, then throw an error.
 .... Add _pi_ to the special port instance map of _c_.
 
 .... If the kind is already in the map, then throw an error.
-
-.. If _m_ is an interface import specifier, then
-
-... Look up the interface definition _i_ associated with _m_.
-If the interface does not exist, throw an error. Visit each port
-instance member _p_ of _i_.
-
-.... Apply the same rules to _p_ as are applied to interface definition
-port instance specifiers.
 
 . Construct the unique interface symbol _s_ for _d_.
 
