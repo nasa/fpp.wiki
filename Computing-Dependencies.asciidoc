@@ -56,6 +56,9 @@ in the file `/home/foo/bar/baz.fpp`, then _p_ is `/home/foo/bar/c.fpp`.
 
 ... If _p_ does not equal _p'_, then throw an error.
 
+... Check that _s_ and _s'_ are either both dictionary specifiers or both not
+dictionary specifiers. If not, then throw an error.
+
 . *Construct the implied use map:*
 Run the algorithm for 
 https://github.com/nasa/fpp/wiki/Construct-Implied-Use-Map[constructing the implied use map]
@@ -105,6 +108,12 @@ let the result be the new _a_.
 ... Otherwise add _p_ to the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[missing 
 dependency file set] of _a_.
+
+. *Check for dictionary location specifiers:* If a dictionary is being 
+generated, traverse location specifiers and if a location specifier includes the 
+`dictionary` keyword, add the file to the 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[dependency file set]
+of a.
 
 . *Eliminate included files as dependencies:* For each file _f_ in the included
 file set, if _f_ appears in the dependency file set, then delete it
