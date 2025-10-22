@@ -53,6 +53,17 @@ kind of _ci_.
 
 .. Add _S'_ to the used symbol set of _D_.
 
+. For each implied _i_ use of _t_:
+
+.. Compute the set _ss_ of symbols directly used by _i_
+
+.. Let _S'_ be the set of symbols transitively used in the symbols of _ss_
+(i.e., the symbols of _ss_, the symbols used in those symbols, and so forth).
+
+.. Add _S'_ to the used symbol set of _D_.
+
+. Add the dictionary used symbol set of _a_ to the used symbol set of _D_.
+
 . For each dictionary element kind _k_, for each component instance _ci_ of 
 _t_
 

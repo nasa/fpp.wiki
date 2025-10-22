@@ -28,7 +28,8 @@ A Boolean flag indicating whether dictionary generation is required.
 This flag is set when computing dependencies and when generating
 dictionary output.
 
-* *Dictionary symbol set:* A set of dictionary definition symbols
+* *Dictionary symbol set:* A set of dictionary definition symbols and
+all of the symbols transitively used by the definitions
 
 * *Direct dependency file set* The set of
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[files] 

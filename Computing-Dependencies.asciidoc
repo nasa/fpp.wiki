@@ -109,8 +109,7 @@ let the result be the new _a_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[missing 
 dependency file set] of _a_.
 
-. *Check for dictionary location specifiers:* If a dictionary is being 
-generated, traverse location specifiers and if a location specifier includes the 
+. *Check for dictionary location specifiers:* Traverse location specifiers and if a location specifier includes the 
 `dictionary` keyword, add the file to the 
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[dependency file set]
 of a.
