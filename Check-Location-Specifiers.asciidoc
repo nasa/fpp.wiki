@@ -10,7 +10,7 @@ _a_.
 
 ==  Output
 
-. An analysis data structure _a_ with updated location specifier map, 
+. An analysis data structure _a_ with updated location specifier map,
 or an error.
 
 == Procedure
@@ -32,6 +32,6 @@ For each definition _d_ encountered other than a module definition, do the follo
 
 ... Check that _l_ matches the actual location of _d_. If not, then return an error.
 
-... Check that _d_ is a dictionary definition and _l_ is a dictionary specifier 
-or _d_ is not a dictionary definition and _l_ is not a dictionary specifier. 
+... Check that _d_ is a dictionary definition and _l_ is a dictionary specifier
+or _d_ is not a dictionary definition and _l_ is not a dictionary specifier.
 If not, then throw an error.
