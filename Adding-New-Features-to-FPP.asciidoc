@@ -423,6 +423,8 @@ that is reported.
 You also may need to add or update the tests for the `fpp-filenames`
 tool, which reports this information.
 
+As described in the section on <<syntax-tests,syntax tests>>,
+run `./update-ref` to update the reference output.
 If your tests pass locally but fail in the CI for `nasa/fpp`, see
 the section on <<syntax-tests,syntax tests>> for troubleshooting tips.
 
