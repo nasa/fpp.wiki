@@ -11,7 +11,9 @@ representing the results of analysis so far.
 
 == Output
 
-An updated analysis _a'_ with the implied use map filled in.
+An updated analysis _a'_ with the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[implied use map]
+filled in.
 
 == Procedure
 
