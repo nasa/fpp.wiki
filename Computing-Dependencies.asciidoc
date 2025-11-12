@@ -20,11 +20,16 @@ https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[included file set].
 
 == Procedure
 
-Run the dependency algorithm on _tul_.
+Run the <<dependency-algorithm,dependency algorithm>> on _tul_.
 
+[[dependency-algorithm]]
 === Dependency Algorithm
 
-. *Resolve include specifiers:* Recursively resolve include specifiers in _tu_.
+To run the dependency algorithm on a translation unit list _tul_, do the 
+following:
+
+. *Resolve include specifiers:* Recursively resolve include specifiers in 
+_tul_.
 Add the path of each included file to the included file set in _a_.
 If the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[level of _a_]
@@ -126,8 +131,8 @@ of _a_.
 
 ... Parse _f_, generating a translation unit _tu_.
 
-... Run the dependency algorithm on the list _[ tu ]_ with the value of _a_ 
-computed so far,
+... Run the <<dependency-algorithm,dependency algorithm>> on the list _[ tu ]_ 
+with the value of _a_ computed so far,
 but with an empty scope name list.
 Restore the current level and scope name list and
 let the result be the new _a_.
