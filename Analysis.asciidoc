@@ -89,6 +89,9 @@ to special rules.
 These framework definitions are called out in
 _The FPP Language Specification_.
 
+* *Framework definitions data structure:* A data structure consisting of the
+type and constant framework definitions present in the model.
+
 * *Implied use:* A use of a symbol that is implied by the semantics
 of FPP but is not explicit in the source model.
 An implied use consists of (a) a qualified name and (b) 

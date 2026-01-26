@@ -37,6 +37,11 @@ on which the analysis directly depends.
 Used to calculate the inputs to external build environments.
 Included files do appear in this set.
 
+* *Framework definitions:* 
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[Framework definitions]
+data structure containing the framework types and constants 
+present in the model.
+
 * *Implied use map:* A map from
 AST nodes to implied use info.
 The implied use info is a map from implied use

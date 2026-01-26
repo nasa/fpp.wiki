@@ -13,8 +13,9 @@ https://github.com/nasa/fpp/wiki/Check-Type-Uses[Check Type Uses]
 must have already been run.
 
 == Output
-
-. The analysis _a_ if the check passes; otherwise an error.
+. An analysis data structure _a_ with updated
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[framework definitions],
+or an error.
 
 == Procedure
 
@@ -39,3 +40,4 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[framework
 definition].
 If it does, check that _d_ respects the rules for that
 framework definition.
+Update the framework definitions data structure to contain _d_.
