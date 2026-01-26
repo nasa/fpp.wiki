@@ -112,6 +112,16 @@ use map].
 ... Visit all the type names, expressions, and component instance
 uses appearing in _tum_.
 
+.. *Sizeof expressions:* If _tum_ is a sizeof expression, then
+
+... Get the implied type uses for the sizeof expression from the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[implied
+use map].
+
+... Check the implied uses.
+
+... Visit all the type names and expression uses appearing in _tum_.
+
 .. *Other definitions:*
 If _tum_ is an abstract type, array,
 constant, or port definition, then visit all the

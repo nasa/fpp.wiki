@@ -41,3 +41,8 @@ generation to the entry for _d_ in the implied use map.
 These types and constants are specified in the 
 https://fprime.jpl.nasa.gov/devel/docs/reference/fpp-json-dict/[F Prime JSON 
 dictionary specification].
+
+==== Sizeof Expressions
+
+For each sizeof expression _e_, add the types implicitly required by the
+sizeof expression to the entry for _e_ in the implied use map.

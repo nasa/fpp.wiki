@@ -68,6 +68,26 @@ For each AST node _n_ that represents an expression:
 .. If the value of _n_ is directly available (for example, the value
 of the integer literal `1` is 1), then use that as _v_.
 
+.. If _n_ represents a sizeof expression, compute the value
+of n by doing the following:
+
+... Check that the `FwSizeStoreType` symbol follows the rules
+for framework definitions.
+
+... Finalize the `FwSizeStoreType` type definition
+
+... Use the sizeof expression type name ID to retrieve the type from the
+type map
+
+... If the type name is a qualified identifier:
+.... Resolve the type name to a type _t_
+.... Visit any expressions appearing in _t_
+.... Finalize the type definition of _t_ and all the types appearing in _t_
+.... Compute the size _t_ according to the rules for type serialization
+
+... Otherwise, resolve the type name to a type and compute
+ the size of the type according to the rules for type serialization
+
 .. Otherwise if _n_ represents a use, then 
 
 ... Look in the
