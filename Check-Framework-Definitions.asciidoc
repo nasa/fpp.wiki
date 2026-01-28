@@ -13,9 +13,9 @@ https://github.com/nasa/fpp/wiki/Check-Type-Uses[Check Type Uses]
 must have already been run.
 
 == Output
-. An analysis data structure _a_ with updated
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[framework definitions],
-or an error.
+. If the check passes, an analysis data structure _a_ with updated
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[framework definitions];
+otherwise an error.
 
 == Procedure
 
@@ -38,6 +38,10 @@ For each definition _d_, check whether _d_
 represents a
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[framework 
 definition].
-If it does, check that _d_ respects the rules for that
-framework definition.
-Update the framework definitions data structure to contain _d_.
+If it does, then
+
+. Check that _d_ respects the rules for that framework definition.
+
+. Add _d_ to the 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[framework definitions]
+recorded in _a_.

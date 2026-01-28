@@ -82,7 +82,7 @@ nodes in the AST count as distinct expressions.
 * *File:* One of (a) an absolute path on the system where the analysis occurs;
 or (b) a special system file such as stdin or stdout.
 
-* *Framework definition:*
+* *Framework definitions:*
 Certain definitions of constants, types, and ports are
 special to the F Prime framework, and they are subject
 to special rules.
