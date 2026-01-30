@@ -21,10 +21,6 @@ This is useful for collecting build dependencies.
 . `-p` _files_: Specify local prefixes to delete when generating include
 guards and include paths.
 
-. `-s` _string size_: Specify the default string size. 
-If this option is present, the argument must be a decimal integer value between 1 and 1024.
-If this option is not present, the default string size is 80.
-
 . `-u`: Generate unit test code.
 
 . `-t`: Generate component implementation templates.
