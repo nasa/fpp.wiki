@@ -37,10 +37,10 @@ on which the analysis directly depends.
 Used to calculate the inputs to external build environments.
 Included files do appear in this set.
 
-* *Framework definitions:* 
-For each https://github.com/nasa/fpp/wiki/Analysis#data-structures[framework
-definition], an option variable recording whether the definition
-is present, and if so, where it is in the model.
+* *Framework definitions:* A mapping from the name of each
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[framework
+definitions] to the symbol of that definition, if it exists
+in the model.
 
 * *Implied use map:* A map from
 AST nodes to implied use info.

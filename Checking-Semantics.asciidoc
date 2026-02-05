@@ -27,13 +27,13 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 
 . https://github.com/nasa/fpp/wiki/Check-Expression-Types[Check expression types] for _a_ and _tul_.
 
+. https://github.com/nasa/fpp/wiki/Check-Framework-Definitions[Check framework definitions] for _a_ and _tul_.
+
 . https://github.com/nasa/fpp/wiki/Evaluate-Implied-Enum-Constants[Evaluate implied enum constants] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Evaluate-Constant-Expressions[Evaluate constant expressions] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Finalize-Type-Definitions[Finalize type definitions] for _a_ and _tul_.
-
-. https://github.com/nasa/fpp/wiki/Check-Framework-Definitions[Check framework definitions] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Check-Port-Definitions[Check port definitions] for _a_ and _tul_.
 
