@@ -10,10 +10,6 @@ the current directory.
 The definitions in these files are part of the FPP model, but they do not cause 
 any code to be generated.
 
-. `-s` _string size_: Specify the default string size.  If this option is 
-present, the argument must be a decimal integer value between 1 and 1024.
-If this option is not present, the default string size is 80.
-
 . `-f` _framework version_: Specify the framework version.
 
 . `-p` _project version_: Specify the project version.
