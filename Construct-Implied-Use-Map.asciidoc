@@ -31,6 +31,12 @@ output.
 For each translation unit _tu_, visit each
 definition appearing in _tu_.
 
+==== State Machine Definitions
+
+For each state machine definition _d_,
+add the implied use of the state enum for _d_
+to the entry for _d_ in the implied use map.
+
 ==== Topology Definitions
 
 For each topology definition _d_, if the 
