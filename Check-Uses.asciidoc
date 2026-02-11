@@ -102,12 +102,7 @@ uses appearing in _tum_.
 
 .. *Topology definitions:* If _tum_ is a topology definition, then
 
-... Get the implied type and constant uses for the
-topology definition from the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[implied
-use map].
-
-... Check the implied uses.
+... Visit all the implied uses of _tum_.
 
 ... Visit all the type names, expressions, and component instance
 uses appearing in _tum_.
@@ -127,8 +122,8 @@ _d_ as follows:
 .. If _cm_ corresponds to a translation member _tum_, then visit _cm_
 in the same manner as _tum_.
 
-.. Otherwise visit all the expressions, types, port uses, and state machine uses
-appearing in _cm_.
+.. Otherwise visit all the expressions, types, port uses, implied uses,
+and state machine uses appearing in _cm_.
 
 . *Expressions:* Visit an expression _e_ as follows:
 
@@ -180,3 +175,15 @@ but use the type name group instead of the value name group.
 . *Port uses:* A port use _pu_ is a qualified or unqualified name.
 Visit _pu_ in the same way as a qualified or unqualified type name,
 but use the port name group instead of the type name group.
+
+. *Component instance uses:* A component instance use _ciu_ is
+a qualified or unqualified name.
+Visit _ciu_ in the same way as for a port use, but use
+the component instance name group instead of the port
+name group.
+
+. *Implied uses:* An implied use _iu_ is a qualified or
+unqualified name provided by the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[implied
+use map].
+Visit _iu_ like a constant expression, a type use, or a port use.
