@@ -31,6 +31,12 @@ output.
 For each translation unit _tu_, visit each
 definition appearing in _tu_.
 
+==== Port Instance Specifiers
+
+For each special port instance
+specifier _p_, add the implied port uses of
+_p_ to the entry for _p_ in the implied use map.
+
 ==== State Machine Definitions
 
 For each state machine definition _d_,
