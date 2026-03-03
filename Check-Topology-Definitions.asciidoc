@@ -35,8 +35,9 @@ definition appearing in _tu_.
 For each topology definition _d_ that has not yet
 been resolved:
 
-. Visit each member _m_ of _d_ with input _a_, building
-up a topology data structure _t_.
+. Look up the topology data structure _t_ from the partial topology map
+
+. Visit each connection _m_ of _d_ with input _a_ and add it to _t_.
 Check each member for semantic validity.
 For example, ensure that the types of the port connections
 match.
