@@ -61,7 +61,10 @@ of _d_ all have different values.
 
 ==== Type Names and Expressions
 
-For each AST node _n_ that represents an expression:
+For each AST node _n_ that represents an expression, if
+_n_ is not already in the 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[value map]
+of _a_:
 
 . Compute the value _v_ of _n_:
 
@@ -85,9 +88,36 @@ Throw an internal error if it is not there.
 
 ... Use _v_ as the value of _n_.
 
+.. Otherwise if _n_ is an expression `sizeof` _typename_, then
+
+... Visit the child expressions of _n_.
+
+... Let _t_ be the type assigned to _Putnam_ in the 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[type map].
+
+... Finalize _t_:
+if _t_ has a definition _d_ and _d_ has not yet been visited by 
+https://github.com/nasa/fpp/wiki/Finalize-Type-Definitions[Finalize Type Definitions],
+then
+
+.... Visit _d_.
+
+.... Recursively finalize the member types of _d_.
+
+.... Run https://github.com/nasa/fpp/wiki/Finalize-Type-Definitions[Finalize 
+     Type Definitions] on _d_.
+
+... Let _t'_ be the finalized type of _typename_.
+    If _t_ has a definition _d_, then _t'_ is the type
+    assigned to _d_ in the 
+    https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[type map].
+    Otherwise _t'_ is _t_.
+
+... Compute the size _v_ of _t'_.
+
 .. Otherwise
 
-... Visit the child expressions of _v_.
+... Visit the child expressions of _n_.
 
 ... If possible, use the child values to compute the value _v_ of _n_.
 If this is not possible (for example, because an array index is out of bounds), 
