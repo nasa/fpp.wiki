@@ -92,7 +92,7 @@ Throw an internal error if it is not there.
 
 ... Visit the child expressions of _n_.
 
-... Let _t_ be the type assigned to _Putnam_ in the 
+... Let _t_ be the type assigned to _typename_ in the 
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[type map].
 
 ... Finalize _t_:
