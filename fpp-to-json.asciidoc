@@ -5,6 +5,7 @@ the model in JavaScript Object Notation (JSON) format.
 
 . `-d` _dir_: Set the output directory to _dir_. If this option is not present, then the output directory is the current directory.
 . `-s`: Emit syntax only (location map and abstract syntax tree).
+. `-f`: Format the JSON output with whitespace
 
 *Input:*  
 
