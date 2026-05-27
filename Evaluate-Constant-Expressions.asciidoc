@@ -59,6 +59,23 @@ adding the mapping from _d_ to _v_ to the value map of _a'_.
 For each enum definition _d_, check that the enumerated constants
 of _d_ all have different values.
 
+For each template expansion specifier _n_:
+
+. For each constant parameter _c_ in _n_:
+
+.. Look in the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
+of _n_ to get the symbol _s_ corresponding
+to _n_.
+Throw an internal error if it is not there.
+
+.. Look up the value _v_ in the value map of _a_ for _s_.
+
+.. Let _a'_ be the analysis data structure that results from
+adding the mapping from _c_ to _v_ to the value map of _a_.
+
+.. Yield _a'_ as the result.
+
 ==== Type Names and Expressions
 
 For each AST node _n_ that represents an expression, if

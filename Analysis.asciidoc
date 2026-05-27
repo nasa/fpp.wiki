@@ -171,6 +171,15 @@ It contains the following:
 
 . A set of omitted telemetry channel identifiers.
 
+* *Template Expansion* An expanded FPP module template specifier.
+It contains the following:
+
+. A map from template parameter names to template parameter symbols
+
+. The scope containing the parameter symbols.
+
+. The scope containing symbols introduced by the expansion.
+
 * *Topology:* An FPP topology, consisting of the following:
 
 . A set of topology symbols representing the directly imported topology

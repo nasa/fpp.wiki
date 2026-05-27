@@ -1,0 +1,45 @@
+This algorithm traverses a source model and expands template
+expansion specifiers by duplicating syntax under the scope of the
+expansion.
+As the algorithm expands templates, it checks template expansion
+arguments to be the correct kind as defined in the template's definition.
+
+== Input
+
+. A list _tul_ of translation units.
+
+. An 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis 
+data structure] _a_
+representing the results of analysis so far.
+The use-def for template expansion specifiers must be computed.
+
+== Output
+
+. A list _tul_ of translation units with templates expanded in place.
+
+== Procedure
+
+. *Translation unit lists:* Visit each translation unit _tu_ in _tul_ in order.
+
+. *Translation units:* Visit a translation unit _tu_ by visiting its members _tum_.
+
+. *Translation unit members:* Visit a translation unit member _tum_ as follows:
+
+.. *Template expansion specifiers*: If _tum_ is a template expansion specifier _s_ refering to a module template definition _t_ and arguments _p_:
+
+... Construct a new template expansion _e_ with arguments _p_.
+
+... For each translation unit member _m_ recursively in _t_:
+
+.... If _m_ is a template expansion specifier, emit an error.
+
+.... Create a new translation unit member _m'_ with the same members and addition location information noting the expansion point _s_.
+
+.... Add _m'_ to _e_.
+
+... Return _m'_.
+
+.. *Other translation unit members*: For all other translation unit members _m_:
+
+... Return _m_.

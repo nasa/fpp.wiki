@@ -1,0 +1,59 @@
+This algorithm traverses a source model and enters symbols into their scopes for symbols from https://github.com/nasa/fpp/wiki/Expand-Templates[Check template expansions].
+
+== Input
+
+. A list _tul_ of translation units.
+
+. An 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis 
+data structure] _a_
+representing the results of analysis so far.
+
+== Output
+
+. An updated analysis data structure _a_ with symbols entered.
+
+== Procedure
+
+. *Translation unit lists:* Visit each translation unit _tu_ in _tul_ in order.
+
+. *Translation units:* Visit a translation unit _tu_ by visiting its members _tum_.
+
+. *Translation unit members:* Visit a translation unit member _tum_ as follows:
+
+.. *Module definitions:* Use the same rules as described in the https://github.com/nasa/fpp/wiki/Enter-Symbols#procedure[enter symbols algorithm].
+
+.. *Template Expansion Specifiers:* Visit a template expansion specifier _te_
+as follows:
+
+... Create a fresh scope _sp_ for the template parameters.
+
+... Push _sp_ onto the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+scope] of _a_.
+
+... For each expansion argument _p_ with name _n_ in _te_:
+
+.... Construct the unique
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[template parameter definition symbol] _sym_ for _p_.
+
+.... Add the mapping from _n_ to _sym_ in the innermost 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+scope] of _a_ in the type and the value name groups.
+
+... Create a fresh scope _sd_ for the template definitions.
+
+... For each expanded member of _te_, follow the procedure described in
+the https://github.com/nasa/fpp/wiki/Enter-Symbols#procedure[enter symbols algorithm] given the current analysis _a_.
+
+... Pop _sd'_ off the nested scope of _a_.
+
+... Pop _sp'_ off the nested scope of _a_.
+
+... Add all the entries in _sd'_ to the  inner-most https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested scope] of _a_.
+
+... Create a new template expansion _e_ from _te_, _sd'_ and _sp'_.
+
+... Add the mapping from _te_ to _e_ into the https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[template expansion map] of _a_.
+
+.. Otherwise do nothing.

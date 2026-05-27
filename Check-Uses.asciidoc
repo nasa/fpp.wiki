@@ -45,6 +45,40 @@ scope] of _a_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
+.. *Template expansion specifiers*: If _tum_ is a template expansion specifier _tem_, then
+
+... Look up the template expansion _e_ with definition scope _sd_ and parameter scope _sp_ for _tem_ in the template expansion map of _a_
+
+... Save the current https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested scope] _ss_ of _a_.
+
+... Look up the template use _t_ found in _tem_ in the https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map] of _a_.
+
+... Compute the nested scope _ts_ of _t_ using the https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent-symbol map].
+
+... Replace the current https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested scope] of _a_ with _ts_.
+
+... Push _sp_ onto the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_.
+
+... Push _sd_ onto the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_.
+
+... Visit all the expanded members of _tem_.
+
+... Pop _sd_ off the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_.
+
+... Pop _sp_ off the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_.
+
+... Restore the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_ with _ss_.
+
 .. *Enum definitions:* If _tum_ is an enum definition _d_ with name _n_, then
 
 ... Visit the type of _d_ if it is present.
