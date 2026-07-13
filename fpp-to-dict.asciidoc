@@ -35,14 +35,10 @@ When parsing, recursively resolve include specifiers.
 . Do the same for _fl_i_, generating a list _tul_i_.
 
 . Perform https://github.com/nasa/fpp/wiki/Checking-Semantics[semantic checking] on 
-the concatenation of _tul_fl_ and _tul_i_.
+the concatenation of _tul_tr_ and _tul_i_.
 
-. Check that no two definitions in _tul_tr_ will generate a {cpp} file with the same name.
-If so, halt with an error message.
+. If _tul_tr_ contains a system definition _S_, then do the following:
 
-. For each topology definition _T_ in _tul_tr_, do the following:
-
-.. https://github.com/nasa/fpp/wiki/Dictionary-Construction[Construct the 
-dictionary] _D_ for _T_.
+.. Let _D_ be the dictionary for the topology referred to in _S_.
 
 .. Generate the JSON output for _D_.
