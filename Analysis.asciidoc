@@ -159,6 +159,10 @@ first AST
 node encountered that adds definitions to _M_.  A non-module symbol stores the
 unique AST node where the definition occurs.
 
+* *System:* A data structure that represents an embedded software
+system.
+It stores a topology.
+
 * *Telemetry channel:* An FPP telemetry channel specifier.
 
 * *Telemetry packet:* An FPP telemetry packet specifier.
