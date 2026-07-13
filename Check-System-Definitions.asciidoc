@@ -1,0 +1,46 @@
+This algorithm traverses the source model and checks system definitions.
+
+== Input
+
+. A list _tul_ of translation units.
+
+. An 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis 
+data structure] _a_
+representing the results of analysis so far.
+
+== Output
+
+The analysis _a_ if the check passes; otherwise an error.
+
+== Procedure
+
+Visit each translation unit in _tul_ with input _a_,
+yielding either _a_ or an error.
+
+=== AST Visitor Methods
+
+Each method accepts an analysis data structure _a_ as input
+and yields either _a_ or an error as output.
+
+==== Translation Units
+
+For each translation unit _tu_, visit each
+definition appearing in _tu_.
+
+==== System Definitions
+
+For each system definition _d_
+
+. If the system option in _a_ is already defined, then raise an
+error (duplicate system definition).
+
+. Otherwise
+
+.. Look up the topology definition _t_ referred to by _d_ in the use-def map.
+
+.. Use _d_ and _t_ to construct a system _s_.
+
+.. Store _s_ in the system option for _a_.
+
+.. Return _a_ as the result.
