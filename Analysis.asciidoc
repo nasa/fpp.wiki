@@ -161,7 +161,7 @@ unique AST node where the definition occurs.
 
 * *System:* A data structure that represents an embedded software
 system.
-It stores a topology.
+It stores a topology and a dictionary.
 
 * *Telemetry channel:* An FPP telemetry channel specifier.
 
