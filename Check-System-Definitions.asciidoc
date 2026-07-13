@@ -39,7 +39,9 @@ error (duplicate system definition).
 
 .. Look up the topology definition _t_ referred to by _d_ in the use-def map.
 
-.. Use _d_ and _t_ to construct a system _s_.
+.. Look up the dictionary _D_ for _t_ in the dictionary map.
+
+.. Use _d_, _t_, and _D_ to construct a system _s_.
 
 .. Store _s_ in the system option for _a_.
 
