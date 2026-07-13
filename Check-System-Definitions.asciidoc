@@ -37,7 +37,9 @@ error (duplicate system definition).
 
 . Otherwise
 
-.. Look up the topology definition _t_ referred to by _d_ in the use-def map.
+.. Look up the interface instance definition _t_ referred to by _d_ in the use-def map.
+
+.. Check that _t_ is a topology definition.
 
 .. Look up the dictionary _D_ for _t_ in the dictionary map.
 
