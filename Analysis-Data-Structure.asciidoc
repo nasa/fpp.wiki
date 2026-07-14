@@ -92,11 +92,12 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbols]
 to their 
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[scopes].
 
-* *System option:* An optional 
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[system] 
-value.
-The value is defined if and only if the model represents a
-complete embedded system.
+* *System map:* A map from
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[system symbols]
+to the corresponding
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[systems].
+The map has either zero elements (if the model is not a system model)
+or one element (if the model is a system model).
 
 * *Topology map:* A map from
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[topology symbols]

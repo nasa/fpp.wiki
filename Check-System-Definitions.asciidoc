@@ -32,7 +32,7 @@ definition appearing in _tu_.
 
 For each system definition _d_
 
-. If the system option in _a_ is already defined, then raise an
+. If the system map is not empty, then raise an
 error (duplicate system definition).
 
 . Otherwise
@@ -45,6 +45,6 @@ error (duplicate system definition).
 
 .. Use _d_, _t_, and _D_ to construct a system _s_.
 
-.. Store _s_ in the system option for _a_.
+.. Construct the symbol for _d_ and map it to _s_ in the system map of _a_.
 
 .. Return _a_ as the result.
