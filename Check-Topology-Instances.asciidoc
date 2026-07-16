@@ -37,7 +37,9 @@ been resolved into the partial topology map:
 
 . Visit each member _m_ of _d_ with input _a_, building
 up a topology data structure _t_ for topology port members
-topology instance specifiers.
+and topology instance specifiers.
+Check that each topology instance specifier refers to
+a component instance definition or an instance topology definition.
 
 . Construct the unique topology symbol _s_ for _d_.
 
