@@ -250,6 +250,20 @@ scope] of _a_ in the topology name group.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
 of _a_.
 
+.. *System definitions:* If _tum_ is a system definition _d_ with name _n_, then
+
+... Construct the unique
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbol] 
+_s_ of the correct kind for _d_.
+
+... Add the mapping from _n_ to _s_ in the innermost 
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
+scope] of _a_ in the symbol name group.
+
+... Add _s_ to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[parent symbol map]
+of _a_.
+
 . *Enumerated constant definitions:* Visit an enumerated constant definition 
 _d_ with name _n_ as follows:
 
