@@ -1,17 +1,24 @@
-This algorithm traverses a source model and enters symbols into their scopes for symbols from https://github.com/nasa/fpp/wiki/Expand-Templates[Check template expansions].
+This algorithm traverses a source model in which templates have been
+expanded and enters into their scopes the symbols produced by each
+template expansion.
+It also checks that the arguments of each expansion match the parameters
+of the template it expands, and it records each expansion in the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[template
+expansion map].
 
 == Input
 
-. A list _tul_ of translation units.
+. A list _tul_ of translation units with templates expanded.
 
-. An 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis 
+. An
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis
 data structure] _a_
 representing the results of analysis so far.
 
 == Output
 
-. An updated analysis data structure _a_ with symbols entered.
+. An updated analysis data structure _a_ with the symbols produced by
+template expansions entered and the template expansion map filled in.
 
 == Procedure
 
@@ -21,39 +28,62 @@ representing the results of analysis so far.
 
 . *Translation unit members:* Visit a translation unit member _tum_ as follows:
 
-.. *Module definitions:* Use the same rules as described in the https://github.com/nasa/fpp/wiki/Enter-Symbols#procedure[enter symbols algorithm].
+.. *Module definitions:* If _tum_ is a module definition, then visit it
+using the same rules as described in the
+https://github.com/nasa/fpp/wiki/Enter-Symbols#procedure[enter symbols
+algorithm], visiting the members of the module so that expansions
+appearing inside it are reached.
 
-.. *Template Expansion Specifiers:* Visit a template expansion specifier _te_
-as follows:
+.. *Template expansion specifiers:* If _tum_ is a template expansion
+specifier _te_ referring to a module template definition _t_ with
+parameters _P_ and given arguments _A_, then
 
-... Create a fresh scope _sp_ for the template parameters.
+... If the number of arguments in _A_ does not equal the number of
+parameters in _P_, report an error.
 
-... Push _sp_ onto the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
-scope] of _a_.
+... For each argument _p_ in _A_ paired with its corresponding parameter
+_q_ in _P_:
 
-... For each expansion argument _p_ with name _n_ in _te_:
+.... If the kind of _p_ (constant, type, or interface) does not match
+the kind of _q_, report an error.
 
-.... Construct the unique
-https://github.com/nasa/fpp/wiki/Analysis#data-structures[template parameter definition symbol] _sym_ for _p_.
+.... Otherwise construct a
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[template
+parameter symbol] binding _q_ to _p_.
 
-.... Add the mapping from _n_ to _sym_ in the innermost 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested 
-scope] of _a_ in the type and the value name groups.
+... Create a fresh
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[scope] _sp_
+for the parameters.
+For each template parameter symbol, add the mapping from its name to
+the symbol in _sp_ in the value, type, and component instance name
+groups.
+Entering each parameter in all three groups allows the expansion body
+to refer to a parameter as a constant, a type, or a component instance,
+according to its kind.
 
-... Create a fresh scope _sd_ for the template definitions.
+... Create a fresh scope _sd_ for the expanded definitions.
+Push _sd_ onto the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_, and enter the symbols for the members of _te_ using the
+https://github.com/nasa/fpp/wiki/Enter-Symbols#procedure[enter symbols
+algorithm], yielding a scope _sd'_.
+Pop _sd'_ off the nested scope of _a_.
 
-... For each expanded member of _te_, follow the procedure described in
-the https://github.com/nasa/fpp/wiki/Enter-Symbols#procedure[enter symbols algorithm] given the current analysis _a_.
+... For each entry in _sd'_, add the same mapping to the innermost
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_, so that the definitions produced by the expansion are
+visible where the expansion appears.
 
-... Pop _sd'_ off the nested scope of _a_.
+... Construct a
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[template
+expansion] consisting of _t_, _te_, the map from parameter names to
+template parameter symbols, the parameter scope _sp_, and the definition
+scope _sd'_.
+Add the mapping from _te_ to this expansion in the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[template
+expansion map] of _a_.
 
-... Pop _sp'_ off the nested scope of _a_.
-
-... Add all the entries in _sd'_ to the  inner-most https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested scope] of _a_.
-
-... Create a new template expansion _e_ from _te_, _sd'_ and _sp'_.
-
-... Add the mapping from _te_ to _e_ into the https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[template expansion map] of _a_.
+... Visit the members of _te_ so that any module definitions produced by
+the expansion are entered.
 
 .. Otherwise do nothing.

@@ -174,6 +174,10 @@ It contains the following:
 * *Template Expansion* An expanded FPP module template specifier.
 It contains the following:
 
+. The module template definition being expanded.
+
+. The template expansion specifier that performs the expansion.
+
 . A map from template parameter names to template parameter symbols
 
 . The scope containing the parameter symbols.

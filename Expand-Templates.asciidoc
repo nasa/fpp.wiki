@@ -1,22 +1,38 @@
-This algorithm traverses a source model and expands template
-expansion specifiers by duplicating syntax under the scope of the
-expansion.
-As the algorithm expands templates, it checks template expansion
-arguments to be the correct kind as defined in the template's definition.
+This algorithm traverses a source model and expands each template
+expansion specifier by copying the members of the module template
+definition that it refers to.
+It also checks that templates are not expanded or defined in
+disallowed positions.
 
 == Input
 
 . A list _tul_ of translation units.
 
-. An 
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis 
+. An
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis
 data structure] _a_
 representing the results of analysis so far.
-The use-def for template expansion specifiers must be computed.
+The https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def
+map] of _a_ must contain an entry for each template expansion specifier.
 
 == Output
 
-. A list _tul_ of translation units with templates expanded in place.
+. A list _tul'_ of translation units in which each template expansion
+specifier carries a copy of the members of the template it expands.
+
+== Copying
+
+To *copy* an AST node is to produce a new node with the same content but
+a fresh, distinct
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[identity],
+recursively copying its descendants.
+The
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[location] of
+each copied node records the template expansion specifier that produced
+it, called the *expansion point*.
+Recording the expansion point ensures that (a) two expansions of the
+same template yield distinct definitions and (b) diagnostics for the
+copied definitions can refer back to the point of expansion.
 
 == Procedure
 
@@ -26,20 +42,35 @@ The use-def for template expansion specifiers must be computed.
 
 . *Translation unit members:* Visit a translation unit member _tum_ as follows:
 
-.. *Template expansion specifiers*: If _tum_ is a template expansion specifier _s_ refering to a module template definition _t_ and arguments _p_:
+.. *Module definitions:* If _tum_ is a module definition _d_, then
+visit each member of _d_.
 
-... Construct a new template expansion _e_ with arguments _p_.
+.. *Template expansion specifiers:* If _tum_ is a template expansion
+specifier _te_ that is not enclosed in a module template definition or
+in the body of another expansion, then
 
-... For each translation unit member _m_ recursively in _t_:
+... Look up the module template definition _t_ that _te_ refers to
+using the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def
+map] of _a_.
 
-.... If _m_ is a template expansion specifier, emit an error.
+... Copy each member of _t_, taking _te_ as the expansion point.
 
-.... Create a new translation unit member _m'_ with the same members and addition location information noting the expansion point _s_.
+... Replace _te_ with a specifier carrying the copied members.
 
-.... Add _m'_ to _e_.
+.. *Module template definitions:* If _tum_ is a module template
+definition _t_, then
 
-... Return _m'_.
+... If _t_ is enclosed in another module template definition,
+report an error for a nested template definition.
 
-.. *Other translation unit members*: For all other translation unit members _m_:
+... Visit the parameters and members of _t_.
 
-... Return _m_.
+.. *Other translation unit members:* For any other translation unit
+member _m_, visit _m_.
+
+A template expansion specifier may appear only at the top level of a
+module or translation unit.
+If an expansion specifier is encountered while visiting the members of
+a module template definition, or while copying the body of an expanding
+template, report an error for a template expansion inside a template.

@@ -1,5 +1,5 @@
 This algorithm traverses a source model and checks that each use
-of a module template definition refers to a definition.
+of a module template definition refers to a valid template definition.
 It also constructs the use-def map for template expansion specifiers.
 
 == Input
@@ -27,8 +27,9 @@ representing the results of analysis so far.
 
 ... Look up the
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[module
-symbol] _sym_ associated with the unqualified name _n_ as described in
-*Expressions* below.
+symbol] _sym_ associated with the unqualified name _n_ in the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_.
 
 ... Look up the mapping from _sym_ to _s_ in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope
@@ -45,9 +46,13 @@ scope] of _a_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
-.. *Module template expansion:* If _tme_ is a template expansion specifier, then
+.. *Module template expansion:* If _tum_ is a template expansion specifier _te_, then
 
-... Visit the template use _t_ in _tme_ using the same rules as for
-https://github.com/nasa/fpp/wiki/Check-Uses[type uses] using the template name group.
+... Visit the template name _t_ used in _te_ using the same rules as for
+https://github.com/nasa/fpp/wiki/Check-Uses[uses], resolving _t_ in the
+template name group.
+This adds a mapping from the use to its definition in the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
+of _a_.
 
-... Add a mapping from _tme_ to _t_ to the use-def map in _a_.
+.. Otherwise do nothing.
