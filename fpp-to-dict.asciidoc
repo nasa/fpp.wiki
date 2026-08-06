@@ -1,4 +1,5 @@
-This tool writes JSON dictionaries corresponding to F Prime topologies.
+This tool writes JSON dictionaries corresponding to F Prime systems and
+deployment topologies.
 
 *Options:*
 
@@ -42,3 +43,22 @@ the concatenation of _tul_tr_ and _tul_i_.
 .. Let _D_ be the dictionary for the topology referred to in _S_.
 
 .. Generate the JSON output for _D_.
+
+*Compatibility notes:*
+
+* Topology dictionaries are generated for backwards compatibility
+with the F Prime tools.
+When the F Prime tools are updated to use the system dictionary,
+we will remove this code generation.
+
+* The `-i` option imports dependency files for analysis
+but not code generation.
+This option is retained for backwards compatibility
+with older versions of `fpp-to-dict` that generated dictionaries
+for all topologies, including subtopologies of the deployment
+topology.
+`fpp-to-dict` now generates dictionaries
+for systems and deployment topologies only, and these
+top-level definitions should not appear in dependency files.
+Therefore, it is safe to include the dependency files as
+part of the main input to the tool, as with `fpp-check`.
