@@ -116,6 +116,8 @@ Use _L_ to construct the error message.
 
 .. Add _c_ to _visited_.
 
+.. Remove _c_ from _S_.
+
 . Otherwise we have already visited _c_; do nothing.
 
 === Constructing the Reverse Transition Graph
