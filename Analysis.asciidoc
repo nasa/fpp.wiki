@@ -177,6 +177,8 @@ It contains the following:
 
 * *Topology:* An FPP topology, consisting of the following:
 
+. A Boolean flag indicating whether the topology is a deployment topology.
+
 . A set of topology symbols representing the directly imported topology
 definitions.
 
