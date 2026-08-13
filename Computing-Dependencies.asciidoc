@@ -96,17 +96,17 @@ of _a_ for a location specifier _s_ corresponding to _q_.
 
 ... If _s_ exists, then <<adding-dependencies,add the dependencies>> for _s_.
 
-.. For each topology definition _T_ encountered in _tu_, if
-this is the first topology seen in dependency checking, then
+.. For each deployment topology definition _T_ encountered in _tu_, if
+this is the first deployment topology seen in dependency checking, then
 
 ... For each location specifier _s_ in the location specifier map, if _s_ 
 specifies
 `dictionary`, then <<adding-dependencies,add the dependencies>> for _s_.
 
-... Mark in _a_ that we have seen a topology.
+... Mark in _a_ that we have seen a deployment topology.
 
 .. For each location specifier _s_ encountered in _tu_, if we
-have seen a topology and _s_ specifies
+have seen a deployment topology and _s_ specifies
 `dictionary`, then <<adding-dependencies,add the dependencies>> for _s_.
 
 . *Eliminate included files as dependencies:* For each file _f_ in the included
