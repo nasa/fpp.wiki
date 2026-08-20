@@ -45,7 +45,7 @@ to the entry for _d_ in the implied use map.
 
 ==== Topology Definitions
 
-For each topology definition _d_, if the 
+For each deployment topology definition _d_, if the 
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[dictionary
 generation flag] is set to true,
 then add the types and constants implicitly required for dictionary

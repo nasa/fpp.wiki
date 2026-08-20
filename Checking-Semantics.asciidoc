@@ -64,3 +64,5 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 . https://github.com/nasa/fpp/wiki/Check-Dictionary-Definitions[Check dictionary definitions] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Construct-Dictionary-Map[Construct the dictionary map] for _a_ and _tul_.
+
+. https://github.com/nasa/fpp/wiki/Check-System-Definitions[Check system definitions] for _a_ and _tul_.

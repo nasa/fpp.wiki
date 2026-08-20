@@ -92,6 +92,13 @@ https://github.com/nasa/fpp/wiki/Analysis#data-structures[symbols]
 to their 
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[scopes].
 
+* *System map:* A map from
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[system symbols]
+to the corresponding
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[systems].
+The map has either zero elements (if the model is not a system model)
+or one element (if the model is a system model).
+
 * *Template expansion*: An object that represents the arguments given to a template expansion specifier and the expanded AST definitions from the template definition. This data structure also includes the
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[nested scope] of the specifier as well as the nested scope of the template definition.
 
