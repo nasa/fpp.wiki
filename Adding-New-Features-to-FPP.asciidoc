@@ -199,8 +199,8 @@ runs the unit tests on those tools.
 To update the trace files, see 
 https://github.com/nasa/fpp/tree/main/compiler#building-native-binaries[here].
 
-. You need to do a clean rebuild and then regenerate the test output
-for `fpp-to-json`.
+. You need to do a clean rebuild by running `./clean` and then `./install`
+and then regenerate the test output for `fpp-to-json`.
 Occasionally the `fpp-to-json` output is not correctly updated by an
 incremental build.
 In this case, the `fpp-to-json` tests may pass on your local machine but
