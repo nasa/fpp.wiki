@@ -147,6 +147,10 @@ identifier followed by an unqualified name (e.g., `a.b`).
 An absolute qualified identifier is a dot followed by a relative
 qualified identifier (e.g., `.a` or `.a.b`).
 A qualified identifier represents a qualified name.
+According to the rules of name resolution, the qualified identifier
+may be a suffix of the name (e.g., in scope `M`, the qualified
+identifier `a` may represent the name `a` or the name `M.a`,
+depending on what definitions are in scope).
 Qualified identifiers representing the same qualified name (e.g., the name
 `a.b.c`) and appearing
 at distinct nodes in the AST count as distinct qualified
