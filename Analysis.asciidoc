@@ -139,8 +139,13 @@ a special port instance or (3) an instance of an internal port.
 
 * *Qualified identifier:* A qualified identifier appearing in the source
 syntax.
-A qualified identifier is either an unqualified name (e.g., `a`) or a qualified
+A qualified identifier is either a
+*relative qualified identifier* or an
+*absolute qualified identifier*.
+A relative qualified identifier is an unqualified name (e.g., `a`) or a qualified
 identifier followed by an unqualified name (e.g., `a.b`).
+An absolute qualified identifier is a dot followed by a relative
+qualified identifier (e.g., `.a` or `.a.b`).
 A qualified identifier represents a qualified name.
 Qualified identifiers representing the same qualified name (e.g., the name
 `a.b.c`) and appearing
