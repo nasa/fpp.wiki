@@ -127,9 +127,23 @@ and state machine uses appearing in _cm_.
 
 . *Expressions:* Visit an expression _e_ as follows:
 
-.. *Unqualified names:* If _e_ is an unqualified name _n_, then
+.. *Relative unqualified names:* If _e_ is a relative unqualified name _n_,
+then
 
 ... Look up the mapping from _n_ to _sym_ in the innermost
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
+scope] of _a_ in the value name group.
+If no such mapping exists, then throw a semantic error.
+
+... Record the mapping from _e_ to _sym_ in the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
+of _a_.
+
+.. *Absolute unqualified names:* Otherwise if _e_ is an absolute unqualified
+name `.`_n_, then
+
+... Look up the mapping from _n_ to _sym_ in the outermost (global) scope of
+the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_ in the value name group.
 If no such mapping exists, then throw a semantic error.
@@ -163,8 +177,12 @@ _e_.
 
 . *Type names:* Visit a type name _tn_ as follows:
 
-.. *Unqualified names:* Use the same algorithm as for unqualified
-name expressions, but use the type name group instead of the
+.. *Relative unqualified names:* Use the same algorithm as for relative
+unqualified name expressions, but use the type name group instead of the
+value name group.
+
+.. *Absolute unqualified names:* Use the same algorithm as for absolute
+unqualified name expressions, but use the type name group instead of the
 value name group.
 
 .. *Qualified names:* Use the same algorithm as for dot expressions,
