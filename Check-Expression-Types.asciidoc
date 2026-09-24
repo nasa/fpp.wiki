@@ -65,18 +65,29 @@ adding the type of _d_ to _a'_.
 
 For each template expansion specifier node _n_:
 
-. For each constant parameter _c_ with type use _t_ and argument _p_ of _n_:
+. For each
+https://github.com/nasa/fpp/wiki/Enter-Template-Symbols#bound-parameter-symbols[constant
+parameter symbol] of _n_, with parameter type name _t_ and argument _p_:
 
-.. Look up the type _T_ for the type name _t_ in the 
+.. Visit _p_, so that it has a type.
+
+.. Look up the type _T_ for the type name _t_ in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[type map]
 of _a_.
 Throw an internal error if it is not there.
+https://github.com/nasa/fpp/wiki/Check-Type-Uses[Check type uses]
+computes _T_ at the point of the template definition.
 
-.. Check that the _p_ can be converted to _T_.
+.. Check that the type of _p_ is
+https://nasa.github.io/fpp/fpp-spec.html#Type-Checking_Type-Conversion[convertible
+to] _T_.
+If not, yield an error.
 
-... If not yield an error
+.. Update the type map with the mapping of _p_ to _T_.
 
-.. Update the type map with the mapping of _c_ to _T_.
+. For each
+https://github.com/nasa/fpp/wiki/Enter-Template-Symbols#bound-parameter-symbols[type
+parameter symbol] of _n_ with argument _p_, visit the type name _p_.
 
 . Visit all the member nodes of _n_.
 
@@ -94,7 +105,7 @@ For each AST node _n_ that represents an expression:
 .. If the type of _n_ is directly available (for example, the type
 of an integer literal expression is _Integer_), then use that as _T_.
 
-.. Otherwise if _n_ represents a use, then 
+.. Otherwise if _n_ represents a use, then
 
 ... Look in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
@@ -102,9 +113,18 @@ of _n_ to get the symbol _s_ corresponding
 to _n_.
 Throw an internal error if it is not there.
 
-... Visit the definition corresponding to _s_.
+... If _s_ is a
+https://github.com/nasa/fpp/wiki/Enter-Template-Symbols#bound-parameter-symbols[constant
+parameter symbol] with argument _p_, then if _p_ is not already in the
+type map of _a_, apply the rules stated above for the constant
+parameters of a template expansion specifier, so that _p_ has the
+declared type of the parameter.
+Otherwise if _s_ is not a constant, an enumerated constant, or a
+constant parameter symbol, then report an error.
 
-... Look in the 
+... Otherwise visit the definition corresponding to _s_.
+
+... Look in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[type map]
 of _a_ to get the type _T_ of _s_.
 Throw an internal error if it is not there.

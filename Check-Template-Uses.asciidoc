@@ -1,6 +1,7 @@
 This algorithm traverses a source model and checks that each use
 of a module template definition refers to a valid template definition.
-It also constructs the use-def map for template expansion specifiers.
+It also constructs the use-def map entries for template expansion
+specifiers.
 
 == Input
 
@@ -29,7 +30,7 @@ representing the results of analysis so far.
 https://github.com/nasa/fpp/wiki/Analysis#data-structures[module
 symbol] _sym_ associated with the unqualified name _n_ in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
-scope] of _a_.
+scope] of _a_, in the value name group.
 
 ... Look up the mapping from _sym_ to _s_ in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope

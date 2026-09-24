@@ -1,9 +1,11 @@
-For implementation, see 
+For implementation, see
 https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/CheckSemantics/CheckSemantics.scala[`CheckSemantics.scala`].
 
 == Input
 
-. A list _tul_ of translation units
+. An https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis
+data structure] _a_ and a list _tul_ of translation units, as produced by
+https://github.com/nasa/fpp/wiki/Resolving-Templates[resolving templates].
 
 == Output
 
@@ -12,18 +14,6 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 . Otherwise an error and no output.
 
 == Procedure
-
-. Create an empty analysis data structure _a_.
-
-. https://github.com/nasa/fpp/wiki/Enter-Symbols[Enter symbols] for _a_ and _tul_.
-
-. Resolve templates: For _a_ and _tul_, do the following:
-
-.. https://github.com/nasa/fpp/wiki/Check-Template-Uses[Check template uses] for _a_ and _tul_.
-
-.. https://github.com/nasa/fpp/wiki/Expand-Templates[Expand templates] for _a_ and _tul_.
-
-.. https://github.com/nasa/fpp/wiki/Enter-Template-Symbols[Enter template symbols] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Construct-Implied-Use-Map[Construct the implied use map] for _a_ and _tul_.
 
@@ -43,6 +33,8 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 
 . https://github.com/nasa/fpp/wiki/Finalize-Type-Definitions[Finalize type definitions] for _a_ and _tul_.
 
+. https://github.com/nasa/fpp/wiki/Finalize-Constant-Expressions[Finalize constant expressions] for _a_ and _tul_.
+
 . https://github.com/nasa/fpp/wiki/Check-Framework-Constant-Values[Check framework constant values] for _a_.
 
 . https://github.com/nasa/fpp/wiki/Check-Port-Definitions[Check port definitions] for _a_ and _tul_.
@@ -58,6 +50,8 @@ https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/analysis/Check
 . https://github.com/nasa/fpp/wiki/Check-Topology-Instances[Check topology instances] for _a_ and _tul_.
 
 . https://github.com/nasa/fpp/wiki/Check-Topology-Definitions[Check topology definitions] for _a_ and _tul_.
+
+. https://github.com/nasa/fpp/wiki/Check-Template-Interface-Arguments[Check template interface arguments] for _a_.
 
 . https://github.com/nasa/fpp/wiki/Check-Location-Specifiers[Check location specifiers] for _a_ and _tul_.
 

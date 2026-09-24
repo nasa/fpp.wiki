@@ -47,7 +47,10 @@ scope] of _a_.
 
 .. *Template expansion specifiers*: If _tum_ is a template expansion specifier _tem_, then
 
-... Look up the template expansion _e_ with definition scope _sd_ and parameter scope _sp_ for _tem_ in the template expansion map of _a_
+... Look up the template expansion _e_ with definition scope _sd_,
+parameter scope _sp_, and local scope map _lsm_ for _tem_ in the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[template
+expansion map] of _a_.
 
 ... Save the current https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested scope] _ss_ of _a_.
 
@@ -65,19 +68,18 @@ scope] of _a_.
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_.
 
-... Visit all the expanded members of _tem_.
-
-... Pop _sd_ off the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
-scope] of _a_.
-
-... Pop _sp_ off the
-https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
-scope] of _a_.
+... Visit all the expanded members of _tem_, looking up the scope of each
+symbol in _lsm_ before the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope
+map] of _a_.
 
 ... Restore the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[nested
 scope] of _a_ with _ss_.
+
+... Visit each argument of _tem_: a constant argument as an expression, a
+type argument as a type name, and a port interface instance argument as a
+component instance use.
 
 .. *Enum definitions:* If _tum_ is an enum definition _d_ with name _n_, then
 
@@ -179,7 +181,10 @@ of _a_.
 ... Look up the mapping of _e'_ to _sym'_ in the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def map]
 
-.... If _sym'_ does not exist or _sym'_ exists and is a constant symbol, this dot expression selects
+.... If _sym'_ does not exist, or _sym'_ exists and is a constant symbol
+or a
+https://github.com/nasa/fpp/wiki/Enter-Template-Symbols#bound-parameter-symbols[constant
+parameter symbol], this dot expression selects
 a member of the constant and therefore does not introduce an additional use. Exit this visitor.
 
 .... Otherwise if _sym'_ exists, get the mapping from sym' to s in the symbol-scope map of a.
@@ -220,4 +225,9 @@ name group.
 unqualified name provided by the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[implied
 use map].
+
 Visit _iu_ like a constant expression, a type use, or a port use.
+Report an error if _iu_ resolves to a
+https://github.com/nasa/fpp/wiki/Enter-Template-Symbols#bound-parameter-symbols[bound
+parameter symbol], or if the qualified name of the symbol it resolves to
+is not the name of _iu_.

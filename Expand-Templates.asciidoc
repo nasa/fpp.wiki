@@ -13,12 +13,19 @@ https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[analysis
 data structure] _a_
 representing the results of analysis so far.
 The https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def
-map] of _a_ must contain an entry for each template expansion specifier.
+map] of _a_ must contain an entry for the template name used in each
+template expansion specifier.
+https://github.com/nasa/fpp/wiki/Check-Template-Uses[Check template
+uses] establishes this condition.
 
 == Output
 
 . A list _tul'_ of translation units in which each template expansion
 specifier carries a copy of the members of the template it expands.
+
+Each template expansion specifier in _tul'_ has the same
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[identity]
+as the corresponding specifier in _tul_.
 
 == Copying
 
@@ -34,6 +41,10 @@ Recording the expansion point ensures that (a) two expansions of the
 same template yield distinct definitions and (b) diagnostics for the
 copied definitions can refer back to the point of expansion.
 
+Copying occurs if and only if the *current template* member of _a_ is
+present; elsewhere the traversal leaves each node, and so each node
+identity, unchanged.
+
 == Procedure
 
 . *Translation unit lists:* Visit each translation unit _tu_ in _tul_ in order.
@@ -46,31 +57,50 @@ copied definitions can refer back to the point of expansion.
 visit each member of _d_.
 
 .. *Template expansion specifiers:* If _tum_ is a template expansion
-specifier _te_ that is not enclosed in a module template definition or
-in the body of another expansion, then
+specifier _te_, then
 
-... Look up the module template definition _t_ that _te_ refers to
-using the
+... If the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[current
+template definition] member of _a_ is present, then report an error for
+a template expansion inside a template, citing the location of the
+enclosing template definition.
+
+... Otherwise
+
+.... Look up the module template definition _t_ that the template name
+of _te_ refers to using the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[use-def
 map] of _a_.
+Report an error if the name does not resolve to a template symbol.
 
-... Copy each member of _t_, taking _te_ as the expansion point.
+.... Set the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[current
+template] member of _a_ to _te_ and the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[current
+template definition] member of _a_ to _t_.
 
-... Replace _te_ with a specifier carrying the copied members.
+.... Copy each member of _t_.
+
+.... Restore the current template and current template definition
+members of _a_.
+
+.... Replace _te_ with a specifier that has the same identity as _te_
+and that carries the copied members.
 
 .. *Module template definitions:* If _tum_ is a module template
 definition _t_, then
 
-... If _t_ is enclosed in another module template definition,
-report an error for a nested template definition.
+... If the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[current
+template definition] member of _a_ is present, then _t_ is enclosed in
+another module template definition.
+Report an error for a nested template definition, citing the location
+of the enclosing definition.
 
-... Visit the parameters and members of _t_.
+... Otherwise set the current template definition member of _a_ to _t_,
+visit the parameters and the members of _t_, and restore the current
+template definition member of _a_.
+
 
 .. *Other translation unit members:* For any other translation unit
 member _m_, visit _m_.
-
-A template expansion specifier may appear only at the top level of a
-module or translation unit.
-If an expansion specifier is encountered while visiting the members of
-a module template definition, or while copying the body of an expanding
-template, report an error for a template expansion inside a template.
