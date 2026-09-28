@@ -75,6 +75,10 @@ _t'_ that (a) go between instances present in _t_ and
 (b) were specified directly or by pattern (and not by import) in _t'_.
 
 .. Resolve pattern specifiers and add the resulting connections to _t_.
+Resolve the source and each target of a pattern to the component instance
+that it
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[represents].
+Report an error if it does not represent a component instance.
 
 . Check output port numbers.
 

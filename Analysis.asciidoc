@@ -15,6 +15,16 @@ https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[here].
 An AST node represents an element of the source syntax.
 Each AST node has a unique integer identifier.
 
+* *Bound parameter symbol:* A
+https://nasa.github.io/fpp/fpp-spec.html#Specifiers_Template-Expansion-Specifiers_Semantics[bound
+parameter definition]: a template parameter paired with the argument to
+which it is bound at a
+https://github.com/nasa/fpp/wiki/Enter-Template-Symbols[template expansion].
+There is one kind for each kind of template parameter: constant, type, and instance.
+Its unqualified name is the name of the parameter, and its AST node is the
+node of the argument.
+It is in scope only inside the expansion that creates it.
+
 * *Command:* An FPP command specifier.
 
 * *Component:* An FPP component, consisting of the following:
@@ -104,6 +114,15 @@ Currently the kinds are Type and Constant.
 
 . A map from special port kinds to special port instances.
 
+* *Interface instance:* An FPP
+https://nasa.github.io/fpp/fpp-spec.html#Ports_Port-Interface-Instances[port
+interface instance]: a component instance, a topology, or a port
+interface instance parameter symbol.
+Each interface instance has an associated port interface, and each
+*represents* a component instance or topology: a component instance or
+topology represents itself, and a bound parameter represents whatever its
+argument represents.
+
 * *Internal port:* An internal port used in a component definition.
 
 * *Location map:* A map from AST nodes to their locations.
@@ -184,6 +203,30 @@ It contains the following:
 
 . A set of omitted telemetry channel identifiers.
 
+* *Template expansion:* An expanded FPP module template specifier.
+It contains the following:
+
+. The module template definition being expanded.
+
+. The template expansion specifier that performs the expansion.
+
+. A map from parameter keys to
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[bound
+parameter symbols].
+A *parameter key* is a pair consisting of a name group and an unqualified
+parameter name.
+
+. The scope containing the bound parameter symbols.
+
+. The scope containing the symbols introduced by the expansion.
+
+. The *local scope map*: a map from the module symbols defined by the
+expansion, including nested ones, to their scopes.
+https://github.com/nasa/fpp/wiki/Check-Uses[Check uses] consults this map
+in preference to the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[symbol-scope
+map].
+
 * *Topology:* An FPP topology, consisting of the following:
 
 . A Boolean flag indicating whether the topology is a deployment topology.
@@ -194,7 +237,14 @@ definitions.
 . A set of topology symbols representing the transitively imported topology
 definitions.
 
-. A set of component instances.
+. A set of
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[port
+interface instance parameter symbols] representing the directly imported
+bound template parameters.
+
+. A set of
+https://github.com/nasa/fpp/wiki/Analysis#data-structures[interface
+instances].
 Each instance may be either public or private for
 this topology.
 
@@ -320,5 +370,6 @@ or a choice definition.
 == Algorithms
 
 * https://github.com/nasa/fpp/wiki/Computing-Dependencies[Computing Dependencies]
+* https://github.com/nasa/fpp/wiki/Resolving-Templates[Resolving Templates]
 * https://github.com/nasa/fpp/wiki/Checking-Semantics[Checking Semantics]
 

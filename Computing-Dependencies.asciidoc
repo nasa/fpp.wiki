@@ -36,10 +36,11 @@ https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[level of _a_]
 is zero, then add the path of each included file to the direct dependency
 file set in _a_.
 
-. *Build the location specifier map:* Traverse each translation unit _tu_ in 
+. *Build the location specifier map:* Traverse each translation unit _tu_ in
 _tul_, updating the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[scope name list]
 as modules are entered and exited.
+Traverse the body of each module template definition.
 For each location specifier _s_ encountered, do the following:
 
 .. Let _k_ be the symbol kind specified in _s_.
@@ -73,12 +74,16 @@ dictionary specifiers. If not, then throw an error.
 Run the algorithm for
 https://github.com/nasa/fpp/wiki/Construct-Implied-Use-Map[constructing the implied use map].
 
-. *Add dependencies:* Traverse each translation unit _tu_ in _tul_, updating 
+. *Add dependencies:* Let _E_ be the set of unqualified names of the
+module templates expanded anywhere in _tul_, including inside the body of
+a module template definition.
+
+Traverse each translation unit _tu_ in _tul_, updating
 the
 https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[scope name list]
 as modules are entered and exited.
 
-.. For each use of a symbol _u_ encountered in _tu_, including all the implied 
+.. For each use of a symbol _u_ encountered in _tu_, including all the implied
 uses,
 do the following:
 
@@ -108,6 +113,20 @@ specifies
 .. For each location specifier _s_ encountered in _tu_, if we
 have seen a deployment topology and _s_ specifies
 `dictionary`, then <<adding-dependencies,add the dependencies>> for _s_.
+
+.. For each module template definition _d_ with name _n_ encountered in
+_tu_, visit the type name of each constant parameter as a type use and the
+qualified identifier of each port interface instance parameter as an
+interface use.
+Visit the body of _d_ if the
+https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[level of _a_]
+is greater than zero, or if _n_ is in _E_.
+
+.. For each template expansion specifier _s_ encountered in _tu_, visit
+the template name of _s_ as a use of kind `template`, and visit each
+argument of _s_: a constant argument as an expression, a type argument as
+a type name, and a port interface instance argument as a component
+instance use.
 
 . *Eliminate included files as dependencies:* For each file _f_ in the included
 file set, if _f_ appears in the dependency file set, then delete it

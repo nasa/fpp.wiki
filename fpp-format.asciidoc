@@ -23,18 +23,34 @@ the annotations back to comments.
 
 . `-i`: Resolve include specifiers.
 
-*Input:*  A list _fl_ of files: either the single file _stdin_ or a list of 
+. `-t`: Expand module templates. This option also resolves include
+specifiers, because template expansion requires includes to be resolved
+first.
+
+*Input:*  A list _fl_ of files: either the single file _stdin_ or a list of
 files specified on the command line.
 
-*Output:* Formatted FPP source code, minus comments, written to standard 
+*Output:* Formatted FPP source code, minus comments, written to standard
 output.
+If `-t` is present, then each template expansion specifier is written as
+`expand` _qual-ident_ _arg-list_ `{` _expanded-members_ `}`.
+This form is not valid FPP source syntax: an
+https://nasa.github.io/fpp/fpp-spec.html#Expansion-of-Templates[expanded
+template] is expressible in the internal representation of the model but
+not in the source language.
 
 *Procedure*:
 
 . Parse each of the files in _fl_ to a translation unit _tu_, reporting any 
 errors that occur.
 
-. If `-i` is present, then recursively resolve include specifiers. Check for 
+. If `-i` or `-t` is present, then recursively resolve include specifiers. Check for
 include cycles. Upon detecting an include cycle, halt with an error message.
+
+. If `-t` is present, then
+https://github.com/nasa/fpp/wiki/Resolving-Templates[resolve templates],
+yielding a list of translation units in which each template expansion
+specifier carries the members that it expands.
+Halt with an error message if template resolution fails.
 
 . Write out the formatted source code.
