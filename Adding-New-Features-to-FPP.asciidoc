@@ -180,8 +180,8 @@ If everything looks good, commit the new test output to the repository.
 .. Add new tests or modify existing tests as necessary to test the new features.
 Run `./run` to run all the tests.
 
-. Update the `fpp-format` tests, located at
-https://github.com/nasa/fpp/tree/main/compiler/tools/fpp-format/test[`compiler/tools/fpp-format/test`].
+. Update the `fpp-to-fpp` tests, located at
+https://github.com/nasa/fpp/tree/main/compiler/tools/fpp-to-fpp/test[`compiler/tools/fpp-to-fpp/test`].
 Proceed as described above for `fpp-syntax`.
 
 In some cases, you may see that unit tests pass on your local machine but fail
@@ -356,7 +356,7 @@ The following are the main code generators used by the FPP implementation:
 |`FppWriter`
 |Writing FPP source
 |https://github.com/nasa/fpp/blob/main/compiler/lib/src/main/scala/codegen/FppWriter.scala[`compiler/lib/src/main/scala/codegen/FppWriter.scala`]
-|`fpp-format`, `fpp-locate-defs`, `fpp-locate-uses`
+|`fpp-locate-defs`, `fpp-locate-uses`, `fpp-to-fpp`
 
 |`CppWriter`
 |Writing {cpp} files
