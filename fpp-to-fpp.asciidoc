@@ -1,7 +1,9 @@
-This tool parses FPP source files into an abstract syntax tree (AST) and writes 
-out the AST as formatted source code.
+This tool parses FPP source files into an abstract syntax tree (AST),
+optionally transforms the AST, and writes out the AST as formatted source code.
 
-The main purpose of this tool is to test the FPP code generation capability.
+The main purpose of this tool is to rewrite FPP constructs such
+as include specifiers and template expansions into a standard form.
+It also writes formatted output, and it can be used for that purpose.
 It is not a true formatter, in that (1) it requires syntactically valid
 FPP source as input and (2) it erases comments.
 However, it may be useful for some formatting tasks.
@@ -24,7 +26,7 @@ the annotations back to comments.
 . `-i`: Resolve include specifiers.
 
 . `-e`: Expand syntax.
-Resolve include specifiers (as with `-i`); also generate
+Resolve include specifiers as if `-i` were specified; also generate
 state machine enums and expand templates.
 
 *Input:*  A list _fl_ of files: either the single file _stdin_ or a list of
