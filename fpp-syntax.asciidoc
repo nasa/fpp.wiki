@@ -6,8 +6,9 @@ This tool parses FPP source files into an abstract syntax tree (AST) and optiona
 
 . `-i`: Resolve include specifiers.
 
-. `-t`: Expand module templates. This option also resolves include
-specifiers.
+. `-e`: Expand all syntax.
+Resolve include specifiers as if `-i` were specified; also generate
+state machine enums and expand templates.
 
 *Input:*  A list _fl_ of files: either the single file _stdin_ or a list of files specified on the command line.
 
@@ -21,9 +22,9 @@ specifiers.
 
 . Parse each of the files in _fl_ to a translation unit _tu_, reporting any errors that occur.
 
-. If `-i` or `-t` is present, then recursively resolve include specifiers. Check for include cycles. Upon detecting an include cycle, halt with an error message.
+. If `-i` or `-e` is present, then recursively resolve include specifiers. Check for include cycles. Upon detecting an include cycle, halt with an error message.
 
-. If `-t` is present, then
+. If `-e` is present, then
 https://github.com/nasa/fpp/wiki/Resolving-Templates[resolve templates],
 yielding a list of translation units in which each template expansion
 specifier carries the members that it expands.
