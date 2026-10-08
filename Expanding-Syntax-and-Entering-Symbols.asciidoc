@@ -28,7 +28,8 @@ expansion map] filled in.
 
 == Procedure
 
-. Recursively resolve include specifiers.
+. Recursively resolve include specifiers. Check for include cycles. Upon
+  detecting an include cycle, halt with an error message.
 
 . https://github.com/nasa/fpp/wiki/Add-State-Enums[Add state enums] for
 _tul_, yielding a new list of translation units _tul_ in which each state
