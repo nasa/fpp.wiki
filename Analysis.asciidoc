@@ -370,6 +370,5 @@ or a choice definition.
 == Algorithms
 
 * https://github.com/nasa/fpp/wiki/Computing-Dependencies[Computing Dependencies]
-* https://github.com/nasa/fpp/wiki/Expanding-Syntax-and-Entering-Symbols[Expanding Syntax and Entering Symbols]
 * https://github.com/nasa/fpp/wiki/Checking-Semantics[Checking Semantics]
 
