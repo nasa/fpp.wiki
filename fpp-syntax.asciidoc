@@ -25,7 +25,7 @@ state machine enums and expand templates.
 . If `-i` or `-e` is present, then recursively resolve include specifiers. Check for include cycles. Upon detecting an include cycle, halt with an error message.
 
 . If `-e` is present, then
-https://github.com/nasa/fpp/wiki/Resolving-Templates[resolve templates],
+https://github.com/nasa/fpp/wiki/Expanding-Syntax-and-Entering-Symbols[resolve templates],
 yielding a list of translation units in which each template expansion
 specifier carries the members that it expands.
 Halt with an error message if template resolution fails.

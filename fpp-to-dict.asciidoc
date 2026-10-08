@@ -35,10 +35,6 @@ When parsing, recursively resolve include specifiers.
 
 . Do the same for _fl_i_, generating a list _tul_i_.
 
-. https://github.com/nasa/fpp/wiki/Resolving-Templates[Resolve templates] for the concatenation of _tul_tr_ and _tul_i_.
-In the steps below, _tul_tr_ and _tul_i_ denote the translation units
-with templates expanded.
-
 . Perform https://github.com/nasa/fpp/wiki/Checking-Semantics[semantic checking] on the concatenation of _tul_tr_ and _tul_i_.
 
 . If _tul_tr_ contains a system definition _S_, then do the following:
