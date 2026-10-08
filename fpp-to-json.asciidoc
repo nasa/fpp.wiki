@@ -31,7 +31,7 @@ https://github.com/nasa/fpp/wiki/Analysis-Data-Structure[Analysis Data Structure
 specifiers in _tul_.
 Otherwise perform 
   https://github.com/nasa/fpp/wiki/Checking-Semantics[semantic checking] on 
-_tul_, yielding a new list _tul'_.
+_tul_, yielding a new list _tul'_ with all syntax expanded.
 
 . Generate the following JSON objects:
 

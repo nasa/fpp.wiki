@@ -43,4 +43,5 @@ machine definition that has a body has a state enum definition.
 yielding a new list of translation units _tul_ in which each template
 expansion specifier carries the members that it expands.
 
-. https://github.com/nasa/fpp/wiki/Enter-Template-Symbols[Enter template symbols] for _a_ and _tul_.
+. https://github.com/nasa/fpp/wiki/Enter-Template-Expansion-Symbols[Enter 
+  template expansion symbols] for _a_ and _tul_.
